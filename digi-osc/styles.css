@@ -75,6 +75,8 @@ h3 { font-size: 1.18rem; line-height: 1.25; }
 
 /* ---------- hero: the interface in use ---------- */
 .hero { min-height: calc(var(--vh) - var(--nav-h)); display: grid; align-items: center; padding-top: clamp(28px, 5vw, 64px); }
+body.embedded .hero { padding-top: max(clamp(28px, 5vw, 64px), 97px); }   /* inside clayandkelsy.com the site header lies over the frame's top: 81 px on a computer, so the first line starts 16 px below it (Wren, 2026-12-19) */
+@media (max-width: 559px) { body.embedded .hero { padding-top: 88px; } }   /* the phone header (559 px and narrower) is 70 px: 18 px below it */
 .hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .facts { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0 0; padding: 0; }
 .facts li { font-family: var(--mono); font-size: .8rem; color: var(--ink-soft); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .45em .9em; }
