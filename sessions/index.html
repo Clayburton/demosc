@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clay and Kelsy Sessions | Remote session musicians</title>
+<meta name="description" content="Send a demo to Clay Burton, Kelsy, Alex Mello and Rachel Mazer for session parts, harmonies or vocal editing.">
+<meta property="og:image" content="assets/share-sessions-1200x630.jpg">
+<meta property="og:title" content="Clay and Kelsy Sessions: parts and vocals for your song">
+<meta property="og:description" content="Clay, Kelsy, Alex and Rachel record parts for your songs. Hear the records, meet the players and send your demo.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c1121'/%3E%3Cg fill='%23cc5f97'%3E%3Crect x='5' y='13' width='3' height='6'/%3E%3Crect x='10' y='8' width='3' height='16'/%3E%3Crect x='15' y='11' width='3' height='10'/%3E%3Crect x='20' y='6' width='3' height='20'/%3E%3Crect x='25' y='12' width='3' height='8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="assets/courier-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20">
+<style>#marksBtn{display:none!important}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top" id="top">
+  <a class="mark" href="#home">Clay and Kelsy<span class="mk2"> Sessions</span></a>
+<div class="dock" id="dock" aria-live="polite" hidden>
+  <button type="button" id="dockBtn" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="dockIcon" d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"/></svg></button>
+  <span class="dt" id="dockTitle">Nothing playing</span>
+  <canvas id="dockCanvas" aria-hidden="true"></canvas>
+  <button type="button" class="dockx" id="dockX" aria-label="Stop and close the player">&times;</button>
+</div>
+  <nav id="nav" aria-label="Sections">
+    <a href="#work">What we play</a><a href="#vocals">Your vocal</a><a href="#records">Records</a><a href="#how">How it works</a>
+  </nav>
+  <button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav">[ menu ]</button>
+  <a class="btn send" href="#send" id="sendTop"><span class="long">Send us your song</span><span class="short">Send</span><span class="count" id="countTop" hidden></span></a>
+</header>
+
+<main id="main">
+<section class="hero" id="home" aria-labelledby="h1">
+  <div class="city" aria-hidden="true"></div>
+  <div class="wrap herogrid">
+    <div class="herotext">
+      <h1 id="h1">Send us your song.<br><em>We'll play on it.</em></h1>
+      <p class="lede">We’re Clay, Kelsy, Alex and Rachel. Send a voice memo from anywhere. We’ll record your parts and send back separate WAV files.</p>
+      <div class="first-take">
+      <button class="credit" type="button" id="heroPlay"><span class="sr-action">Play</span> 
+        <span class="pp" aria-hidden="true"><svg class="dial" viewBox="0 0 60 60"><circle pathLength="1" cx="30" cy="30" r="28"/></svg><svg viewBox="0 0 16 16"><path id="heroIcon" d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg></span>
+        <span class="ct"><b>Three Little Birds</b>, our cover from <span class="wide-only">Apple TV+'s </span><b>The Morning Show</b> <span class="cs">Over 2 million plays<span class="wide-only"> across Spotify and Apple Music</span></span></span>
+      </button>
+      <button type="button" class="cue-link" id="heroCue" aria-live="polite" hidden>Save this moment</button>
+      </div>
+      <p class="audioError" role="status"></p>
+      <div class="routes"><div class="acts"><a class="btn" href="#send" data-way="song">Send us your song</a><a class="btn ghost" href="#send" data-way="vocal">Send us your vocal</a></div>
+      <p class="promise"><a href="#prices">Parts from $150</a> <a href="#vocalOffers" aria-label="Vocal edits from $75"><span class="rate-long">Vocal edits</span><span class="rate-short">Edits</span> from $75</a></p></div>
+    </div>
+    <figure class="heroshot" id="heroShot">
+      <picture>
+        <source media="(max-width: 520px)" type="image/webp" srcset="assets/studio-wide-780x420.webp 780w" sizes="100vw">
+        <source media="(max-width: 860px)" type="image/webp" srcset="assets/studio-wide-1200x800.webp 1200w" sizes="100vw">
+        <source media="(max-width: 860px)" srcset="assets/studio-wide-760x507.jpg 760w, assets/studio-wide-1200x800.jpg 1200w" sizes="100vw">
+        <source type="image/webp" srcset="assets/studio-portrait-640x800.webp 640w, assets/studio-portrait-960x1200.webp 960w" sizes="(min-width: 1734px) 47vw, calc(50vw - 52px)">
+        <img src="assets/studio-portrait-960x1200.jpg" width="960" height="1200" alt="Clay and Kelsy in their studio by the Wurlitzer, the rack and a lamp behind them, in red and pink light" fetchpriority="high">
+      </picture>
+    </figure>
+  </div>
+  <div class="trails take" aria-hidden="true"><svg viewBox="0 0 1440 105" preserveAspectRatio="none" fill="none"><path pathLength="1" d="M-20 75 C312 126 539 44 758 61 S995 119 1159 52 S1380 8 1460 28"/><path pathLength="1" d="M-20 68 C344 126 488 45 765 69 S1014 106 1160 61 S1356 -4 1460 26"/><path pathLength="1" d="M-20 86 C221 91 545 86 762 56 S1031 101 1161 71 S1345 14 1460 21"/><path pathLength="1" d="M-20 83 C286 122 550 48 770 75 S978 83 1157 46 S1364 7 1460 38"/></svg></div>
+</section>
+
+<section class="band paper" id="work" aria-labelledby="h-work">
+  <div class="wrap">
+    <div class="lineup" id="us">
+      <div class="invitation">
+        <h2 id="h-work">What we play</h2>
+        <p>You can hum a bass line into your phone or just tell us where the chorus feels empty. You’ll hear the part in your song before you sign off.</p>
+        <p class="credline">Between the four of us, we’ve played or recorded with <b>Lady Gaga</b>, <b>Jason Mraz</b>, <b>RAYE</b>, <b>Vulfpeck</b> and <b>Men At Work</b>, and mixed a track featuring <b>WILLOW</b>.</p>
+        <p class="choose">Choose a player or let us suggest one.</p>
+      </div>
+      <div id="team">
+        <article><h3><a href="#send" data-way="song" data-player="Clay Burton" aria-label="Request Clay Burton">Clay Burton</a></h3><div><p>Piano, synths and programming</p><p class="bio">Half of Clay and Kelsy, and she builds our software instruments too.</p></div></article>
+        <article><h3><a href="#send" data-way="song" data-player="Kelsy" aria-label="Request Kelsy">Kelsy</a></h3><div><p>Lead vocals, harmonies and vocal editing</p><p class="bio">The other half of Clay and Kelsy, and the one who comps and tunes every vocal.</p></div></article>
+        <article><h3><a href="#send" data-way="song" data-player="Alex Mello" aria-label="Request Alex Mello">Alex Mello</a></h3><div><p>Hammond organ, keys and synths, plus bass, guitar and tenor backing vocals</p><p class="bio">Plays keys in GrooveSession and Brothers Gow, is Toto's keyboard tech, and is on every record Clay and Kelsy and the Kemper Sisters have made.</p></div></article>
+        <article><h3><a href="#send" data-way="song" data-player="Rachel Mazer" aria-label="Request Rachel Mazer">Rachel Mazer</a></h3><div><p>Saxophone, flute and vocals, plus keys, guitar, bass and percussion</p><p class="bio">Tours with Men At Work and Jason Mraz, and has played or recorded with Lady Gaga, RAYE and Vulfpeck.</p></div></article>
+      </div>
+    </div>
+    <div class="partsmain" id="prices">
+        <div id="partExamples"></div>
+        <div class="rate-head"><h3 class="rate-title">Recording parts</h3><a id="partTotal" href="#send" data-way="song" aria-live="polite" hidden></a></div>
+        <div class="sheet" id="offers"></div>
+        <details class="part-terms"><summary>Payment, rush and discounts</summary>
+          <div class="terms">
+            <p>Half to start, the rest when you're happy with the parts.</p>
+            <p>For half the usual turnaround time, add 50%.</p>
+            <p>For three songs or more, take 10% off each song.</p>
+          </div>
+        </details>
+        <a class="btn" href="#send" data-way="song">Send us your song</a>
+      </div>
+  </div>
+</section>
+
+<section class="band nightband" id="vocals" aria-labelledby="h-vocals">
+  <svg class="crossfade" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--night)" d="M0 2 C460 5 719 130 1440 33 V80 H0Z"/><path fill="none" stroke="#cc5f97" stroke-width="1.5" d="M0 18 C404 4 960 120 1440 20"/></svg>
+  <div class="wrap">
+    <div class="vocgrid">
+      <div class="vocstory">
+        <picture class="singer"><source type="image/webp" srcset="assets/kelsy-400.webp 400w, assets/kelsy-800.webp 800w" sizes="(max-width: 860px) 120px, 200px"><img loading="lazy" src="assets/kelsy-600.jpg" alt="Kelsy" width="600" height="750"></picture>
+        <h2 id="h-vocals">Your vocal, <em>comped and tuned by Kelsy</em></h2>
+        <p>Love the first verse of take two and the last chorus of take five? Send both. Kelsy puts them together and tunes the vocal by ear in Melodyne.</p>
+        <div id="vocalExamples" class="abslot"></div>
+      </div>
+      <div class="vocside" id="vocalOffers">
+        
+        <div class="sheet night" id="editRows"></div>
+        <a class="btn" href="#send" data-way="vocal">Send us your vocal</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ground" id="records" aria-labelledby="h-records">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-records">Hear the records</h2>
+      <p>Hear a sound you'd like on your song? Save that moment and it goes into your request.</p>
+    </div>
+    <div class="records" id="recs"></div>
+    <div id="cuePlayer" hidden>
+      <button type="button" class="cue-transport" id="cuePlay" aria-label="Play preview"></button>
+      <div class="cue-track">
+        <div><strong id="cueTitle"></strong> <span id="cueTime"></span></div>
+        <input id="cueSeek" type="range" min="0" step="0.1" max="30" value="0" aria-label="Position in song preview">
+      </div>
+      <button type="button" id="cueSave" class="cue-link">Save this moment</button>
+    </div>
+    <div class="cue-note" id="cueNote" role="status" hidden><span id="cueLabel"></span> <a href="#send" id="cueGo">Use in my request</a></div>
+    <p class="audioError" role="status"></p>
+    
+    <div class="worked">
+      <details class="workfold">
+        <summary><span class="wf-h">More studio credits</span><span class="wf-names">Mourning Knights and WILLOW, Jordan Terrell, Spectral Violet and ten more</span></summary>
+      <ul class="worklist">
+        <li class="lead"><b>Mourning Knights and WILLOW</b><i>You Make Me Lie</i><span>Vocal engineering, mixing and mastering</span></li>
+        <li><b>Kemper Sisters</b><i>Flower, Phase</i><span>Production, vocal engineering and mixing</span></li>
+        <li><b>Breanna Box</b><i>Ride With Me</i><span>Production, vocal engineering and mixing</span></li>
+        <li><b>Jordan Terrell</b><i>Quality</i><span>Vocal engineering, mixing and mastering</span></li>
+        <li><b>Spectral Violet</b><i>Ghostly Amenities, Gloomy Rainfall</i><span>Vocal engineering, mixing and mastering</span></li>
+        <li><b>Soyokaze</b><i>Tada no Hito</i><span>Vocal engineering, mixing and mastering</span></li>
+        <li><b>Primero Sueño</b><i>Ecos de mi Raíz</i><span>Vocal engineering, mixing and mastering</span></li>
+        <li><b>Oren Pine</b><i>Oren's Juice</i><span>Vocal engineering, mixing and mastering</span></li>
+        <li><b>Bludwork</b><i>Workatronic, Hypervigilance, Datastream</i><span>Mixing and mastering</span></li>
+        <li><b>Vera Weber</b><i>Am Ende: Die Macht der Kränkung</i><span>Mastering, for the TV series soundtrack</span></li>
+        <li><b>Cubicity</b><i>All Day, Karate Water</i><span>Production, with Kelsy singing on All Day</span></li>
+        <li><b>Gitai</b><i>Feels Right To Notice</i><span>Mixing and mastering</span></li>
+        <li><b>Parks Burton</b><i>Pare</i><span>Mastering</span></li>
+      </ul>
+      </details>
+      <a class="worklink" href="https://clayandkelsy.com/services-creations/" target="_blank" rel="noopener">Everything we've worked on</a>
+    </div>
+  </div>
+</section>
+
+<section class="band nightband" id="room" aria-labelledby="h-room" hidden>
+  <div class="wrap">
+    <h2 id="h-room" style="margin-bottom:28px">The room</h2>
+    <div class="roomphotos" id="roomPhotos" hidden></div>
+    <h3 class="sig-h" id="sigH">A few pieces you'll hear on your song</h3>
+    <div class="sig" id="sig"></div>
+    <a class="btn roomlink" href="#how" id="roomLink">See every piece in the room</a>
+  </div>
+</section>
+
+<section class="band paper" id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-how">How it works</h2>
+    </div>
+    <div class="twosteps">
+      <div>
+        <h3 class="steps-h">Recording remotely</h3>
+        <ol class="steps">
+          <li><h4>Send the song</h4><p>Email a voice memo or a link to your track. Tell us what you'd like to hear and the tempo if you know it.</p></li>
+          <li><h4>We reply within a working day</h4><p>We'll confirm who's playing, the price and when you'll have it.</p></li>
+          <li><h4>Hear the parts in your song</h4><p>Two rounds of changes are included.</p></li>
+          <li><h4>Get every track</h4><p>We send each part as its own WAV, dry and with effects. Every file starts at bar one, so they line up in your session.</p></li>
+        </ol>
+      </div>
+      <article class="way" id="way-room">
+        <h3>Recording here with us</h3>
+        <p>Come in to record a vocal, an instrument or a demo. The room takes one person at a time.</p>
+        <dl class="rates">
+          <div><dt>By the hour</dt><dd>$60<span>two hours or more</span></dd></div>
+          <div><dt>Half a day</dt><dd>$220<span>four hours</span></dd></div>
+          <div><dt>A full day</dt><dd>$400<span>eight hours</span></dd></div>
+        </dl>
+        <ul class="incl">
+          <li>One of us engineers the whole session</li>
+          <li>Your files as WAVs, with a listening copy, within 48 hours</li>
+          <li>Half up front holds your date, and it comes back if you cancel more than 48 hours ahead.</li>
+        </ul>
+        <a class="btn ghost" href="#send" data-way="room">Book time in the room</a>
+      </article>
+    </div>
+    <div class="own">
+      <div><h3>Your song stays yours</h3><p>Playing on it never earns us a writing credit or a share of your song.</p></div>
+      <div><h3>The recording is yours</h3><p>Once it's paid, we sign the parts over to you in writing, and they're yours to release and sell.</p></div>
+      <div><h3>Credit, your way</h3><p>Name each of us, name the studio, or name no one. It's your record.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="hear" hidden></section>
+
+<section class="band ground" id="send" aria-labelledby="h-send">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-send" aria-live="polite">Send us your song</h2>
+      <p>Check your draft, then send it by email. We’ll reply within a working day with a price and a date.</p>
+    </div>
+    <form class="form" id="form" method="post" autocomplete="off" novalidate>
+      <fieldset class="full waypick">
+        <legend class="lab">What you'd like</legend>
+        <label><input type="radio" name="way" value="song" id="w-song" checked> Parts on my song</label>
+        <label><input type="radio" name="way" value="vocal" id="w-vocal"> Vocal editing</label>
+        <label><input type="radio" name="way" value="room" id="w-room"> Time in the room</label>
+      </fieldset>
+      <div class="full only-song selection"><p class="lab" id="l-picked">On your song</p><div class="picked" id="pickedOffers" role="group" aria-labelledby="l-picked"></div>
+        <div id="quickPick"></div>
+        <p class="estimate" id="estimate" aria-live="polite"></p>
+      </div>
+      <div class="full" id="partsList">
+        <div class="assignment">
+      <div class="only-song" id="playerField"><label for="f-player">Preferred player (optional)</label>
+        <select id="f-player" name="player"><option value="">Whoever fits the song</option><option>Clay Burton</option><option>Kelsy</option><option>Alex Mello</option><option>Rachel Mazer</option></select>
+      </div>
+      <div class="only-song" id="instrField"><label for="f-instr">Instrument or voice</label><select id="f-instr" name="instrument"><option>Whatever the song needs</option><option>Keys or piano</option><option>Hammond organ</option><option>Synths</option><option>Electric guitar</option><option>Acoustic guitar</option><option>Bass</option><option>Saxophone</option><option>Flute</option><option>Percussion</option><option>Lead vocals</option><option>Background vocals</option><option>Drums (ask us)</option><option>Strings (ask us)</option><option>Something else (ask us)</option></select></div>
+          <button class="cue-link removePart" type="button" hidden>Remove part</button>
+        </div>
+        <div id="morePlayers"></div>
+        <div class="part-actions">
+          <button type="button" class="cue-link" id="morePart">Add another part</button>
+          <p id="partsHint"></p>
+        </div>
+      </div>
+      <p class="full only-room estimate" id="roomRate" aria-live="polite" hidden></p>
+      <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+      <div><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+      <div class="only-room" hidden><label for="f-date">The day you'd like</label><input id="f-date" name="date" placeholder="A date, or a few that work" aria-describedby="e-date"><p class="err" id="e-date"></p></div>
+      <div class="only-room" hidden><label for="f-hours">How long</label><select id="f-hours" name="hours"><option>Two hours</option><option>Three hours</option><option selected>Half a day</option><option>A full day</option><option>Not sure yet</option></select></div>
+      <div class="full only-room" hidden><label for="f-what">What you're recording</label><input id="f-what" name="what" placeholder="A vocal, a guitar part, a demo"></div>
+      <div class="full only-song" id="share"><label for="f-link" id="l-link">A link to your song</label><input id="f-link" name="link" type="url" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://…" required aria-describedby="e-link"><p class="err" id="e-link"></p>
+        <label class="mail-attach" id="attach-row"><input type="checkbox" id="attach">I’ll attach a demo or voice memo in my email instead.</label>
+      </div>
+      <div class="only-song"><label for="f-tempo">Tempo and key, if you know them</label><input id="f-tempo" name="tempo" placeholder="92 bpm, A minor"></div>
+      <div class="only-song"><label for="f-when">When you need it</label><input id="f-when" name="when" placeholder="In two weeks, or a date"></div>
+      <div id="savedCue" class="full" hidden><p id="savedText"></p><button type="button" id="cueRemove" class="cue-link">Remove reference</button></div>
+      <div class="full" id="gearField"><p class="lab" id="l-gear">Gear you'd like to use</p><div class="picked" id="pickedGear" role="group" aria-labelledby="l-gear"></div></div>
+      <div class="full"><label for="f-notes">Anything else</label><textarea id="f-notes" name="notes" placeholder="Other parts, a player you’d like, or a reference track"></textarea></div>
+      <div class="full check only-song"><input type="checkbox" id="f-rights" name="rights" required aria-describedby="e-rights"><label for="f-rights" id="l-rights">The song is mine, or I have the right to add parts to it.</label><p class="err" id="e-rights"></p></div>
+      <div class="full request-actions"><button class="btn" type="submit" id="submitBtn">Review my request</button><button type="button" id="startOver">Start over</button></div>
+    </form>
+    <div class="out" id="out" hidden tabindex="-1">
+      <h3>Your draft is ready</h3>
+      <p class="small">Send it to us by email. If your mail app doesn't open, copy the request and write to <b><span id="inbox">support@clayandkelsy.com</span></b>.</p>
+      <p id="remind" hidden>Attach your demo or voice memo in your mail app before sending. This page can’t attach it for you.</p>
+      <pre id="outText"></pre>
+      <div class="outacts"><a class="btn" id="mailIt">Open email app</a><button class="btn ghost" type="button" id="copy">Copy my request</button></div>
+    </div>
+    <div class="faq"><h3>Before you send a track</h3>
+      <details><summary>How many takes should I send?</summary><p>All of them. The more Kelsy has to choose from, the better the comp.</p></details>
+      <details><summary>Will the tuning sound tuned?</summary><p>Only if you want it to. Kelsy tunes by ear, a note at a time, and leaves the drift that makes a voice sound like a person.</p></details>
+      <details><summary>What do I send you?</summary><p>A voice memo is enough to start. If you already have a track, send a rough mix and tell us the tempo and key if you know them.</p></details>
+      <details><summary>What comes back?</summary><p>Each part as its own WAV from bar one, at your session's sample rate, with a listening copy of your song. A vocal comes back comped and tuned, with your untouched takes beside it.</p></details>
+      <details><summary>How long does it take?</summary><p>Most parts take 5 to 7 days, and a vocal 3 to 5 days. Rush halves the time for 50% more.</p></details>
+      <details><summary>I made my demo with AI. Can you still play on it?</summary><p>Send the sketch, tell us which service made it and which parts you need. We'll confirm what we can play.</p></details>
+      <details><summary>Can my band come and record?</summary><p>Our room is set up for one person at a time. For a band sound, send us the song and we'll play the parts.</p></details>
+      <details><summary>Is the engineer in the hourly rate?</summary><p>Yes. The $60 an hour includes one of us engineering.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><p><b>Clay and Kelsy Sessions</b><br>Clay Burton, Kelsy, Alex Mello and Rachel Mazer.<br><span>Write to us at <a class="contact" href="mailto:support@clayandkelsy.com">support@clayandkelsy.com</a>.</span> <a href="https://www.instagram.com/clayandkelsyinstruments/" target="_blank" rel="noopener">Instagram</a></p><p>Draft, December 2026. <button type="button" class="marksbtn" id="marksBtn" aria-pressed="false">Show what's still to decide</button> <a href="https://clayandkelsy.com/" target="_top">clayandkelsy.com</a></p></div>
+</footer>
+
+
+
+<script src="sounds.js"></script>
+
+<script src="app.js?v=14"></script>
+</body>
+</html>
