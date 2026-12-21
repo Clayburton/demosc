@@ -681,17 +681,61 @@ function update(e) {
 }
 form.addEventListener('input',update);
 form.addEventListener('change',update);
+function pickPlayer(name) {
+  const rows = assignments();
+  const row = rows.find(r=>r.querySelector('[name=player]').value === name)
+    || rows.find(r=>!r.querySelector('[name=player]').value) || (!sheet.offers.part && rows[0]);
+  suggestedPlayer = row ? '' : name;
+  if (row) row.querySelector('[name=player]').value = name;
+  renderAssignments(); discardDraft();
+}
 document.querySelectorAll('a[data-way]').forEach(a => a.addEventListener('click', () => {
   setWay(a.dataset.way);
-  if (a.dataset.player) {
-    const rows = assignments();
-    const row = rows.find(r=>r.querySelector('[name=player]').value === a.dataset.player)
-      || rows.find(r=>!r.querySelector('[name=player]').value) || (!sheet.offers.part && rows[0]);
-    suggestedPlayer = row ? '' : a.dataset.player;
-    if (row) row.querySelector('[name=player]').value = a.dataset.player;
-    renderAssignments(); discardDraft();
-  }
+  if (a.dataset.player) pickPlayer(a.dataset.player);
 }));
+/* Each player has a link of their own (Kelsy, Dec 21: Rachel sends the page to anyone who offers her a gig):
+   /sessions/#rachel, #alex, #kelsy or #clay opens on that player, marked, and the request form already names them. */
+function featurePlayer() {
+  const slug = location.hash.slice(1).toLowerCase();
+  const card = /^(clay|kelsy|alex|rachel)$/.test(slug) ? document.getElementById(slug) : null;
+  document.querySelectorAll('#team article.picked').forEach(x => x.classList.remove('picked'));
+  if (!card) return;
+  const a = card.querySelector('a[data-player]');
+  card.classList.add('picked'); lightRow(card);
+  setWay(a.dataset.way); pickPlayer(a.dataset.player);
+}
+window.addEventListener('hashchange', featurePlayer);
+/* The four of us, alive: the row under the mouse (or with focus, or on a phone the one in the middle of the screen)
+   lights up, and the instruments it shares with the other rows are underlined there in its colour. */
+const team = $('team'), people = team ? [...team.querySelectorAll('article')] : [];
+function lightRow(row) {
+  if (!team) return;
+  team.dataset.with = row ? row.id : '';
+  people.forEach(r => r.classList.toggle('live', r === row));
+  const has = new Set(row ? [...row.querySelectorAll('[data-i]')].map(s => s.dataset.i) : []);
+  team.querySelectorAll('[data-i]').forEach(s => s.classList.toggle('shared', !!row && !row.contains(s) && has.has(s.dataset.i)));
+}
+people.forEach(r => {
+  r.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') lightRow(r); });
+  r.addEventListener('focusin', () => lightRow(r));
+  r.addEventListener('click', e => { if (!e.target.closest('a')) lightRow(r); });
+});
+if (team) {
+  team.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') lightRow(null); });
+  team.addEventListener('focusout', e => { if (!team.contains(e.relatedTarget)) lightRow(null); });
+  if (matchMedia('(hover: none)').matches) {
+    /* On a phone the row nearest the middle of the screen is the live one, one at a time as you scroll. */
+    let queued = false, current = null;
+    const pick = () => {
+      queued = false;
+      let best = null, gap = innerHeight * 0.3;
+      for (const r of people) { const b = r.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - innerHeight / 2); if (d < gap) { gap = d; best = r; } }
+      if (best !== current) { current = best; lightRow(best); }
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(pick); } }, {passive: true});
+    pick();
+  }
+}
 top.addEventListener('click', e => {
   if (e.target.closest('a')) { top.classList.remove('open'); $('menuBtn').setAttribute('aria-expanded','false'); }
 });
@@ -785,10 +829,11 @@ $('startOver').addEventListener('click', () => {
 });
 addEventListener('pagehide', () => { ++seekVersion; cleanForm(); stopExample(true); if (!el.paused) el.pause(); dockHidden = true; sync(); });
 addEventListener('pageshow', e => {
-  if (e.persisted) { cleanForm(); restore(); renderOffers(); setWay(savedWay()); }
+  if (e.persisted) { cleanForm(); restore(); renderOffers(); setWay(savedWay()); featurePlayer(); }
   discardDraft();
 });
 cleanForm(); renderOffers(); setWay(mode); sync(); paintOnce(); loop();
+featurePlayer();   /* after the form's own start-up, which clears it */
 
 /* Small entrances only. No content waits for a timer or observer. */
 const arrivals = document.querySelectorAll('#us, #offers, .vocstory, #vocalOffers, .rec, #how .steps, #way-room, #send .head');
