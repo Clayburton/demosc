@@ -698,10 +698,10 @@ document.querySelectorAll('a[data-way]').forEach(a => a.addEventListener('click'
 function featurePlayer() {
   const slug = location.hash.slice(1).toLowerCase();
   const card = /^(clay|kelsy|alex|rachel)$/.test(slug) ? document.getElementById(slug) : null;
-  document.querySelectorAll('#team article.picked').forEach(x => x.classList.remove('picked'));
+  document.querySelectorAll('#team article.spotlit').forEach(x => x.classList.remove('spotlit'));
   if (!card) return;
   const a = card.querySelector('a[data-player]');
-  card.classList.add('picked'); lightRow(card);
+  card.classList.add('spotlit'); lightRow(card);
   setWay(a.dataset.way); pickPlayer(a.dataset.player);
 }
 window.addEventListener('hashchange', featurePlayer);
