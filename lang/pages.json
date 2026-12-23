@@ -326,32 +326,6 @@
   }
  },
  {
-  "en": 6867,
-  "type": "posts",
-  "slug": "medusa-sicilian-flag",
-  "langs": [
-   "es"
-  ],
-  "template": "template-page-builder-no-sidebar.php",
-  "head": {
-   "title": "Why Is Medusa on the Sicilian Flag? (And why nobody took her down) - Clay and Kelsy",
-   "description": "She was displayed to stop something, and nobody ever took her down. The head on Sicily's flag is a gorgoneion, a face fixed at doorways for 2,500 years."
-  }
- },
- {
-  "en": 6721,
-  "type": "posts",
-  "slug": "minerva-in-the-odyssey",
-  "langs": [
-   "es"
-  ],
-  "template": "template-page-builder-no-sidebar.php",
-  "head": {
-   "title": "Athena's Roman Name Is Minerva (And Why Your Odyssey Uses It)",
-   "description": "Minerva is the Roman name for Athena, the goddess who guides and protects Odysseus throughout Homer's Odyssey. Here's her role, and why some translations call her Minerva."
-  }
- },
- {
   "en": 6974,
   "type": "pages",
   "slug": "hot-mess",
@@ -361,8 +335,29 @@
    "zh"
   ],
   "head": {
-   "title": "Hot Mess - Clay and Kelsy",
+   "title": "Hot Mess: Chaos Distortion Plugin (VST3, AU) | Clay and Kelsy",
    "description": "A chaos distortion plugin for Mac and Windows. Warm saturation to full chaotic breakup. Twenty equations shape your sound, and the display draws them live."
+  }
+ },
+ {
+  "en": 7843,
+  "type": "pages",
+  "slug": "free-week",
+  "path": "/hot-mess/free-week/",
+  "parents": {
+   "ja": 7490,
+   "zh": 7497,
+   "es": 7596
+  },
+  "langs": [
+   "ja",
+   "zh",
+   "es"
+  ],
+  "template": "default",
+  "head": {
+   "title": "Hot Mess free week - Clay and Kelsy",
+   "description": "A free week of Hot Mess. Sign up and we’ll email you a code that stops the dips for 7 days."
   }
  },
  {
@@ -463,6 +458,109 @@
     [
      ",\n    {\n     \"@type\": \"Offer\",\n     \"name\": \"Songwriting Unlimited, lifetime\",\n     \"price\": \"79.99\",\n     \"priceCurrency\": \"USD\"\n    }",
      ""
+    ]
+   ]
+  }
+ },
+ {
+  "en": 8526,
+  "type": "pages",
+  "slug": "education",
+  "langs": [
+   "ja",
+   "zh",
+   "es"
+  ],
+  "template": "default",
+  "head": {
+   "title": "Education discount for students and teachers - Clay and Kelsy",
+   "description": "If you’re a student or a teacher, our plugins are 30% off for you. Apply with your proof and we’ll email you a code of your own."
+  },
+  "pre": {
+   "ja": [
+    [
+     "{\"label\":\"Your name\"}",
+     "{\"label\":\"Your name\",\"requiredText\":\"(required)\"}"
+    ],
+    [
+     "{\"label\":\"Your email\"}",
+     "{\"label\":\"Your email\",\"requiredText\":\"(required)\"}"
+    ],
+    [
+     "{\"label\":\"I’m a\",",
+     "{\"label\":\"I’m a\",\"requiredText\":\"(required)\","
+    ],
+    [
+     "{\"label\":\"Your school\"}",
+     "{\"label\":\"Your school\",\"requiredText\":\"(required)\"}"
+    ],
+    [
+     "{\"label\":\"Your proof\",",
+     "{\"label\":\"Your proof\",\"requiredText\":\"(required)\","
+    ]
+   ],
+   "zh": [
+    [
+     "{\"label\":\"Your name\"}",
+     "{\"label\":\"Your name\",\"requiredText\":\"(required)\"}"
+    ],
+    [
+     "{\"label\":\"Your email\"}",
+     "{\"label\":\"Your email\",\"requiredText\":\"(required)\"}"
+    ],
+    [
+     "{\"label\":\"I’m a\",",
+     "{\"label\":\"I’m a\",\"requiredText\":\"(required)\","
+    ],
+    [
+     "{\"label\":\"Your school\"}",
+     "{\"label\":\"Your school\",\"requiredText\":\"(required)\"}"
+    ],
+    [
+     "{\"label\":\"Your proof\",",
+     "{\"label\":\"Your proof\",\"requiredText\":\"(required)\","
+    ]
+   ],
+   "es": [
+    [
+     "{\"label\":\"Your name\"}",
+     "{\"label\":\"Your name\",\"requiredText\":\"(required)\"}"
+    ],
+    [
+     "{\"label\":\"Your email\"}",
+     "{\"label\":\"Your email\",\"requiredText\":\"(required)\"}"
+    ],
+    [
+     "{\"label\":\"I’m a\",",
+     "{\"label\":\"I’m a\",\"requiredText\":\"(required)\","
+    ],
+    [
+     "{\"label\":\"Your school\"}",
+     "{\"label\":\"Your school\",\"requiredText\":\"(required)\"}"
+    ],
+    [
+     "{\"label\":\"Your proof\",",
+     "{\"label\":\"Your proof\",\"requiredText\":\"(required)\","
+    ]
+   ]
+  },
+  "extra": {
+   "ja": [
+    [
+     "\"subject\":\"Education discount application\"",
+     "\"subject\":\"Education discount application, Japanese page\""
+    ]
+   ],
+   "zh": [
+    [
+     "\"subject\":\"Education discount application\"",
+     "\"subject\":\"Education discount application, Chinese page\""
+    ]
+   ],
+   "es": [
+    [
+     "\"subject\":\"Education discount application\"",
+     "\"subject\":\"Education discount application, Spanish page\""
     ]
    ]
   }

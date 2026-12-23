@@ -14,7 +14,7 @@ const ATTRS = new Set(['alt', 'title', 'placeholder', 'aria-label', 'aria-descri
 const META = new Set(['description', 'og:title', 'og:description', 'twitter:title', 'twitter:description', 'og:image:alt', 'twitter:image:alt']);
 // Words that look like prose but are code: key names, schema types, headers. Never offered for translation.
 const CODEWORDS = /^(Escape|Enter|Tab|Backspace|Delete|Space|Shift|Control|Alt|Meta|Home|End|PageUp|PageDown|Arrow(Up|Down|Left|Right)|Content-Type|Accept|Authorization|Cache-Control|Object|Array|String|Number|Boolean|Date|Math|JSON|Promise|Error|Event|CustomEvent|Image|Audio|Infinity|NaN|Product|Offer|AggregateOffer|Organization|Person|Thing|WebPage|WebSite|BreadcrumbList|ListItem|AggregateRating|Rating|Review|Brand|SoftwareApplication|MusicGroup|MusicAlbum|MusicRecording|ImageObject|VideoObject|FAQPage|Question|Answer|Article|BlogPosting|CollectionPage|ItemList|InStock|OutOfStock|PreOrder|USD|Mac|Windows|MacOS|macOS|iOS)$/;
-const BLOCK_KEYS = 'label|placeholder|text|requiredText|buttonText|submitButtonText';
+const BLOCK_KEYS = 'label|placeholder|text|requiredText|buttonText|submitButtonText|customThankyouHeading|customThankyouMessage';   // thank-you words: Dec 23
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: "'", lsquo: "'", rdquo: '"', ldquo: '"', mdash: '-', ndash: '-', hellip: '...', middot: '·', times: '×', copy: '©', reg: '®', trade: '™', darr: '↓', uarr: '↑', rarr: '→', larr: '←', bull: '•', deg: '°', eacute: 'é' };
 const decode = s => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
