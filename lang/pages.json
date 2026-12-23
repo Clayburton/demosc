@@ -17,6 +17,58 @@
    "es": "es",
    "ja": "ja",
    "zh": "zh"
+  },
+  "extra": {
+   "ja": [
+    [
+     "https://clayburton.github.io/demosc/home/ck-home-42f69ed507ab.js",
+     "https://clayburton.github.io/demosc/home/ck-home-42f69ed507ab-ja.js"
+    ],
+    [
+     " <span class=\"ck-swipe\">",
+     "<span class=\"ck-swipe\">"
+    ],
+    [
+     "</svg></span> ",
+     "</svg></span>"
+    ],
+    [
+     "</svg></span>.”</blockquote>",
+     "</svg></span>。」</blockquote>"
+    ],
+    [
+     ">Lead</button>",
+     ">リード</button>"
+    ]
+   ],
+   "zh": [
+    [
+     "https://clayburton.github.io/demosc/home/ck-home-42f69ed507ab.js",
+     "https://clayburton.github.io/demosc/home/ck-home-42f69ed507ab-zh.js"
+    ],
+    [
+     " <span class=\"ck-swipe\">",
+     "<span class=\"ck-swipe\">"
+    ],
+    [
+     "</svg></span> ",
+     "</svg></span>"
+    ],
+    [
+     "</svg></span>.”</blockquote>",
+     "</svg></span>。”</blockquote>"
+    ],
+    [
+     ">Lead</button>",
+     ">主音</button>"
+    ]
+   ],
+   "es": [
+    [
+     "https://clayburton.github.io/demosc/home/ck-home-42f69ed507ab.js",
+     "https://clayburton.github.io/demosc/home/ck-home-42f69ed507ab-es.js"
+    ]
+   ]
   }
  },
  {
