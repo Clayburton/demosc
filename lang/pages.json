@@ -107,6 +107,58 @@
   "head": {
    "title": "Synths, Free Plugins & Apps | Clay and Kelsy",
    "description": "Every instrument and effect we make, in one place. Press play on any of them."
+  },
+  "extra": {
+   "ja": [
+    [
+     "https://clayburton.github.io/demosc/shop-p06/ck-shop-1e3f36ce0aba.js",
+     "https://clayburton.github.io/demosc/shop-p06/ck-shop-1e3f36ce0aba-ja.js"
+    ],
+    [
+     "content:' waves'",
+     "content:' 波形'"
+    ],
+    [
+     "content:' IRs'",
+     "content:' IR'"
+    ],
+    [
+     "content:' presets'",
+     "content:' プリセット'"
+    ]
+   ],
+   "zh": [
+    [
+     "https://clayburton.github.io/demosc/shop-p06/ck-shop-1e3f36ce0aba.js",
+     "https://clayburton.github.io/demosc/shop-p06/ck-shop-1e3f36ce0aba-zh.js"
+    ],
+    [
+     "content:' waves'",
+     "content:' 个波形'"
+    ],
+    [
+     "content:' IRs'",
+     "content:' 个 IR'"
+    ],
+    [
+     "content:' presets'",
+     "content:' 个预置'"
+    ]
+   ],
+   "es": [
+    [
+     "https://clayburton.github.io/demosc/shop-p06/ck-shop-1e3f36ce0aba.js",
+     "https://clayburton.github.io/demosc/shop-p06/ck-shop-1e3f36ce0aba-es.js"
+    ],
+    [
+     "content:' waves'",
+     "content:' ondas'"
+    ],
+    [
+     "content:' IRs'",
+     "content:' IR'"
+    ]
+   ]
   }
  },
  {
