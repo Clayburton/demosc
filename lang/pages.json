@@ -67,6 +67,30 @@
     [
      "https://clayburton.github.io/demosc/home/ck-home-42f69ed507ab.js",
      "https://clayburton.github.io/demosc/home/ck-home-42f69ed507ab-es.js"
+    ],
+    [
+     "presets y especificaciones<span class=\"screen-reader-text\">",
+     "presets y detalles<span class=\"screen-reader-text\">"
+    ],
+    [
+     "<b>[</b>agregar al carrito<b>]</b>",
+     "<b>[</b>al carrito<b>]</b>"
+    ],
+    [
+     "agregar al carrito<span class=\"screen-reader-text\">",
+     "al carrito<span class=\"screen-reader-text\">"
+    ],
+    [
+     "elige Mac o Windows<span class=\"screen-reader-text\">",
+     "Mac o Windows<span class=\"screen-reader-text\">"
+    ],
+    [
+     "<b>[</b>pruébalo gratis<b>]</b>",
+     "<b>[</b>prueba gratis<b>]</b>"
+    ],
+    [
+     "<b>[</b>consíguelo gratis<b>]</b>",
+     "<b>[</b>bájalo gratis<b>]</b>"
     ]
    ]
   }
