@@ -39,7 +39,7 @@ function updateControls(){
  const card=q('article[data-id="'+id+'"]');
  const cta=id==='hotmess'?card.querySelector('.ckp-btn'):card.querySelector('a[href*="add-to-cart"]');
  route.href=cta.href;
- route.textContent=id==='hotmess'?'Pruébalo gratis 7 días':id==='dem'?'Consigue DEM-Osc gratis':(id==='all'?'Agregar los cinco':'Agregar al carrito')+' $'+product.price;
+ route.textContent=id==='hotmess'?'Prueba gratis':id==='dem'?'DEM-Osc gratis':(id==='all'?'Al carrito':'Al carrito')+' $'+product.price;
  route.setAttribute('aria-label',route.textContent+', '+product.name+(id==='dem'?' '+q('#dem-platform').selectedOptions[0].text:''));
  route.title=route.getAttribute('aria-label');
 }
