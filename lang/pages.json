@@ -125,6 +125,10 @@
     [
      "content:' presets'",
      "content:' プリセット'"
+    ],
+    [
+     "<main id=\"ck-plugins\">",
+     "<style id=\"ck-shop-cjk\">#ck-plugins .title p,#ck-plugins em,#ck-plugins i:not([style]),#ckp-portal em{font-style:normal}#ck-plugins :is(p,blockquote,.detail){word-break:auto-phrase;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty}#ck-plugins .title h1{font-size:clamp(48px,4.7vw,68px);line-height:1.15;letter-spacing:-.04em;white-space:nowrap}</style><main id=\"ck-plugins\">"
     ]
    ],
    "zh": [
@@ -143,6 +147,10 @@
     [
      "content:' presets'",
      "content:' 个预置'"
+    ],
+    [
+     "<main id=\"ck-plugins\">",
+     "<style id=\"ck-shop-cjk\">#ck-plugins .title p,#ck-plugins em,#ck-plugins i:not([style]),#ckp-portal em{font-style:normal}#ck-plugins :is(p,blockquote,.detail){word-break:normal;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty}</style><main id=\"ck-plugins\">"
     ]
    ],
    "es": [
@@ -157,6 +165,18 @@
     [
      "content:' IRs'",
      "content:' IR'"
+    ],
+    [
+     "presets y especificaciones<span class=\"screen-reader-text\">",
+     "presets y detalles<span class=\"screen-reader-text\">"
+    ],
+    [
+     "<b>[</b>agregar al carrito<b>]</b>",
+     "<b>[</b>al carrito<b>]</b>"
+    ],
+    [
+     "<option value=\"gifts\">Tarjetas de regalo</option>",
+     "<option value=\"gifts\">Regalos</option>"
     ]
    ]
   }
