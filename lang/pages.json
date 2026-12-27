@@ -355,6 +355,38 @@
   "head": {
    "title": "Press & Features – Clay and Kelsy",
    "description": "Interviews and features on artists Clay and Kelsy — press coverage of the queer duo, their music, and the small instrument company they run in Los Angeles."
+  },
+  "extra": {
+   "ja": [
+    [
+     "[\"KINDLINE\",\"Review\"",
+     "[\"KINDLINE\",\"レビュー\""
+    ],
+    [
+     "<span class=\"p-read\">Read &nearr;</span>",
+     "<span class=\"p-read\">読む &nearr;</span>"
+    ]
+   ],
+   "zh": [
+    [
+     "[\"KINDLINE\",\"Review\"",
+     "[\"KINDLINE\",\"乐评\""
+    ],
+    [
+     "<span class=\"p-read\">Read &nearr;</span>",
+     "<span class=\"p-read\">阅读 &nearr;</span>"
+    ]
+   ],
+   "es": [
+    [
+     "[\"KINDLINE\",\"Review\"",
+     "[\"KINDLINE\",\"Reseña\""
+    ],
+    [
+     "<span class=\"p-read\">Read &nearr;</span>",
+     "<span class=\"p-read\">Leer &nearr;</span>"
+    ]
+   ]
   }
  },
  {
