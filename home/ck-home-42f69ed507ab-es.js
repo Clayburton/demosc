@@ -864,7 +864,7 @@ var date = new Date(iso + 'T12:00:00');
 var time = node('time', 'ckn-date');
 if (!isNaN(date.getTime())) { time.dateTime = iso; time.textContent = date.toLocaleDateString('es-MX', {month:'short',day:'numeric',year:'numeric'}); }
 foot.appendChild(time);
-var read = node('span', 'ckn-read', 'read'); read.setAttribute('aria-hidden', 'true');
+var read = node('span', 'ckn-read', 'leer'); read.setAttribute('aria-hidden', 'true');
 foot.appendChild(read); body.appendChild(foot); card.appendChild(body);
 articleImages.set(card, picturesInPost(post.content && post.content.rendered));
 var image = featured(post)||safeImage(post.jetpack_featured_media_url);
@@ -909,9 +909,12 @@ refreshed = true;
 Promise.all([
 get(base + '/wp-json/wp/v2/posts?per_page=12&_embed=1', 'json'),
 get(base + '/wp-json/wp/v2/categories?per_page=100&_fields=id,name', 'json').catch(function () { return []; }),
-get(base + '/wp-json/wp/v2/posts?sticky=true&per_page=12&_embed=1', 'json').catch(function () { return []; })
+get(base + '/wp-json/wp/v2/posts?sticky=true&per_page=12&_embed=1', 'json').catch(function () { return []; }),
+get(base + '/wp-json/wp/v2/pages?parent=7523&per_page=100&_fields=slug,title,link', 'json').catch(function () { return []; })
 ]).then(function (results) {
-var posts = results[0], categories = results[1], pinned = results[2];
+var posts = results[0], categories = results[1], pinned = results[2], copies = {};
+if (!Array.isArray(results[3]) || !results[3].length) return;
+results[3].forEach(function (c) { copies[c.slug] = c; });
 if (!Array.isArray(posts) || !posts.length) return;
 
 
@@ -927,14 +930,14 @@ if (Array.isArray(categories)) categories.forEach(function (cat) {
 var name = text(cat.name).replace(/^FIELD NOTES\s*[-.:\u2010-\u2015]\s*/i, '').trim();
 if (!name || /^uncategori[sz]ed$/i.test(name)) return;
 if (name === name.toUpperCase()) name = name.toLowerCase().replace(/(^|\s)(\S)/g, function (m, space, first) { return space + first.toUpperCase(); });
-categoryMap[cat.id] = name;
+if (!categoryMap[cat.id]) categoryMap[cat.id] = name;
 });
 posts.sort(function (a, b) {
 if (!!a.sticky !== !!b.sticky) return a.sticky ? -1 : 1;
 return String(b.date || '').localeCompare(String(a.date || ''));
 });
 var fragment = document.createDocumentFragment();
-posts.forEach(function (post) { var card = makeCard(post); if (card) fragment.appendChild(card); });
+posts.forEach(function (post) { var c = copies[post.slug]; if (c) { post.title = c.title; post.link = c.link; } var card = makeCard(post); if (card) fragment.appendChild(card); });
 if (!fragment.childNodes.length) return;
 function commit() { row.replaceChildren(fragment); measure(); }
 if (row.contains(document.activeElement)) {
