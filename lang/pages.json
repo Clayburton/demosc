@@ -302,9 +302,30 @@
    "zh",
    "es"
   ],
+  "template": "default",
   "head": {
    "title": "Contact Us - Clay and Kelsy",
    "description": "Get in touch with Clay and Kelsy about our synths or our music, or just to say hello. Subscribe for new releases and drops."
+  },
+  "extra": {
+   "ja": [
+    [
+     "<!-- wp:spacer {\"height\":\"60px\"} -->",
+     "<!-- wp:html --><style id=\"ck-contact-lang\">body.page-id-110 .jetpack-contact-form-container::before{content:\"[ お問い合わせ ]\"}body.page-id-110 .jetpack-contact-form-container>form::before,body.page-id-110 .jetpack-contact-form-container>div::before{content:\"お気軽にどうぞ。\"}body.page-id-110 .jetpack-contact-form-container::before{font-size:12px}body.page-id-110 .grunion-field-label{font-size:13px!important;letter-spacing:.06em}body.page-id-110 .grunion-field-label span{font-size:12px;letter-spacing:.04em;color:#706c63}</style><!-- /wp:html -->\n\n<!-- wp:spacer {\"height\":\"60px\"} -->"
+    ]
+   ],
+   "zh": [
+    [
+     "<!-- wp:spacer {\"height\":\"60px\"} -->",
+     "<!-- wp:html --><style id=\"ck-contact-lang\">body.page-id-110 .jetpack-contact-form-container::before{content:\"[ 联系我们 ]\"}body.page-id-110 .jetpack-contact-form-container>form::before,body.page-id-110 .jetpack-contact-form-container>div::before{content:\"来打个招呼吧。\"}body.page-id-110 .jetpack-contact-form-container::before{font-size:12px}body.page-id-110 .grunion-field-label{font-size:13px!important;letter-spacing:.06em}body.page-id-110 .grunion-field-label span{font-size:12px;letter-spacing:.04em;color:#706c63}</style><!-- /wp:html -->\n\n<!-- wp:spacer {\"height\":\"60px\"} -->"
+    ]
+   ],
+   "es": [
+    [
+     "<!-- wp:spacer {\"height\":\"60px\"} -->",
+     "<!-- wp:html --><style id=\"ck-contact-lang\">body.page-id-110 .jetpack-contact-form-container::before{content:\"[ contacto ]\"}body.page-id-110 .jetpack-contact-form-container>form::before,body.page-id-110 .jetpack-contact-form-container>div::before{content:\"Salúdanos.\"}</style><!-- /wp:html -->\n\n<!-- wp:spacer {\"height\":\"60px\"} -->"
+    ]
+   ]
   }
  },
  {
