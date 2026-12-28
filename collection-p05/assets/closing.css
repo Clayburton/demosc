@@ -1,0 +1,167 @@
+/* Osc 05. Everything below the instrument comparison. */
+.reviews{background:linear-gradient(106deg,#f2ecfa,#fbedf1 58%,#fff1df)}
+.reviews .quotes{min-height:0;padding-block:clamp(32px,3.15vw,50px);row-gap:17px}
+.reviews blockquote{font-size:clamp(28px,2.45vw,38px);line-height:1.14;max-width:45ch;margin-bottom:16px}
+.review-stack{align-items:center;min-width:0}
+.quotes .arrow{justify-self:center}
+.quotes figcaption{letter-spacing:-.035em}
+.quotes .index-dots i{height:3px}
+.frame.free{max-width:1140px;grid-template-columns:35% 58%;gap:7%;padding-block:clamp(44px,4.2vw,69px)}
+.tape{display:grid;place-items:center;width:100%;max-width:377px;justify-self:center;align-self:center}
+.tape button{width:100%;display:block;position:relative;transform:rotate(-4deg);transition:transform .44s cubic-bezier(.19,.78,.27,1)}
+.tape img{width:100%;height:auto}
+.tape button.active{transform:rotate(1.5deg)}
+/* Each hub is a native-scale window on the ink in tape.webp. The circle ends inside the ink on the rim.
+   Original is 850 x 638. Aperture 121 px. Centers at (263.5,294) and (551.5,277). */
+.hub{display:block;position:absolute;width:14.23529412%;height:18.965517%;border-radius:50%;background:var(--paper) var(--hub-image,none) 27.846365% 45.16441% / 702.479339% auto no-repeat;left:23.88235294%;top:36.598746%;pointer-events:none}
+.tape button:not(.ink-ready) .hub{visibility:hidden}
+.hub.b{left:57.764706%;top:33.934169%;background-position:67.35254% 41.876209%}
+@media(prefers-reduced-motion:no-preference){
+ .hub{animation:reel-turn 3.4s linear infinite paused}
+ .hub.b{animation-duration:3.15s}
+ .active .hub{animation-play-state:running}
+ @keyframes reel-turn{to{transform:rotate(1turn)}}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .tape button:not(.active):hover{transform:rotate(-1deg) translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){.tape button.active{transform:rotate(-4deg)}}
+.free h2,.about h2,.end h2{font-size:clamp(35px,3vw,46px);line-height:1.08;letter-spacing:-.064em}
+.free .dem>p,.end>div:first-child p{font-size:clamp(22px,1.85vw,28px);line-height:1.18;letter-spacing:-.014em;margin:12px 0 22px;max-width:47ch;text-wrap:balance}
+.dem .solid{white-space:nowrap}
+.demo-actions{display:flex;align-items:center;gap:clamp(24px,2.65vw,42px);max-width:550px}
+.free .demo-actions .samples{flex:1;margin:0;min-width:0;gap:13px;max-width:325px}
+.demo-actions .take{min-width:0;flex:1}
+.free .demo-actions .sounds select{max-width:none;font-size:16px;font-weight:600;line-height:1.4;border:0;padding:4px 23px 4px 0;letter-spacing:-.025em}
+.demo-actions .sounds:after{top:34%}
+.free .demo-actions .round{width:47px;height:47px}
+.free .buy{white-space:nowrap;font-size:16px;padding:17px 15px 15px;margin-right:6px;min-height:52px}
+.take .levels{width:100%;height:22px;pointer-events:none}
+.dem .formats{margin:25px 0 0;display:flex;flex-wrap:wrap;gap:5px 24px;font-size:15px;line-height:1.45;letter-spacing:-.012em}
+.formats div{display:flex;gap:9px;align-items:baseline}
+.formats dt{color:var(--ink);font-weight:700}
+.formats dd{margin:0}
+.made{background:#f8f4ec}
+.made .about{grid-template-columns:56% 37%;gap:7%;padding-block:clamp(50px,4.3vw,72px)}
+.about .photos{grid-area:1/2;max-width:392px;justify-self:center;align-self:center}
+.about .photos img{width:50%;box-shadow:0 0 0 7px #fff,0 7px 17px 3px #34233020;transform:translateY(-3%) rotate(-5deg)}
+.about .photos img+img{transform:translateY(3%) rotate(4.5deg)}
+.about div+div{grid-area:1/1}
+.about h2 a{text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:#be7e95}
+.about p{margin-top:12px;max-width:62ch;font-size:clamp(16px,1.21vw,18px);line-height:1.5;letter-spacing:-.01em}
+.about p:nth-child(2){font:500 clamp(23px,1.85vw,28px)/1.18 var(--serif);margin-top:11px;letter-spacing:-.012em}
+.about p.small{font:400 15px/1.55 var(--type);max-width:65ch;letter-spacing:-.01em;margin-top:16px}
+.about .small a,.system a{white-space:nowrap}
+.frame.end{grid-template-columns:46% 50%;gap:4%;padding-block:clamp(48px,4.4vw,72px);align-items:center}
+.end>div:first-child p{margin-bottom:0}
+.end .system{padding-left:clamp(33px,4vw,65px)}
+.end .system h3{font-size:clamp(23px,1.85vw,29px)}
+.end .system p{font-size:16px;line-height:1.48;margin:11px 0 0;text-wrap:pretty}
+.end .system p:nth-child(4){font-size:15px}
+.end #setup nav{display:grid;grid-template-columns:max-content max-content;gap:2px 25px;max-width:none;width:fit-content;margin-top:14px;align-items:center}
+.end #setup nav a{width:fit-content;padding:5px 0;font-size:15px;font-weight:600;line-height:1.45}
+.again{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:21px 0 26px;max-width:494px}
+.again button{min-width:0;display:grid;align-content:center;justify-items:center;gap:7px;padding:3px 0}
+.again button>span{display:grid;width:100%;height:clamp(58px,5vw,76px);place-items:center}
+.again img{grid-area:1/1;width:91%;height:100%;min-height:0;object-fit:contain;transition:transform .27s ease}
+.again button:nth-child(3) img{height:83%}
+.again strong{display:flex;align-items:center;justify-content:center;gap:5px;font:700 clamp(13px,1.01vw,16px)/1.15 var(--mono);letter-spacing:-.05em;white-space:nowrap}
+.again strong:before{flex:none;content:"";display:block;background:currentColor;height:9px;width:7px;clip-path:polygon(0 0,100% 50%,0 100%);margin-bottom:2px}
+.again button.active strong:before{clip-path:none;background:linear-gradient(to right,currentColor 35%,transparent 35% 65%,currentColor 65%)}
+.again button.active,.again button:focus-visible{color:var(--shade)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .about .photos:hover img{transform:translate(-3%,-4%) rotate(-6deg)}
+ .about .photos:hover img+img{transform:translate(3%,1%) rotate(6deg)}
+ .again button:hover img,.again button:focus-visible img{transform:translateY(-4px) rotate(-3deg)}
+ .again button:nth-child(even):hover img{transform:translateY(-4px) rotate(3deg)}
+ .again button:hover{color:var(--berry)}
+}
+@media(max-width:1120px){
+ .frame.free{grid-template-columns:33% 61%;gap:6%}
+ .free .buy{padding-inline:12px;font-size:15px}
+ .dem .formats{gap:4px 17px;margin-top:21px}
+ .dem .formats,.end #setup nav a{font-size:14px}
+ .made .about{grid-template-columns:55% 38%;gap:7%}
+ .about p.small{margin-top:13px}
+ .frame.end{grid-template-columns:47% 50%;gap:3%}
+ .end h2{font-size:3.92vw}
+ .end .system{padding-left:3vw}
+ .end #setup nav{gap:3px 17px}
+ .again{gap:4px}
+}
+@media(min-width:761px) and (max-width:930px){
+ .frame.free{grid-template-columns:33% 62%;gap:5%}
+ .free .demo-actions{gap:16px}
+ .free .demo-actions .samples{gap:9px}
+ .free .demo-actions .round{width:42px;height:42px}
+ .free .demo-actions .sounds select{font-size:15px}
+ .about .photos img{box-shadow:0 0 0 5px #fff,0 5px 14px 3px #3423301c}
+ .end .system p{font-size:15px}
+ .again strong{font-size:clamp(11.5px,1.45vw,12px);gap:2px}
+ .again strong:before{width:6px}
+ .frame.end{align-items:start}
+ .frame.end>div:first-child{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+ .end .system{padding-block:4px}
+ .end #setup p{font-size:15px;line-height:1.47;margin-top:10px}
+ .end .offer{gap:13px}
+ .end .offer .buy{font-size:13px;padding-inline:10px}
+ .end .offer .saving{font-size:14px}
+ .end .offer .saving small{font-size:12px}
+ .end #setup nav{column-gap:14px}
+}
+@media(max-width:760px){
+ .reviews .quotes{padding-block:31px 20px;row-gap:12px}
+ .reviews blockquote{font-size:clamp(22px,6.1vw,28px);line-height:1.16;max-width:33ch;margin-bottom:14px}
+ .reviews .quotes .arrow{width:44px;height:44px}
+ .reviews .index-dots{column-gap:4px}
+ .quotes .review-stack{align-self:center}
+ .frame.free,.frame.end,.made .frame.about{width:min(89.5%,540px);padding-block:38px;gap:24px}
+ .frame.free{padding-top:33px}
+ .free .tape{width:clamp(152px,46vw,222px)}
+ .free h2,.end h2,.about h2{font-size:clamp(26px,8.12vw,37px);line-height:1.07}
+ .free .dem>p, .end>div:first-child p{font-size:clamp(21px,5.54vw,24px);margin:10px 0 16px;line-height:1.19}
+ .end>div:first-child p{font-size:clamp(19px,4.96vw,23px);margin-bottom:0}
+ .free .demo-actions{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+ .free .demo-actions .round{width:42px;height:42px}
+ .free .demo-actions .samples{gap:8px}
+ .free .demo-actions .sounds select{font-size:14px;padding-right:16px}
+ .free .take .levels{height:17px}
+ .free .demo-actions .buy{font-size:13.5px;padding:16px 8px 14px;min-height:46px;box-shadow:3px 3px #ffd420;margin-right:3px}
+ .dem .formats{display:grid;gap:3px;margin-top:20px}
+ .formats div{display:grid;grid-template-columns:70px auto;gap:12px}
+ .made .frame.about{gap:26px;padding-block:37px 35px}
+ .about .photos{width:min(68%,284px);margin:0 auto 4px}
+ .about .photos img{box-shadow:0 0 0 5px #fff,0 6px 14px 2px #3423301a}
+ .about p,.about p.small{font-size:16px;line-height:1.46;margin-top:10px}
+ .about p:nth-child(2){font-size:clamp(20px,5.32vw,24px);margin-top:8px}
+ .about p.small{font-size:14px;line-height:1.55;margin-top:14px}
+ .frame.end{gap:23px;padding-block:32px 24px}
+ .end .system{padding:21px 0 0}
+ .end #setup p{font-size:15px;margin-top:10px;line-height:1.47}
+ .end #setup nav{width:100%;gap:0 20px;grid-template-columns:auto auto;justify-content:start;margin-top:9px}
+ .end #setup nav a{font-size:14px;display:flex;align-items:center;min-height:42px}
+ .end .offer{gap:15px}
+ .end .offer .buy{min-height:50px}
+ .again{margin:13px 0 18px;gap:4px}
+ .again button{gap:6px}
+ .again strong{font-size:clamp(11px,3.15vw,15px);gap:3px}
+ .again button>span{height:clamp(46px,13.6vw,68px)}
+ .again strong:before{width:6px;height:8px}
+}
+@media(max-width:373px){
+ .free .demo-actions{grid-template-columns:1fr;gap:14px}
+ .free .demo-actions .buy{font-size:15px;padding-inline:14px;justify-self:start}
+ .free .demo-actions .samples{width:100%;max-width:none}
+ .free .demo-actions .sounds select{font-size:16px}
+ .end .offer{gap:12px}
+ .again strong{font-size:clamp(10px,3.16vw,12px)}
+ .end #setup nav{column-gap:14px}
+}
+@media(max-width:350px){
+ .again strong{gap:2px}
+ .end #setup nav a{font-size:13.5px}
+ .end #setup nav{column-gap:10px}
+}
+
+
+a.buy.no-prefetch{text-align:center;align-content:center}
