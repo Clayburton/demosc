@@ -111,7 +111,7 @@ function updateControls(){
  syncTake();
  const on=!audio.paused&&!audio.ended;
  const category=+($('.choices button[aria-pressed=true]')?.dataset.mode??-1);
- $('.liner').textContent=['どの曲も、ドラム以外はすべて1つのシンセで演奏しています。','各シンセのリードを1つずつ。','各シンセのパッドを1つずつ。','各シンセのプラックを1つずつ。'][category]||'下の比較表で選んだ音を再生します。';
+ $('.liner').textContent=['どの曲も、\u200bドラム以外は\u200bすべて\u200b1つのシンセで\u200b演奏しています。','各シンセのリードを1つずつ。','各シンセのパッドを1つずつ。','各シンセのプラックを1つずつ。'][category]||'下の​比較表で​選んだ音を​再生します。';
  all('.voice').forEach((el,i)=>el.textContent=category===0?timbres[i]:db[i].demos[+inputs[i].value].title.split(' · ')[0]);
  all('tbody tr').forEach((row,i)=>row.classList.toggle('playing',i===active&&on));
  pics.forEach((pic,i)=>pic.classList.toggle('current',i===active));
