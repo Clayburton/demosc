@@ -46,7 +46,7 @@ export const PAGES = {
 };
 const pathIn = (en, lang) => { const p = PAGES[en]; if (!p) return null; return p === 'all' ? '/' + lang + en : (p[lang] || null); };
 const GH = ['demosc/pro-osc/', 'demosc/moo-osc/', 'demosc/digi-osc/', 'demosc/jx-osc/', 'demosc/chip-osc/', 'demosc/dem-osc/',
-  'demosc/collection/', 'free-things/', 'cki-about/', 'experience-i-am/'];   // experience-i-am: Nov 29
+  'demosc/collection/', 'demosc/collection-p05/', 'free-things/', 'cki-about/', 'experience-i-am/'];   // experience-i-am: Nov 29
 
 export function replacements(lang, opts = {}) {
   const out = [];
