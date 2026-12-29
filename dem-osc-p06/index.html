@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, indexifembedded">
+<title>DEM-Osc | Free synth for Mac and Kontakt Player | Clay and Kelsy Instruments</title>
+<meta name="description" content="Play six sounds from DEM-Osc. Get the free Mac plugin or the Kontakt Player version for Mac and Windows.">
+<link rel="preload" as="image" fetchpriority="high" href="assets/tape-small.webp" media="(max-width: 760px)">
+<link rel="preload" as="image" fetchpriority="high" href="assets/ck-tape-body.webp" media="(min-width: 761px)">
+<link rel="preload" as="font" type="font/woff2" href="assets/courier-prime-normal-700-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/eb-garamond-normal-500-latin.woff2" crossorigin>
+<style>@font-face{font-family:'Courier Prime';font-display:swap;src:url(assets/courier-prime-normal-400-latin.woff2)}
+@font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(assets/courier-prime-normal-700-latin.woff2)}
+@font-face{font-family:'EB Garamond';font-weight:500;font-display:swap;src:url(assets/eb-garamond-normal-500-latin.woff2)}
+@font-face{font-family:'EB Garamond';font-style:italic;font-display:swap;src:url(assets/eb-garamond-italic-400-latin.woff2)}
+@font-face{font-family:'DM Sans';font-weight:400 500;font-display:swap;src:url(assets/dm-6.woff)}
+
+@font-face{font-family:'DM Sans';font-weight:600 700;font-display:swap;src:url(assets/dm-4.woff)}
+
+:root{--ink:#271d2c;--wine:#922451;--dark:#413744;--cream:#fffdf8;--line:#dacfd2;--sun:#ffda1b;--mono:'Courier Prime','Courier New',monospace;--sans:'DM Sans',system-ui,sans-serif;--serif:'EB Garamond',Georgia,serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+body,p,h1,h2,h3,figure,button,dialog{margin:0}
+body{font:16px/1.45 var(--sans)}
+input,button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{appearance:none;border:0;padding:0;background:none}
+a,.plain{text-underline-offset:.19em;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#955575}
+.plain{font-weight:600;min-height:29px}
+a:hover,.plain:hover{color:var(--wine);text-decoration-color:currentColor}
+img,svg{display:block;max-width:100%;height:auto}
+.ico{width:22px;height:22px;fill:currentColor;flex-shrink:0}
+:focus-visible{outline:3px solid #852654;outline-offset:4px}
+[hidden],.pause,.stop,.muted,.on .play,.silent .volume,.sequencing .play{display:none!important}
+.on .pause,.silent .muted,.sequencing .stop{display:block!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.space{flex:1}
+.wrap{width:min(85%,1210px);margin-inline:auto}
+h2{font:700 clamp(33px,3.03vw,47px)/1.07 var(--mono);letter-spacing:-.057em;text-wrap:balance}
+.serif{font:500 clamp(23px,1.92vw,30px)/1.19 var(--serif);letter-spacing:-.012em;text-wrap:pretty}
+main{overflow:clip}
+.cover{position:relative;isolation:isolate;overflow:clip;background:radial-gradient(ellipse 50% 110% at 16% 0%,#fff8cfaa,transparent),radial-gradient(ellipse 53% 83% at 78% 68%,#ffd4c5a8,transparent),linear-gradient(116deg,#fff1d0 4%,#ffe3d4 37%,#ffd6e6 67%,#e8dafa 100%)}
+.ribbon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero{display:grid;position:relative;grid-template-columns:46% 54%;grid-template-rows:1fr auto;align-items:center;min-height:clamp(466px,36vw,551px);padding-block:clamp(41px,4.1vw,68px) clamp(35px,3.2vw,54px)}
+.title{grid-area:1/1;align-self:end;pointer-events:none}
+.title h1{width:min(92%,505px);margin:-1.4% 0 0 -3.4%}
+.title p{font:500 clamp(28px,2.44vw,38px)/1.1 var(--serif);letter-spacing:-.023em;max-width:27ch;margin-top:clamp(16px,1.45vw,23px);text-wrap:pretty}
+.title em{font-weight:400;white-space:nowrap}
+.order{grid-area:2/1;align-self:start;margin-top:clamp(25px,2.2vw,35px);position:relative;z-index:1}
+.chooser,.options,.cta-line,.strip,.subline p,.dock .wrap,.miniplay,.again,.authors,.home{display:flex;align-items:center}
+.chooser{gap:21px;font:600 16px/1.25 var(--sans);letter-spacing:-.02em}
+.options{gap:0;position:relative;isolation:isolate;border:1.5px solid #61455393;background:#fffdf975;border-radius:5px;min-height:43px;padding:3px}
+.options:before{content:'';position:absolute;z-index:-1;left:3px;top:3px;bottom:3px;width:calc(50% - 3px);background:var(--ink);border-radius:3px;opacity:0;transition:transform .25s ease,opacity .18s}
+[data-platform="win"] .options:before{transform:translateX(100%);opacity:1}
+[data-platform="mac"] .options:before{opacity:1}
+.options button{position:relative;min-height:36px;width:clamp(88px,6.85vw,105px);font:700 16px/1 var(--mono);padding:3px 3px 1px;letter-spacing:-.035em;transition:color .22s}
+.options button:before{content:'';position:absolute;inset:-4px 0}
+.options button[aria-pressed=true]{color:#fffdfa}
+.options button:hover:not([aria-pressed=true]){color:var(--wine)}
+.cta-line{gap:16px;margin-top:21px}
+.action{flex-shrink:0;background:var(--ink);color:white;box-shadow:5px 5px var(--sun);font:700 clamp(17px,1.36vw,21px)/1.15 var(--mono);letter-spacing:-.037em;padding:20px 22px 17px;text-align:center;transition:box-shadow .19s,transform .19s}
+.action span{color:#ffde24}
+.action b{font:inherit}
+@media(hover:hover){.action:hover{transform:translate(-2px,-2px);box-shadow:7px 7px var(--sun)}}
+.action:active{transform:translate(3px,3px);box-shadow:2px 2px var(--sun)}
+.subline{margin-top:14px;min-height:30px}
+.subline p{gap:11px;color:var(--dark);font-weight:500;font-size:clamp(15px,1.12vw,17px);min-height:30px}
+.subline span{opacity:.46}
+.subline .plain{color:#7e244e}
+.subline p.mail{display:none}
+.stage{grid-area:1/2/3/3;position:relative;align-self:stretch}
+.cassette{position:absolute;top:48%;left:51%;width:min(62%,404px);aspect-ratio:1;transform:translate(-50%,-50%);touch-action:pan-y;outline-offset:-8px}
+.deck{position:absolute;inset:0;transform:rotate(-6deg);display:block;pointer-events:none;isolation:isolate}
+.deck:before{content:'';position:absolute;inset:0;clip-path:polygon(1.8% 19%,4% 16%,81% 10.4%,85% 11%,93% 18%,96% 79%,92% 83%,15% 90%,10% 89%,6% 85%);background:#fffcf5bb;z-index:-1}
+.deck:after{content:'';position:absolute;z-index:-1;inset:0;clip-path:polygon(22% 14.7%,61% 12.6%,64% 14%,66% 19%,63% 23%,65% 25%,35% 30%,21% 30%,23% 26%,21% 24%,24% 19%);background:#fffdf8}
+.shell,.hub{position:absolute;display:block;user-select:none}
+.shell{width:100%;inset:0}
+.hub{transform:translate(-50%,-50%)}
+.hub.left{width:18.1666667%;left:24.83%;top:47.08%}
+.hub.right{width:18.6666667%;left:66.345%;top:44.155%}
+.switch{display:grid;place-items:center;position:absolute;top:53.5%;left:45.8%;width:14%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-4deg);color:var(--ink);transition:transform .24s,color .24s}
+.switch svg{width:76%;height:auto}
+.on .switch,.cassette:hover .switch{color:var(--wine);transform:translate(-50%,-50%) rotate(-4deg) scale(1.12)}
+.note{position:absolute;right:-1%;top:9%;transform:rotate(8deg);font:700 clamp(21px,1.8vw,29px)/1.1 'Bradley Hand','Segoe Print','Courier Prime',cursive;letter-spacing:-.043em;white-space:nowrap;min-height:44px;color:#69243f}
+.note svg{position:absolute;width:47%;right:40%;top:88%;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-13deg);transition:transform .3s}
+.note:hover svg{transform:translate(-5px,3px) rotate(-15deg)}
+@media(min-width:761px){.cover:has(.note:focus-visible) .switch{color:var(--wine)}}
+.audition{background:#fffdf9;position:relative;padding:clamp(26px,2.45vw,38px) 0 clamp(34px,3vw,48px)}
+.strip{gap:clamp(14px,2.1vw,31px);margin-bottom:23px}
+.strip h2{font-size:clamp(26px,2.28vw,35px)}
+.continuous{font:700 17px/1.16 var(--mono);letter-spacing:-.04em;color:var(--wine);min-height:44px;display:flex;align-items:center;gap:9px}
+.continuous .ico{border-radius:50%;width:25px;height:25px;padding:6px;background:var(--wine);color:white}
+.continuous:hover{text-decoration:underline;text-underline-offset:4px}
+div.volume{display:flex;gap:4px;align-items:center;--level:35%}
+div.volume button,.skip{display:grid;place-items:center;width:40px;height:44px}
+div.volume input{appearance:none;margin:0;height:40px;width:90px;background:linear-gradient(90deg,var(--ink) var(--level),#d4ced1 var(--level)) center/100% 3px no-repeat}
+input[type=range]{accent-color:var(--ink)}
+div.volume input::-webkit-slider-thumb{appearance:none;background:var(--ink);width:13px;height:13px;border-radius:50%;border:none}
+.playlist{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-inline:-1.74%}
+.cut{position:relative;min-width:0;display:grid;gap:9px;padding-inline:10.5%}
+.cut+.cut:before{content:'';position:absolute;width:1px;top:0;bottom:5px;left:0;background:#e2d8d2}
+.listen{display:flex;align-items:center;gap:clamp(10px,1vw,16px);text-align:left}
+.round{position:relative;flex-shrink:0;width:clamp(34px,2.7vw,43px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;transition:transform .2s,background .23s}
+.round svg{width:45%;height:auto}
+.play{margin-left:3%}
+.names{display:flex;flex-direction:column;gap:0}
+.names strong{font:700 clamp(17px,1.39vw,22px)/1.15 var(--mono);letter-spacing:-.046em}
+.names>span{font:400 clamp(13px,1.03vw,16px)/1.5 var(--sans);color:#534953;letter-spacing:-.01em;white-space:nowrap}
+.listen:hover .round,.listen.on .round,.miniplay:hover .round,.miniplay.on .round{background:var(--wine);transform:scale(1.08)}
+.listen.on .names strong{color:var(--wine)}
+.listen:active .round{transform:scale(.95)}
+.signal{position:relative;height:40px;--seek:0%;color:#8b7e8c}
+.signal>svg,.signal .ink,.signal input{position:absolute;inset:0;width:100%;height:100%;margin:0;touch-action:pan-y}
+.signal svg{height:85%;top:7%;width:100%}
+.signal .ink{color:var(--wine);clip-path:inset(0 calc(100% - var(--seek)) 0 0)}
+.signal .ink svg{position:absolute}
+.signal:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.signal input{opacity:0}
+[data-take].selected .signal:after{content:'';width:2px;position:absolute;left:clamp(1px,var(--seek),calc(100% - 1px));transform:translateX(-50%);height:96%;top:2%;box-shadow:0 0 0 1px #fffdf7dd;background:var(--wine);pointer-events:none}
+#failed{color:var(--wine);margin-top:14px}
+.busy .round:after,.cassette.busy .switch:after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px dotted var(--wine)}
+.inside{background:linear-gradient(118deg,#f7eef8 1%,#ffeef2 60%,#fff1dd);padding:clamp(48px,5vw,85px) 0}
+.tour,.setup{display:grid;grid-template-columns:44% 49%;justify-content:space-between;align-items:center}
+.tour .serif{margin:20px 0 29px;max-width:34ch}
+.magnify,.dismiss{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fffdf8f5;color:var(--ink);position:absolute;top:17px;right:17px}
+.magnify{top:auto;bottom:14px;right:14px}
+details{border-top:1px solid #45334835}
+details:last-child{border-bottom:1px solid #45334835}
+summary{display:flex;align-items:center;justify-content:space-between;min-height:59px;cursor:pointer;font:700 clamp(18px,1.54vw,24px)/1.16 var(--mono);letter-spacing:-.04em;padding:14px 0 12px;list-style:none;gap:13px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:1.18em;line-height:1}
+details[open] summary:after{content:'−'}
+summary:hover,details[open] summary{color:var(--wine)}
+details p,.summary{font-size:clamp(16px,1.23vw,19px);line-height:1.47;color:#483e49;max-width:49ch;padding:0 22px 20px 0}
+details a{display:inline-block;min-height:24px}
+.setup{padding-block:clamp(52px,5.4vw,90px);align-items:start}
+.setup h2{font-size:clamp(31px,2.72vw,43px)}
+.setup .serif{margin:15px 0 25px}
+.summary{margin:22px 0 4px;padding:0}
+.download>.plain{color:var(--wine)}
+.answers h2{margin-bottom:22px}
+.answers summary{font:600 clamp(17px,1.32vw,21px)/1.25 var(--sans);letter-spacing:-.012em}
+.family{padding-block:38px 35px;background:linear-gradient(115deg,#fff3d3,#ffe6e7 64%,#f4e4fa)}
+.home{justify-content:space-between}
+.home h2{font-size:clamp(28px,2.4vw,37px)}
+.home a,.again{font-weight:600;min-height:32px;line-height:2}
+.family nav{display:flex;justify-content:space-between;margin-top:23px}
+.family nav a{width:18%;text-align:center;text-decoration:none;font:700 clamp(18px,1.48vw,24px)/1.2 var(--mono);letter-spacing:-.03em}
+.family nav img{width:100%;height:clamp(94px,9vw,132px);object-fit:contain;margin:0 auto 11px;transition:transform .33s cubic-bezier(.2,.8,.3,1)}
+.family nav a:hover img{transform:translateY(-7px) rotate(-4deg)}
+.family nav a:nth-child(2n):hover img{transform:translateY(-7px) rotate(4deg)}
+.authors{gap:21px;padding:35px 0 calc(110px + env(safe-area-inset-bottom))}
+.pair{display:flex}
+.pair img{border-radius:50%;width:54px;height:54px;border:2px solid var(--cream);object-fit:cover}
+.pair img+img{margin-left:-11px}
+.authors p{font-size:15px;color:var(--dark)}
+.authors p a{font-weight:600;display:inline-block;min-height:24px}
+.again{margin-left:auto;gap:8px}
+.again svg{transform:rotate(90deg);width:15px}
+.dock{position:fixed;z-index:8;bottom:0;left:0;right:0;transform:translateY(calc(100% + 25px));background:var(--cream);box-shadow:0 -6px 35px #54233814;border-top:1px solid var(--line);padding:9px 0 calc(10px + env(safe-area-inset-bottom));transition:transform .27s}
+.dock.up{transform:none}
+.dock .wrap{gap:14px}
+.dock .action{font-size:16px;padding:13px 17px 11px;min-height:44px;box-shadow:3px 3px var(--sun)}
+.miniplay{gap:12px;font:700 19px/1.15 var(--mono);letter-spacing:-.04em;min-height:45px}
+.change{min-height:44px;font-size:15px}
+dialog{position:fixed;border:0;width:min(535px,92vw);max-width:94vw;max-height:92dvh;margin:auto;background:var(--cream);border-radius:9px;color:inherit;padding:35px;box-shadow:0 21px 92px #25132e29;overscroll-behavior:contain}
+dialog::backdrop{background:#2516297a;backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+dialog h2{font-size:clamp(25px,3.8vw,32px);padding-right:42px}
+dialog .serif{margin:14px 0 20px;font-size:23px}
+.dismiss{z-index:2;right:12px;top:12px}
+.route{width:100%;display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;gap:7px 10px;padding-block:18px;border-top:1px solid var(--line)}
+.route strong{font:700 21px/1.15 var(--mono);letter-spacing:-.04em}
+.route b{font-size:15px}
+.route span,.route u{grid-column:1/-1;color:var(--dark)}
+.route u{font-weight:700;color:var(--wine);text-underline-offset:3px}
+.route:hover u{color:var(--ink)}
+.zoom{width:max-content;max-width:96vw;max-height:98dvh;padding:0;background:white}
+.zoom>div{max-width:96vw;max-height:87dvh;overflow:auto;overscroll-behavior:contain}
+.zoom img{width:auto;max-height:87dvh;max-width:96vw}
+.zoom.actual img{max-height:none;max-width:none;width:1899px}
+.zoom .scale{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:12px 16px;background:var(--ink);color:white;font-weight:600;min-width:166px}
+@media(min-width:1580px){.hero{padding-block:69px 60px}.cassette{width:427px}.note{right:-6%}}
+@media(max-width:1230px){
+ .wrap{width:89%}.hero{min-height:455px}
+ .playlist{margin-inline:-1.35%}.cut{padding-inline:8%}.listen{gap:9px}
+ .note{right:-2%;top:10%}.title p{font-size:clamp(25px,2.5vw,30px)}
+ .order{margin-top:22px}.authors{padding-top:25px}.tour,.setup{grid-template-columns:46% 49%}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .wrap{width:91%}.hero{grid-template-columns:47% 53%;min-height:420px;padding:36px 0 31px}
+ .cassette{width:65%;left:52%}.title p{max-width:25ch}.note{top:3%;right:0;font-size:20px}.note svg{width:37%;right:39%;top:80%}
+ .chooser{gap:13px;font-size:15px}.cta-line{margin-top:18px}.subline{margin-top:11px}.action{font-size:16px;padding-inline:16px}
+ .options button{width:79px;font-size:15px}.names>span{font-size:13px}
+ .playlist{grid-template-columns:repeat(3,1fr);row-gap:22px;margin-inline:-2%}.cut{display:flex;gap:15px;align-items:center;padding-inline:6.5%}
+ .cut:nth-child(4):before{display:none}.signal{flex:1}
+ .strip h2{font-size:28px}.strip{margin-bottom:14px}.audition{padding:21px 0 32px}
+ .serif{font-size:22px}.tour .serif{margin:14px 0 21px}.inside,.setup{padding-block:42px}
+ .screen{transform:rotate(.7deg)}.setup h2{font-size:29px}.family nav img{height:87px}
+}
+@media(max-width:900px) and (min-width:761px){
+ .hero{min-height:390px}.title p{font-size:24px}.order{margin-top:17px}
+ .cassette{width:70%;left:51%;top:50%}.note{top:-5%;right:0}
+ h2{font-size:30px}.action{font-size:15.5px;padding-inline:12px}.options button{width:75px}
+ .cut{padding-inline:5%;gap:10px}.playlist{margin-inline:-1.6%}
+ .dock .wrap{gap:9px}.dock .action{padding-inline:11px;font-size:15px}.miniplay{gap:7px;font-size:16px}
+ .tour .serif{font-size:21px}.answers h2{margin-bottom:13px}
+}
+@media(max-width:760px){
+ .wrap{width:min(90%,520px)}
+ .hero{display:flex;flex-direction:column;min-height:0;padding-block:clamp(22px,5.5vw,31px) 24px}
+ .cover{background:radial-gradient(ellipse 95% 68% at 6% 4%,#fff6cbcc,transparent),linear-gradient(145deg,#ffe6cd,#ffd9dd 53%,#f0def9)}
+ .title,.order{align-self:center;text-align:center}
+ .title h1{width:min(73vw,329px);margin:-1% auto 0}
+ .title p{font-size:clamp(21px,5.4vw,25px);margin:8px auto 0;max-width:27ch;line-height:1.1;text-wrap:balance}
+ .stage{height:clamp(186px,52vw,247px);margin:9px 0 6px}
+ .cassette{width:auto;height:100%;top:48%;left:48%}
+ .note{font-size:clamp(16px,4.1vw,20px);top:-2%;right:-.4%;transform:rotate(9deg);line-height:1;width:19%;white-space:normal}
+ .note svg{top:91%;width:51%;right:41%}
+ .order{margin-top:5px;width:100%;min-height:0}
+ .chooser,.cta-line,.subline p{justify-content:center}
+ .chooser{font-size:15px;gap:15px}
+ .options button{width:84px;font-size:15px}
+ .cta-line{margin-top:13px}
+ .action{padding:16px 15px 14px;font-size:clamp(15.5px,4.1vw,18px)}
+ .order .action,.download .action{width:min(100%,332px)}
+ .subline{margin-top:10px;min-height:27px}.subline p{font-size:14px;min-height:26px;gap:9px}
+ .subline .mail{display:block;font-size:13px;min-height:0;line-height:1.3}
+ .audition{padding:17px 0 23px}
+ .strip{margin:0 0 11px;gap:0;justify-content:space-between}
+ .strip .space{display:none}
+ .strip h2{font-size:clamp(19px,5.35vw,26px);letter-spacing:-.065em}
+ .continuous{font-size:15px;gap:6px}
+ .continuous .ico{width:21px;height:21px;padding:5px}
+ div.volume{gap:0}div.volume input{width:clamp(38px,11vw,74px)}div.volume button{width:33px}div.volume .ico{width:19px}
+ .playlist{grid-template-columns:1fr 1fr;row-gap:0;margin-inline:0;column-gap:6%}
+ .cut{display:flex;align-items:center;padding:10px 0;gap:8px;border-top:1px solid #e0d5cf}
+ .cut+.cut:before{display:none}
+ .signal{flex:1;height:38px}
+ .signal svg{top:18%;height:64%}
+ .listen{gap:8px;min-height:44px}
+ .round{width:32px}.names strong{font-size:17px}.names>span{font-size:12.5px;line-height:1.32}
+ .inside,.setup{padding-block:36px}
+ .tour{grid-template-columns:1fr;row-gap:24px}
+ .words{display:contents}
+ .words h2{grid-row:1}.words .serif{grid-row:2;margin:-12px 0 0}
+ .screen{grid-row:3;transform:none}
+ .lesson p{padding-right:0}
+ .serif{font-size:22px}
+ h2,.setup h2{font-size:clamp(27px,7.9vw,36px)}
+ .setup{display:block}.download{text-align:center}.setup .serif{margin:12px 0 20px;text-wrap:balance}
+ .summary{font-size:15px;margin:22px auto 4px;max-width:36ch}
+ .answers{margin-top:37px}.answers h2{margin-bottom:15px}
+ .family{padding:28px 0 22px}.home{display:block;text-align:center}.home a{display:inline-block;margin-top:6px}
+ .family nav{justify-content:center;flex-wrap:wrap;margin-top:13px;row-gap:16px}
+ .family nav a{width:33.3%;font-size:16px}
+ .family nav img{height:clamp(65px,17vw,84px);margin-bottom:6px}
+ .authors{flex-wrap:wrap;justify-content:center;text-align:left;gap:13px;padding:23px 0 calc(97px + env(safe-area-inset-bottom))}
+ .authors p{font-size:14px}.again{margin:auto 0}
+ .dock .wrap{width:94%;gap:5px}.dock .now,.dock .skip{display:none}.miniplay{width:38px;justify-content:center}
+ .dock .action{font-size:14px;padding:10px 9px 8px}.dock .change{font-size:14px;margin-right:4px}
+ .dock .wrap{justify-content:space-between}.dock .space{display:none}
+ .dock{padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
+ body:has(.dock.up) main{scroll-padding-bottom:76px}
+ dialog{padding:27px 21px 12px}dialog h2{font-size:26px}.route strong{font-size:18px}.route b{font-size:14px}
+.route{padding:15px 0}.route span{font-size:15px}
+}
+@media(max-width:395px){
+ .strip h2{font-size:19px}.continuous{font-size:14px}.playlist{column-gap:5%}.names>span{font-size:12px}
+ .signal{min-width:24px}
+ .names strong{font-size:16.5px}.listen{gap:7px}
+ .dock .action{letter-spacing:-.055em}.dock .change{font-size:13px}
+}
+@media(max-width:365px){
+ .title p{font-size:20px}.stage{height:170px}.chooser{gap:9px;font-size:14px}.note{right:-2%}
+ .options button{width:74px;font-size:14px}
+ .action{font-size:14px;padding-inline:11px}
+ .order .action,.download .action{width:98%}
+ .subline .mail{font-size:12.5px}.subline p{font-size:13px}
+ .strip{flex-wrap:wrap}.strip h2{font-size:18px}.continuous{font-size:13px;gap:4px}
+ div.volume input{width:30px}div.volume button{width:27px}
+ .playlist{column-gap:6%}.cut{display:grid;gap:2px}.names>span{font-size:13px}.names strong{font-size:17px}
+ .signal{height:30px}.signal svg{height:87%;top:7%}
+ .dock .action{font-size:13px;padding-inline:6px}
+ .dock .change{font-size:12px;margin-right:2px}.dock .wrap{gap:2px}
+ .route{grid-template-columns:1fr}.route strong{font-size:19px}.route b{font-weight:500}
+}
+@media(max-height:740px) and (max-width:760px){
+ .hero{padding-top:13px;padding-bottom:15px}.stage{height:clamp(145px,27vh,184px);margin-block:3px}
+ .title h1{width:min(66vw,272px)}.title p{font-size:20px;margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+ .family nav a:hover img,.screen:hover,.screen{transform:none}
+}
+html{scroll-padding-block:18px 86px}
+.continuous,.continuous span{white-space:nowrap;flex-shrink:0}
+.continuous{width:max-content}
+.playlist{align-items:stretch}
+.switch{left:46.9%;top:55.7%;width:12.4%}
+.title p{max-width:none;font-size:clamp(23px,2.28vw,34px);line-height:1.16}
+.title p em{color:#7a2749}
+.note{font-family:'Bradley Hand','Segoe Print','EB Garamond',serif}
+.hero{padding-top:clamp(45px,4.7vw,70px);padding-bottom:clamp(40px,4.1vw,62px)}
+.stage{isolation:isolate}
+.versions .chooser{margin-bottom:16px}
+.versions .route{padding-bottom:10px;margin-bottom:6px}
+[data-platform="win"] .options:before{transform:translateX(100%)}
+[data-platform="choose"] .options:after{content:"";position:absolute;left:50%;height:21px;width:1px;pointer-events:none;background:#aa8587}
+[data-platform="choose"] .subline p{font-size:14px}
+.lesson{scroll-margin-top:8px}
+@media(min-width:1101px) and (max-width:1280px){
+ .title p{font-size:2.38vw}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .hero{padding:35px 0 31px}
+ .title p{font-size:2.44vw}
+ .hero{grid-template-rows:auto auto}
+}
+@media(min-width:761px) and (max-width:900px){
+ .title p{font-size:clamp(21px,2.61vw,23px)}
+ .note{font-size:18px}
+}
+@media(max-width:760px){
+ .title{width:100%}.title p{font-size:clamp(19.4px,5.33vw,25px);line-height:1.12;margin-top:8px}
+ .hero{padding:22px 0 21px}
+ .stage{margin-block:11px 8px}
+ .cassette{top:47.5%}
+ .strip{gap:4px}
+ .note{font-size:clamp(16px,4.1vw,20px);width:22%;right:-2%;line-height:1.03}
+ .note svg{top:90%;width:47%;right:40%}
+ .subline p.mail:not([hidden]){display:block;font-size:13px;line-height:1.25;min-height:0}
+ [data-platform="choose"] .subline p{font-size:13px}
+ .options button{min-height:36px}
+ .titles{width:100%}
+ .setup .serif{font-size:20px}
+ .answers p,.lesson p{font-size:16px}
+ .mail{margin:0}
+ .versions .chooser{flex-wrap:wrap;gap:9px;margin-top:0}
+ .versions .options button{width:78px}
+}
+@media(max-width:365px){
+ .title p{font-size:clamp(17.7px,5.55vw,20px)}
+ .continuous .ico{width:18px;height:18px}
+ .strip h2{font-size:17px}
+ .strip .volume input{width:31px}
+ .subline p.mail:not([hidden]),[data-platform="choose"] .subline p{font-size:12px}
+}
+@media(max-height:740px) and (max-width:760px){
+ .hero{padding:14px 0}
+ .stage{margin:3px 0 4px}
+}
+.continuous .play{margin-left:0}
+@media (min-width:1101px){
+ .title p{font-size:clamp(26px,2.36vw,35px)}
+ .hero{grid-template-rows:auto auto}
+ .title,.order{position:relative;top:-4px}
+}
+@media (max-width:760px){
+ .subline{min-height:43px}
+ .order .subline p[data-help="choose"]{min-height:36px}
+ .strip{flex-wrap:nowrap}
+}
+@media (min-width:761px) and (max-width:880px){
+ .order .action,.download .action{padding-inline:10px;font-size:15px}
+}
+.subline .text{opacity:1}
+@media(min-width:761px){
+ .note.on{right:-2%;max-width:23%;white-space:normal;line-height:1.03}
+ .note.on svg{top:98%}
+}
+@media(max-width:760px){
+ .subline{min-height:46px}
+ .subline p[data-help="choose"]{line-height:1.3;text-wrap:balance}
+}
+@media(max-width:380px){
+ .dock .wrap{gap:3px}
+ .dock .change{font-size:12px}
+}
+@media(max-height:610px) and (max-width:760px){
+ .subline{min-height:43px}
+ .subline p.mail:not([hidden]){font-size:12px}
+}
+@media(min-width:1101px) and (max-width:1260px){
+ .note.on{font-size:20px}
+}
+.order .subline p.mail:not([hidden]){display:block;font-size:clamp(14px,1vw,16px);line-height:1.45;min-height:0;margin-top:2px}
+.order .subline{margin-top:13px}
+.cassette{top:44%}
+.stage .note{top:6%}
+.signal{color:#79707e}
+@media(min-width:761px){
+ .hero{padding-block:clamp(33px,3.8vw,58px) clamp(26px,3.15vw,51px)}
+ .order{margin-top:clamp(19px,1.95vw,27px)}
+ .stage .cassette{width:min(59%,398px)}
+ .title,.order{top:0}
+ .subline{min-height:55px}
+ .audition{padding:clamp(19px,1.68vw,30px) 0 clamp(26px,2.25vw,38px)}
+ .strip{margin-bottom:16px}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .stage .note{top:-3%;right:0}
+ .stage .cassette{width:min(62%,320px);top:43%}
+ .order .subline p.mail:not([hidden]){font-size:13.5px}
+}
+@media(min-width:761px) and (max-width:900px){
+ .stage .note{top:-5%}
+ .stage .cassette{width:68%}
+ .hero{padding-top:32px;padding-bottom:24px}
+ .order .subline p.mail:not([hidden]){font-size:13px}
+}
+@media(max-width:760px){
+ .stage{height:clamp(177px,51vw,245px);margin:9px 0 44px}
+ .stage .note{top:-2%}
+ .cassette{top:46%}
+ .order .subline{margin-top:10px;min-height:46px}
+ .order .subline p.mail:not([hidden]){font-size:13px;margin-top:0}
+ .hero{padding-block:19px 11px}
+ .strip h2{font-size:clamp(18px,5.1vw,23px)}
+ .continuous{font-size:14px;gap:5px}
+ .strip{margin-bottom:6px}
+ .audition{padding-top:12px}
+}
+@media(max-width:369px){
+ .strip h2{font-size:16.5px}.continuous{font-size:13px}
+ .order .subline p.mail:not([hidden]){font-size:12px}
+}
+@media(max-height:740px) and (max-width:760px){
+ .stage{height:clamp(147px,27dvh,181px);margin-block:5px 35px}
+ .hero{padding-block:12px 6px}
+ .order{margin-top:3px}
+}
+.tape-key{position:absolute;top:44%;display:grid;place-items:center;width:clamp(44px,3.45vw,52px);aspect-ratio:1;border:1px solid #48253c42;border-radius:50%;transform:translateY(-50%);background:var(--cream);box-shadow:0 3px 7px #52283709;transition:background .16s,color .16s,box-shadow .16s}
+.tape-key.back{left:6%}
+.tape-key.forward{right:4%}
+.tape-key .ico{width:45%}
+.tape-key:active{box-shadow:inset 0 3px 7px #48253c24}
+@media(hover:hover){.tape-key:hover{background:var(--ink);color:var(--cream)}}
+.song-row{position:absolute;left:51%;transform:translateX(-50%);bottom:0;max-width:98%;width:max-content;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.song-row .listen{font:italic 400 clamp(20px,1.7vw,27px)/1.1 var(--serif);gap:10px;min-height:44px}
+.song-row .round{width:30px}
+.song-row .signal{flex:0 0 auto;width:clamp(85px,8.3vw,142px);height:44px}
+.song-row .signal svg{height:64%;top:18%}
+.song-row .runtime{font:400 15px var(--mono);letter-spacing:-.03em;color:var(--dark)}
+.signal input{appearance:none;border:0;background:none;cursor:ew-resize;z-index:1}
+.signal input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.signal input::-moz-range-thumb{width:1px;border:0}
+.signal .ink{pointer-events:none}
+[data-take].selected .signal:after{border-radius:2px}
+[data-take].selected .signal{color:#aa91a1}
+.photo{position:relative;background:white;border-radius:8px;box-shadow:0 20px 48px -20px #57264238,0 2px 8px #3322330d}
+.photo .screen{width:100%;position:static;display:block;transform:none;cursor:zoom-in}
+.screen img{width:100%;border-radius:8px}
+.screen img,.zoom img{clip-path:polygon(0 0,100% 0,100% 54.4%,90.5% 54.4%,90.5% 60.6%,100% 60.6%,100% 100%,0 100%)}
+.screen .magnify{right:-11px;bottom:-12px;box-shadow:0 3px 6px #49293808}
+.areas{position:absolute;left:1%;right:10%;top:53.5%;height:8%;display:grid;grid-template-columns:17% 19% 24% 23% 17%}
+.areas button:focus-visible{outline-offset:-2px;outline:2px solid var(--ink)}
+.lesson summary:after{content:'';width:8px;height:8px;border-top:1.6px solid;border-right:1.6px solid;transform:rotate(45deg);margin-right:6px}
+.lesson[open] summary:after{content:"";transform:rotate(135deg)}
+.lesson[open] summary{color:var(--ink)}
+.lesson p{max-width:47ch}
+@media(min-width:761px) and (max-width:1100px){
+ .tape-key.back{left:1%}.tape-key.forward{right:0}.song-row{gap:8px}
+ .song-row .signal{width:77px}
+ .lesson summary{min-height:50px;padding:13px 0}
+ .photo{align-self:start;margin-top:clamp(40px,8vw,85px)}
+}
+@media(max-width:760px){
+ .photo{grid-row:3}
+ .screen .magnify{width:39px;height:39px;bottom:-13px}
+ .tape-key.back{left:5%}.tape-key.forward{right:5%}
+ .tape-key{top:48%}
+ .song-row{bottom:-35px;left:50%;gap:9px}
+ .song-row .signal{width:clamp(68px,21vw,108px)}
+ .song-row .listen{font-size:20px;gap:7px}
+ .song-row .round{width:27px}
+ .song-row .runtime{font-size:14px}
+ .stage{margin-bottom:49px}
+ .lesson summary{min-height:51px;padding-block:14px 12px}
+}
+@media(max-width:369px){
+ .tape-key.back{left:1%}.tape-key.forward{right:1%}
+ .song-row .listen{font-size:18px}.song-row{gap:6px}
+}
+.tools{display:none}
+@media(max-width:760px){
+ .tools{display:flex;border-bottom:1px solid #6e536250;margin-top:-6px;margin-bottom:16px}
+ .tools button{flex:1;font:700 clamp(15px,4.3vw,19px)/1.1 var(--mono);min-height:45px;border-bottom:2px solid transparent;margin-bottom:-1px;color:#564656;letter-spacing:-.04em}
+ .tools [aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+ .lesson:not([open]){display:none}
+ details.lesson{border:0}
+ .lesson summary{pointer-events:none;min-height:auto;padding:3px 0 7px}
+ .lesson summary:after{display:none}
+ .lesson p{padding-bottom:0;max-width:none;text-wrap:pretty}
+ .lessons{min-height:188px}
+}
+a.action,a.action:hover{display:inline-block;color:white;text-decoration:none;min-height:0;align-content:center}a.route{color:inherit;text-decoration:none}.dock a.action{min-height:44px}
+</style>
+</head><body>
+<main id="top">
+<section class="cover" aria-labelledby="title">
+<canvas class="ribbon" aria-hidden="true"></canvas>
+<div class="wrap hero">
+<div class="title">
+<h1 id="title"><img alt="DEM-Osc" src="assets/dem-osc.svg" width="867" height="171"></h1>
+<p>Five vintage oscillators, one <em>free synth.</em><br> All 25 presets are yours to keep.</p>
+</div>
+<div class="stage"><span class="sr" id="tape-help">Shuffle six presets and one song without repeats. Drag across the tape to rewind or fast-forward. You can also seek with the waveforms below.</span>
+<button type="button" class="cassette" aria-describedby="tape-help" aria-label="Play the tape" title="Play the tape">
+<span class="deck">
+<picture><source media="(max-width:760px)" srcset="assets/tape-small.webp"><img class="shell" alt="" src="assets/ck-tape-body.webp" width="600" height="600" fetchpriority="high" draggable="false"></picture>
+<img class="hub left" alt="" src="assets/ck-tape-hubleft.webp" width="109" height="109" draggable="false">
+<img class="hub right" alt="" src="assets/ck-tape-hubright.webp" width="112" height="112" draggable="false">
+<span class="switch"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span>
+</span></button>
+<button type="button" class="note"><span>Tap the tape</span><svg aria-hidden="true" viewBox="0 0 67 43"><path d="M64 4C58 16 46 25 30 29C20 32 14 32 5 31 M16 21Q10 25 4 31Q7 34 17 40"/></svg></button>
+<button type="button" class="tape-key back" aria-label="Previous sound" data-prev><svg class="ico previous" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v16L8 12zM7 4H4v16h3z"/></svg></button>
+<button type="button" class="tape-key forward" aria-label="Next sound" data-next><svg class="ico next" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16l12-8zM17 4h3v16h-3z"/></svg></button>
+<div class="song-row" data-take="6"><button type="button" class="listen"><span class="sr verb">Play </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><i>Tapes and Honey</i></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-6" d="M1.5 11.6v8.7M4.5 11.6v8.7M7.5 10.6v10.8M10.5 10.6v10.8M13.5 9.7v12.7M16.5 9.1v13.8M19.5 8.6v14.8M22.5 7.5v16.9M25.5 8.0v15.9M28.5 7.7v16.7M31.5 6.8v18.5M34.5 6.3v19.5M37.5 5.7v20.5M40.5 6.8v18.5M43.5 5.3v21.5M46.5 6.5v19.0M49.5 6.3v19.5M52.5 5.7v20.5M55.5 7.1v17.7M58.5 4.6v22.7M61.5 5.0v22.0M64.5 4.1v23.7M67.5 3.2v25.6M70.5 5.1v21.7M73.5 4.1v23.7M76.5 5.0v22.0M79.5 3.4v25.1M82.5 5.3v21.5M85.5 4.3v23.5M88.5 3.1v25.9M91.5 3.5v24.9M94.5 2.9v26.1M97.5 3.5v24.9M100.5 2.7v26.6M103.5 2.7v26.6M106.5 3.9v24.2M109.5 2.0v28.0M112.5 5.6v20.8M115.5 4.0v23.9M118.5 4.4v23.2M121.5 5.7v20.5M124.5 3.2v25.6M127.5 4.5v23.0M130.5 4.4v23.2M133.5 4.5v23.0M136.5 5.1v21.7M139.5 4.1v23.7M142.5 4.9v22.2M145.5 4.5v23.0M148.5 4.9v22.2M151.5 5.5v21.0M154.5 5.9v20.3M157.5 13.6v4.7M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 11.6v8.7M4.5 11.6v8.7M7.5 10.6v10.8M10.5 10.6v10.8M13.5 9.7v12.7M16.5 9.1v13.8M19.5 8.6v14.8M22.5 7.5v16.9M25.5 8.0v15.9M28.5 7.7v16.7M31.5 6.8v18.5M34.5 6.3v19.5M37.5 5.7v20.5M40.5 6.8v18.5M43.5 5.3v21.5M46.5 6.5v19.0M49.5 6.3v19.5M52.5 5.7v20.5M55.5 7.1v17.7M58.5 4.6v22.7M61.5 5.0v22.0M64.5 4.1v23.7M67.5 3.2v25.6M70.5 5.1v21.7M73.5 4.1v23.7M76.5 5.0v22.0M79.5 3.4v25.1M82.5 5.3v21.5M85.5 4.3v23.5M88.5 3.1v25.9M91.5 3.5v24.9M94.5 2.9v26.1M97.5 3.5v24.9M100.5 2.7v26.6M103.5 2.7v26.6M106.5 3.9v24.2M109.5 2.0v28.0M112.5 5.6v20.8M115.5 4.0v23.9M118.5 4.4v23.2M121.5 5.7v20.5M124.5 3.2v25.6M127.5 4.5v23.0M130.5 4.4v23.2M133.5 4.5v23.0M136.5 5.1v21.7M139.5 4.1v23.7M142.5 4.9v22.2M145.5 4.5v23.0M148.5 4.9v22.2M151.5 5.5v21.0M154.5 5.9v20.3M157.5 13.6v4.7M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="Seek Tapes and Honey" type="range" min="0" max="85.58141666666667" step=".01" value="0"></div><span class="runtime">1:26</span></div>
+</div>
+<div class="order" id="get">
+<div class="chooser" role="group" aria-label="Choose your computer"><span>Your computer</span><div class="options"><button type="button" data-os="mac" aria-pressed="false">Mac</button><button type="button" data-os="win" aria-pressed="false">Windows</button></div></div>
+<div class="cta-line"><a class="action no-prefetch" href="#versions" target="_top" data-get><span aria-hidden="true">[</span> <b data-label>Get DEM-Osc free</b> <span aria-hidden="true">]</span></a></div>
+<div class="subline">
+<p data-help="mac" hidden>VST3 &amp; AU <span>/</span> <button type="button" class="plain" data-kontakt>Prefer Kontakt?</button></p>
+<p data-help="kontakt" hidden><span class="text">Runs in the free</span> <button type="button" class="plain" data-format>Kontakt Player</button></p>
+<p data-help="choose">Pick Mac or Windows. We’ll email you after checkout.</p>
+<p class="mail">Check out free and we’ll email you the link.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="audition" id="hear" aria-label="Hear six of the 25 presets">
+<div class="wrap">
+<div class="strip"><h2>Preset demos</h2>
+<button type="button" class="continuous"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><span>Play all six</span></button>
+<div class="space"></div>
+<div class="volume"><button type="button" aria-label="Mute"><svg class="ico volume" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l5-5v16l-5-5H2Z"/><path d="M14 8q4 4 0 8M17 5q7 7 0 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg><svg class="ico muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l5-5v16l-5-5H2Z"/><path d="m15 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg></button><input type="range" min="0" max="100" value="35" aria-label="Volume"></div>
+</div>
+<div class="playlist"><div class="cut" data-take="0"><button type="button" class="listen"><span class="sr verb">Play </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="names"><strong>Pad</strong> <span>Winter Pad</span></span></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-0" d="M1.5 10.5v11.0M4.5 8.8v14.3M7.5 5.9v20.3M10.5 4.1v23.7M13.5 3.9v24.2M16.5 4.0v23.9M19.5 4.9v22.2M22.5 5.1v21.7M25.5 6.0v20.0M28.5 4.9v22.2M31.5 3.8v24.4M34.5 3.2v25.6M37.5 3.4v25.1M40.5 3.9v24.2M43.5 6.0v20.0M46.5 5.5v21.0M49.5 5.0v22.0M52.5 4.5v23.0M55.5 3.4v25.1M58.5 3.1v25.9M61.5 2.5v27.1M64.5 3.3v25.4M67.5 4.1v23.7M70.5 5.4v21.2M73.5 5.5v21.0M76.5 3.1v25.9M79.5 4.4v23.2M82.5 3.7v24.7M85.5 2.8v26.3M88.5 3.9v24.2M91.5 4.6v22.7M94.5 3.8v24.4M97.5 3.8v24.4M100.5 6.6v18.7M103.5 5.6v20.8M106.5 5.1v21.7M109.5 8.0v15.9M112.5 5.9v20.3M115.5 5.1v21.7M118.5 6.1v19.8M121.5 5.9v20.3M124.5 5.5v21.0M127.5 6.6v18.7M130.5 7.9v16.2M133.5 7.8v16.4M136.5 8.4v15.1M139.5 9.2v13.5M142.5 10.9v10.2M145.5 10.8v10.5M148.5 11.9v8.1M151.5 13.0v6.0M154.5 13.5v5.0M157.5 14.5v3.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 10.5v11.0M4.5 8.8v14.3M7.5 5.9v20.3M10.5 4.1v23.7M13.5 3.9v24.2M16.5 4.0v23.9M19.5 4.9v22.2M22.5 5.1v21.7M25.5 6.0v20.0M28.5 4.9v22.2M31.5 3.8v24.4M34.5 3.2v25.6M37.5 3.4v25.1M40.5 3.9v24.2M43.5 6.0v20.0M46.5 5.5v21.0M49.5 5.0v22.0M52.5 4.5v23.0M55.5 3.4v25.1M58.5 3.1v25.9M61.5 2.5v27.1M64.5 3.3v25.4M67.5 4.1v23.7M70.5 5.4v21.2M73.5 5.5v21.0M76.5 3.1v25.9M79.5 4.4v23.2M82.5 3.7v24.7M85.5 2.8v26.3M88.5 3.9v24.2M91.5 4.6v22.7M94.5 3.8v24.4M97.5 3.8v24.4M100.5 6.6v18.7M103.5 5.6v20.8M106.5 5.1v21.7M109.5 8.0v15.9M112.5 5.9v20.3M115.5 5.1v21.7M118.5 6.1v19.8M121.5 5.9v20.3M124.5 5.5v21.0M127.5 6.6v18.7M130.5 7.9v16.2M133.5 7.8v16.4M136.5 8.4v15.1M139.5 9.2v13.5M142.5 10.9v10.2M145.5 10.8v10.5M148.5 11.9v8.1M151.5 13.0v6.0M154.5 13.5v5.0M157.5 14.5v3.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="Seek Winter Pad" type="range" min="0" max="8" step=".01" value="0"></div></div><div class="cut" data-take="1"><button type="button" class="listen"><span class="sr verb">Play </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="names"><strong>Keys</strong> <span>Dem EP</span></span></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-1" d="M1.5 3.8v24.4M4.5 2.6v26.8M7.5 3.8v24.4M10.5 7.3v17.5M13.5 8.2v15.6M16.5 7.9v16.2M19.5 9.7v12.7M22.5 10.5v11.0M25.5 11.1v9.9M28.5 11.2v9.6M31.5 10.8v10.5M34.5 9.9v12.1M37.5 11.2v9.6M40.5 12.4v7.2M43.5 12.2v7.5M46.5 13.2v5.7M49.5 13.2v5.7M52.5 13.8v4.4M55.5 14.7v2.6M58.5 14.9v2.3M61.5 14.9v2.3M64.5 14.7v2.6M67.5 14.7v2.6M70.5 14.7v2.6M73.5 15.0v2.0M76.5 15.0v2.0M79.5 15.0v2.0M82.5 15.0v2.0M85.5 15.0v2.0M88.5 15.0v2.0M91.5 15.0v2.0M94.5 15.0v2.0M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 3.8v24.4M4.5 2.6v26.8M7.5 3.8v24.4M10.5 7.3v17.5M13.5 8.2v15.6M16.5 7.9v16.2M19.5 9.7v12.7M22.5 10.5v11.0M25.5 11.1v9.9M28.5 11.2v9.6M31.5 10.8v10.5M34.5 9.9v12.1M37.5 11.2v9.6M40.5 12.4v7.2M43.5 12.2v7.5M46.5 13.2v5.7M49.5 13.2v5.7M52.5 13.8v4.4M55.5 14.7v2.6M58.5 14.9v2.3M61.5 14.9v2.3M64.5 14.7v2.6M67.5 14.7v2.6M70.5 14.7v2.6M73.5 15.0v2.0M76.5 15.0v2.0M79.5 15.0v2.0M82.5 15.0v2.0M85.5 15.0v2.0M88.5 15.0v2.0M91.5 15.0v2.0M94.5 15.0v2.0M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="Seek Dem EP" type="range" min="0" max="6" step=".01" value="0"></div></div><div class="cut" data-take="2"><button type="button" class="listen"><span class="sr verb">Play </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="names"><strong>Bass</strong> <span>Big Stack</span></span></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-2" d="M1.5 5.5v21.0M4.5 2.0v28.0M7.5 2.2v27.5M10.5 2.6v26.8M13.5 3.1v25.9M16.5 3.2v25.6M19.5 3.4v25.1M22.5 3.4v25.1M25.5 3.7v24.7M28.5 3.5v24.9M31.5 3.7v24.7M34.5 3.5v24.9M37.5 3.5v24.9M40.5 3.4v25.1M43.5 3.4v25.1M46.5 3.4v25.1M49.5 3.2v25.6M52.5 3.1v25.9M55.5 2.8v26.3M58.5 2.8v26.3M61.5 2.7v26.6M64.5 2.9v26.1M67.5 2.9v26.1M70.5 3.2v25.6M73.5 2.9v26.1M76.5 3.1v25.9M79.5 9.1v13.8M82.5 15.0v2.0M85.5 15.0v2.0M88.5 15.0v2.0M91.5 15.0v2.0M94.5 15.0v2.0M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 5.5v21.0M4.5 2.0v28.0M7.5 2.2v27.5M10.5 2.6v26.8M13.5 3.1v25.9M16.5 3.2v25.6M19.5 3.4v25.1M22.5 3.4v25.1M25.5 3.7v24.7M28.5 3.5v24.9M31.5 3.7v24.7M34.5 3.5v24.9M37.5 3.5v24.9M40.5 3.4v25.1M43.5 3.4v25.1M46.5 3.4v25.1M49.5 3.2v25.6M52.5 3.1v25.9M55.5 2.8v26.3M58.5 2.8v26.3M61.5 2.7v26.6M64.5 2.9v26.1M67.5 2.9v26.1M70.5 3.2v25.6M73.5 2.9v26.1M76.5 3.1v25.9M79.5 9.1v13.8M82.5 15.0v2.0M85.5 15.0v2.0M88.5 15.0v2.0M91.5 15.0v2.0M94.5 15.0v2.0M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="Seek Big Stack" type="range" min="0" max="5" step=".01" value="0"></div></div><div class="cut" data-take="3"><button type="button" class="listen"><span class="sr verb">Play </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="names"><strong>Lead</strong> <span>Tube Army</span></span></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-3" d="M1.5 8.8v14.3M4.5 6.0v20.0M7.5 4.9v22.2M10.5 5.1v21.7M13.5 3.5v24.9M16.5 3.4v25.1M19.5 3.1v25.9M22.5 3.1v25.9M25.5 3.2v25.6M28.5 3.1v25.9M31.5 2.7v26.6M34.5 2.9v26.1M37.5 2.8v26.3M40.5 2.5v27.1M43.5 2.5v27.1M46.5 2.6v26.8M49.5 2.1v27.8M52.5 2.1v27.8M55.5 2.4v27.3M58.5 2.0v28.0M61.5 2.2v27.5M64.5 2.4v27.3M67.5 2.0v28.0M70.5 2.4v27.3M73.5 2.7v26.6M76.5 2.1v27.8M79.5 2.5v27.1M82.5 2.9v26.1M85.5 7.9v16.2M88.5 11.5v9.0M91.5 11.5v9.0M94.5 11.5v9.0M97.5 14.5v3.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 8.8v14.3M4.5 6.0v20.0M7.5 4.9v22.2M10.5 5.1v21.7M13.5 3.5v24.9M16.5 3.4v25.1M19.5 3.1v25.9M22.5 3.1v25.9M25.5 3.2v25.6M28.5 3.1v25.9M31.5 2.7v26.6M34.5 2.9v26.1M37.5 2.8v26.3M40.5 2.5v27.1M43.5 2.5v27.1M46.5 2.6v26.8M49.5 2.1v27.8M52.5 2.1v27.8M55.5 2.4v27.3M58.5 2.0v28.0M61.5 2.2v27.5M64.5 2.4v27.3M67.5 2.0v28.0M70.5 2.4v27.3M73.5 2.7v26.6M76.5 2.1v27.8M79.5 2.5v27.1M82.5 2.9v26.1M85.5 7.9v16.2M88.5 11.5v9.0M91.5 11.5v9.0M94.5 11.5v9.0M97.5 14.5v3.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="Seek Tube Army" type="range" min="0" max="5" step=".01" value="0"></div></div><div class="cut" data-take="4"><button type="button" class="listen"><span class="sr verb">Play </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="names"><strong>Strings</strong> <span>Dem Ensemble</span></span></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-4" d="M1.5 12.1v7.8M4.5 12.1v7.8M7.5 10.6v10.8M10.5 7.7v16.7M13.5 8.2v15.6M16.5 7.0v18.0M19.5 5.4v21.2M22.5 5.9v20.3M25.5 5.6v20.8M28.5 6.6v18.7M31.5 5.4v21.2M34.5 6.1v19.8M37.5 2.0v28.0M40.5 4.0v23.9M43.5 6.1v19.8M46.5 7.3v17.5M49.5 7.4v17.2M52.5 7.1v17.7M55.5 7.7v16.7M58.5 9.1v13.8M61.5 8.8v14.3M64.5 8.8v14.3M67.5 10.1v11.9M70.5 10.3v11.3M73.5 9.8v12.4M76.5 10.1v11.9M79.5 9.8v12.4M82.5 10.9v10.2M85.5 12.8v6.3M88.5 14.0v4.0M91.5 14.3v3.4M94.5 14.9v2.3M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 12.1v7.8M4.5 12.1v7.8M7.5 10.6v10.8M10.5 7.7v16.7M13.5 8.2v15.6M16.5 7.0v18.0M19.5 5.4v21.2M22.5 5.9v20.3M25.5 5.6v20.8M28.5 6.6v18.7M31.5 5.4v21.2M34.5 6.1v19.8M37.5 2.0v28.0M40.5 4.0v23.9M43.5 6.1v19.8M46.5 7.3v17.5M49.5 7.4v17.2M52.5 7.1v17.7M55.5 7.7v16.7M58.5 9.1v13.8M61.5 8.8v14.3M64.5 8.8v14.3M67.5 10.1v11.9M70.5 10.3v11.3M73.5 9.8v12.4M76.5 10.1v11.9M79.5 9.8v12.4M82.5 10.9v10.2M85.5 12.8v6.3M88.5 14.0v4.0M91.5 14.3v3.4M94.5 14.9v2.3M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="Seek Dem Ensemble" type="range" min="0" max="6" step=".01" value="0"></div></div><div class="cut" data-take="5"><button type="button" class="listen"><span class="sr verb">Play </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="names"><strong>Brass</strong> <span>1984</span></span></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-5" d="M1.5 5.7v20.5M4.5 3.1v25.9M7.5 4.0v23.9M10.5 7.7v16.7M13.5 9.8v12.4M16.5 10.1v11.9M19.5 9.5v13.0M22.5 7.9v16.2M25.5 7.7v16.7M28.5 7.5v16.9M31.5 8.2v15.6M34.5 8.8v14.3M37.5 8.8v14.3M40.5 8.7v14.6M43.5 7.9v16.2M46.5 7.9v16.2M49.5 7.8v16.4M52.5 8.4v15.1M55.5 14.0v4.0M58.5 15.0v2.0M61.5 15.0v2.0M64.5 15.0v2.0M67.5 15.0v2.0M70.5 15.0v2.0M73.5 15.0v2.0M76.5 15.0v2.0M79.5 15.0v2.0M82.5 15.0v2.0M85.5 15.0v2.0M88.5 15.0v2.0M91.5 15.0v2.0M94.5 15.0v2.0M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 5.7v20.5M4.5 3.1v25.9M7.5 4.0v23.9M10.5 7.7v16.7M13.5 9.8v12.4M16.5 10.1v11.9M19.5 9.5v13.0M22.5 7.9v16.2M25.5 7.7v16.7M28.5 7.5v16.9M31.5 8.2v15.6M34.5 8.8v14.3M37.5 8.8v14.3M40.5 8.7v14.6M43.5 7.9v16.2M46.5 7.9v16.2M49.5 7.8v16.4M52.5 8.4v15.1M55.5 14.0v4.0M58.5 15.0v2.0M61.5 15.0v2.0M64.5 15.0v2.0M67.5 15.0v2.0M70.5 15.0v2.0M73.5 15.0v2.0M76.5 15.0v2.0M79.5 15.0v2.0M82.5 15.0v2.0M85.5 15.0v2.0M88.5 15.0v2.0M91.5 15.0v2.0M94.5 15.0v2.0M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="Seek 1984" type="range" min="0" max="5" step=".01" value="0"></div></div></div>
+<p role="status" class="sr" id="status"></p>
+<div id="failed" hidden>That sound didn’t load. <button type="button" class="plain" data-retry>Try again</button></div>
+</div>
+</section>
+<section class="inside" id="inside">
+<div class="wrap tour">
+<div class="words">
+<h2>Inside DEM-Osc</h2>
+<p class="serif">We sampled five vintage synths for our <a href="https://clayandkelsy.com/shopcki/" target="_top">Osc Collection</a>. You get one oscillator from each in DEM-Osc.</p>
+<div class="lessons"><div class="tools" role="group" aria-label="Choose a panel"><button type="button" data-tab="voices" aria-pressed="true">Osc</button><button type="button" data-tab="space" aria-pressed="false">FX</button><button type="button" data-tab="filter" aria-pressed="false">Filter</button><button type="button" data-tab="steps" aria-pressed="false">Steps</button><button type="button" data-tab="feel" aria-pressed="false">Glide</button></div><details class="lesson" name="tour" data-mode="voices" data-panel="EnvCut" open><summary>Three oscillators at a time</summary><p>Pick a saw, triangle, square, sync or chip wave for each voice. Tune them apart and let them drift.</p></details><details class="lesson" name="tour" data-mode="space" data-panel="RevDel" ><summary>Four reverb spaces</summary><p>Send a sound through one of our four convolution spaces. The Reverb/FX tab is where you set the mix.</p></details><details class="lesson" name="tour" data-mode="filter" data-panel="LfoSeq" ><summary>Filter &amp; mod wheel</summary><p>Set the speed and shape of the filter LFO. Map several controls to the mod wheel and move them together.</p></details><details class="lesson" name="tour" data-mode="steps" data-panel="Stepped" ><summary>Stepped sequencer</summary><p>Each note you play moves the sequencer forward one step. Pick a different wave for each step.</p></details><details class="lesson" name="tour" data-mode="feel" data-panel="Misc" ><summary>Glide and vibrato</summary><p>Glide between notes, add a little vibrato and ride the mod wheel.</p></details></div>
+</div>
+<div class="photo">
+<button type="button" class="screen" aria-haspopup="dialog" aria-label="Enlarge the DEM-Osc interface">
+<img alt="DEM-Osc for Mac showing Env/Cut" width="1899" height="1569" src="assets/panel-EnvCut.webp" loading="lazy">
+<span class="magnify"><svg class="ico magnifier" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" stroke="currentColor" fill="none" stroke-width="1.7"/><path d="M16 16l6 6M7 10.5h7m-3.5-3.5v7" fill="none" stroke-width="1.8" stroke="currentColor" stroke-linecap="round"/></svg></span></button>
+<div class="areas" role="group" aria-label="Instrument tabs"><button type="button" data-view="voices" aria-pressed="true" aria-label="Env/Cut"></button><button type="button" data-view="space" aria-pressed="false" aria-label="Reverb/FX"></button><button type="button" data-view="filter" aria-pressed="false" aria-label="C-LFO/ModW"></button><button type="button" data-view="steps" aria-pressed="false" aria-label="Stepped Seq"></button><button type="button" data-view="feel" aria-pressed="false" aria-label="Vib/Misc"></button></div>
+</div>
+</div>
+</section>
+<section class="setup wrap" id="versions" aria-labelledby="choose">
+<div class="download"><h2 id="choose">Get DEM-Osc free</h2>
+<p class="serif">Choose the computer you make music on.</p>
+<div class="chooser" role="group" aria-label="Choose your computer"><span>Your computer</span><div class="options"><button type="button" data-os="mac" aria-pressed="false">Mac</button><button type="button" data-os="win" aria-pressed="false">Windows</button></div></div>
+<div class="cta-line"><a class="action no-prefetch" href="#versions" target="_top" data-get><span aria-hidden="true">[</span> <b data-label>Get DEM-Osc free</b> <span aria-hidden="true">]</span></a></div>
+<p class="summary" data-summary>We’ll email you after checkout.</p>
+<button type="button" data-versions class="plain">Compare both versions</button>
+</div>
+<div class="answers" id="faq"><h2>Before you download</h2><details><summary>Is DEM-Osc really free?</summary><p>Yes. It’s yours to keep, with no trial and no timer. A few of the deeper effects are saved for the paid <a href="https://clayandkelsy.com/shopcki/" target="_top">Osc Collection</a>.</p></details><details><summary>Which version should I get?</summary><p>On a Mac, the VST3 and AU plugin runs in your DAW without any extra software. On Windows, choose the Kontakt version. It also works on Mac. You only need the <a href="https://www.native-instruments.com/products/kontakt-player" target="_blank" rel="noopener">free Kontakt Player</a>.<br><button type="button" class="plain" data-versions>Choose a version</button></p></details><details><summary>Can I get it on my phone?</summary><p>You can listen here and check out free on your phone. Pick the computer you make music on. We’ll email the download link for the Mac plugin or the serial for Kontakt. Both versions run on a computer.</p></details><details><summary>How do I install it?</summary><p>On Mac, open the installer and follow the steps, then rescan your plugins if your DAW doesn’t spot DEM-Osc right away. For Kontakt, add the serial we email you in Native Access. <a href="https://clayandkelsy.com/install-guide-faq/" target="_top">Installation guide</a></p></details><details><summary>Where can I get help?</summary><p>For setup and updates, see our <a href="https://clayandkelsy.com/install-guide-faq/" target="_top">installation guide</a>. If you’re stuck, <a href="https://clayandkelsy.com/contact-us/" target="_top">write to us</a>.</p></details></div>
+</section>
+<section class="family" id="bundle"><div class="wrap">
+<div class="home"><h2>The Osc Collection</h2><a href="https://clayandkelsy.com/shopcki/" target="_top">Hear all five synths</a></div>
+<nav aria-label="Meet the five instruments"><a href="https://clayandkelsy.com/pro-osc/" target="_top"><img data-art="assets/family-pro.webp" alt="" loading="lazy" width="185" height="143">Pro-Osc</a><a href="https://clayandkelsy.com/chip-osc/" target="_top"><img data-art="assets/family-chip.webp" alt="" loading="lazy" width="185" height="143">Chip-Osc</a><a href="https://clayandkelsy.com/jx-osc/" target="_top"><img data-art="assets/family-jx.webp" alt="" loading="lazy" width="185" height="143">JX-Osc</a><a href="https://clayandkelsy.com/digi-osc/" target="_top"><img data-art="assets/family-digi.webp" alt="" loading="lazy" width="185" height="143">Digi-Osc</a><a href="https://clayandkelsy.com/moo-osc/" target="_top"><img data-art="assets/family-moo.webp" alt="" loading="lazy" width="185" height="143">Moo-Osc</a></nav>
+</div></section>
+<footer class="wrap authors"><div class="pair"><img loading="lazy" src="assets/clay.webp" width="60" height="60" alt="Clay"><img loading="lazy" src="assets/kelsy.webp" width="60" height="60" alt="Kelsy"></div>
+<p>Made by <a href="https://clayandkelsy.com/aboutus/" target="_top">Clay &amp; Kelsy</a><br>Making instruments since 2021.</p>
+<a class="again" href="#top"><svg class="ico previous" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v16L8 12zM7 4H4v16h3z"/></svg> Back to the tape</a></footer>
+</main>
+<aside class="dock" aria-label="DEM-Osc shortcuts" inert>
+<div class="wrap"><button type="button" class="miniplay" aria-label="Play the tape"><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="now">DEM-Osc</span></button>
+<button type="button" class="skip" data-next aria-label="Next sound"><svg class="ico next" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16l12-8zM17 4h3v16h-3z"/></svg></button>
+<div class="space"></div>
+<button type="button" class="change plain" data-versions>Mac or Windows</button>
+<a class="action no-prefetch" href="#versions" target="_top" data-get><span aria-hidden="true">[</span> <b data-label>Get DEM-Osc free</b> <span aria-hidden="true">]</span></a></div>
+</aside>
+
+<dialog class="versions" aria-labelledby="which"><button type="button" class="dismiss" aria-label="Close" data-dismiss><svg class="ico close" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19" stroke-width="2.2" stroke="currentColor" stroke-linecap="round"/></svg></button><h2 id="which">Two ways to play it</h2>
+<p class="serif">Both are free. Pick one for your computer.</p><div class="chooser" role="group" aria-label="Choose your computer"><span>Your computer</span><div class="options"><button type="button" data-os="mac" aria-pressed="false">Mac</button><button type="button" data-os="win" aria-pressed="false">Windows</button></div></div>
+<a class="route no-prefetch" data-route="mac" target="_top" href="https://clayandkelsy.com/checkout/?add-to-cart=6322&amp;quantity=1"><strong>Mac</strong><b>VST3 &amp; AU</b><span>The Mac plugin runs in your DAW. We’ll email your download link.</span><u>Get the Mac plugin free</u></a>
+<a class="route no-prefetch" data-route="kontakt" target="_top" href="https://clayandkelsy.com/checkout/?add-to-cart=2042&amp;quantity=1"><strong>Mac &amp; Windows</strong><b>Kontakt Player</b><span>Add the serial we email you in Native Access and open DEM-Osc in the free Kontakt Player.</span><u>Get it for Kontakt free</u></a>
+</dialog>
+<dialog class="zoom" aria-label="DEM-Osc close-up"><button type="button" class="dismiss" aria-label="Close" data-dismiss><svg class="ico close" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19" stroke-width="2.2" stroke="currentColor" stroke-linecap="round"/></svg></button><div tabindex="0" role="region" aria-label="Enlarged instrument, scroll to inspect"><img alt="DEM-Osc interface, full size"></div><button type="button" class="scale">View actual size</button></dialog>
+<audio preload="none"></audio>
+<noscript><p>Turn on JavaScript to preview DEM-Osc.</p></noscript>
+<script src="assets/recordings.js"></script><script src="assets/player.js"></script><script src="assets/tape.js"></script><script src="assets/download.js"></script>
+</body></html>
