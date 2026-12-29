@@ -1,0 +1,15 @@
+.pro{--wash:#f0f9fb;--quote:linear-gradient(104deg,#e3f5fc 0%,#f2edf9 46%,#ffebe7);--wave:#65607d}
+.opening{background:radial-gradient(ellipse 54% 86% at 76% 38%,#fff8faaf,transparent),linear-gradient(165deg,#effbfb 0%,#dff5fe 44%,#eaeefc 70%,#fcebf4 100%)}
+.air{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ribbons{height:100%;width:100%;fill:none;stroke-linecap:round;stroke-width:1.2;mask-image:linear-gradient(90deg,transparent 43%,#000 51%,#0004 59%,#0006 84%,#000 92%);opacity:.69}
+.ribbons path{vector-effect:non-scaling-stroke;stroke:#64aeca}
+.ribbons path:nth-child(2){stroke:#9893cc}
+.ribbons path:nth-child(3){stroke:#bd79b4}
+.ribbons path:nth-child(4){stroke:#d991be}
+.ribbons path:nth-child(5){stroke:#ffa89e}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 47% 58% at 50% 50%,#ffd0f3bd,transparent);opacity:var(--power,.36)}
+.art img{transform:translate3d(var(--tx,0px),var(--ty,0px),0) scale(var(--s,1)) rotate(var(--tw,0deg))}
+@media(max-width:760px){
+ .ribbons{mask-image:linear-gradient(90deg,#000 0%,#0004 26%,#0002 58%,#0005 74%,#000 100%);opacity:.7}
+}
+
