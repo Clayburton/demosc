@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, indexifembedded">
+<title>Pro-Osc | Clay and Kelsy Instruments</title>
+<meta name="description" content="Escucha Pro-Osc, un sintetizador analógico dibujado a mano para el Kontakt Player gratuito. Oye Terry Town y cuatro de sus 83 presets.">
+<link rel="preload" as="image" imagesrcset="assets/sky-400.webp 400w, assets/sky-640.webp 640w, assets/sky-960.webp 960w, assets/sky-1270.webp 1270w" imagesizes="(max-width:760px) min(77vw,392px), min(45vw,605px)" fetchpriority="high">
+<link rel="preload" href="assets/eb-garamond-normal-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/eb-garamond-italic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/courier-prime-normal-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* type.css */
+@font-face{font-family:'Courier Prime';src:url(assets/courier-prime-normal-400-latin.woff2)}
+@font-face{font-family:'Courier Prime';font-weight:700;src:url(assets/courier-prime-normal-700-latin.woff2)}
+@font-face{font-family:'EB Garamond';font-weight:500;src:url(assets/eb-garamond-normal-500-latin.woff2)}
+@font-face{font-family:'EB Garamond';font-style:italic;src:url(assets/eb-garamond-italic-400-latin.woff2)}
+@font-face{font-family:'DM Sans';font-weight:400 500;src:url(assets/dm-6.woff)}
+
+@font-face{font-family:'DM Sans';font-weight:600 700;src:url(assets/dm-4.woff)}
+
+
+/* osc.css */
+:root{--ink:#241e2b;--accent:#902852;--muted:#584f5b;--rule:#d8d2ce;--paper:#fffdf9;--mono:"Courier Prime",monospace;--sans:"DM Sans",sans-serif;--serif:"EB Garamond",serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+*,*:before,*:after{box-sizing:border-box}
+body,h1,h2,h3,p,figure,blockquote{margin:0}
+body{font:17px/1.45 var(--sans)}
+main{overflow:clip}
+[hidden]{display:none!important}
+a,button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;padding:0;background:none}
+img{display:block;max-width:100%;height:auto}
+svg{display:block;width:21px;height:21px;flex:none}
+a{text-decoration-thickness:1px;text-decoration-color:#ae758a;text-underline-offset:4px}
+a:hover{color:var(--accent)}
+:focus-visible,.seek:focus-within{outline:3px solid var(--accent);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+.wrap{width:min(85%,1210px);margin:auto}
+h2,h3{font-family:var(--mono);letter-spacing:-.058em;line-height:1.04}
+h2{font-size:clamp(33px,3.05vw,48px)}
+.opening{position:relative;isolation:isolate}
+.hero{display:grid;position:relative;grid-template-columns:45% 50%;column-gap:5%;align-items:center;padding:clamp(46px,4.6vw,76px) 0 clamp(38px,3.45vw,56px)}
+.pitch{align-self:end;z-index:1;grid-area:1/1;pointer-events:none}
+h1{width:93%;max-width:465px}
+.intro{font:500 clamp(25px,2.27vw,35px)/1.12 var(--serif);max-width:28ch;letter-spacing:-.019em;margin:clamp(18px,1.65vw,28px) 0 0;text-wrap:pretty}
+.intro em{font-weight:400}
+.order{grid-area:2/1;align-self:start;z-index:1}
+.spec{display:flex;align-items:center;gap:clamp(8px,1vw,15px);font:500 clamp(14px,1.12vw,17px)/1.4 var(--sans);letter-spacing:-.012em;margin-top:22px}
+.spec a{text-decoration-style:dotted;text-decoration-color:#776170}
+.spec i{width:1px;height:1em;background:#846a8182}
+.row{display:flex;align-items:center;gap:clamp(20px,2.25vw,36px);margin-top:clamp(24px,2.2vw,34px)}
+.buy{background:var(--ink);box-shadow:5px 5px #ffd420;color:#fffdf9;font:700 clamp(16px,1.29vw,20px)/1.15 var(--mono);letter-spacing:-.04em;white-space:nowrap;padding:19px 21px 17px;transition:transform .22s,box-shadow .22s}
+.buy span{color:#ffda20}
+.buy:is(:focus-visible,:hover){box-shadow:8px 8px #ffda20;transform:translate(-2px,-2px)}
+.buy:active{box-shadow:2px 2px #ffd420;transform:translate(3px,3px)}
+.trial,.bundle{font-size:clamp(15px,1.18vw,18px);font-weight:600;letter-spacing:-.014em}
+.trial{color:var(--accent);padding-block:9px}
+.trial:hover{color:var(--ink)}
+.bundle{display:inline-block;margin-top:24px;font-size:clamp(14px,1.08vw,17px);font-weight:500;padding:3px 0}
+.stage{position:relative;grid-area:1/2/3/3;align-self:stretch;min-height:clamp(390px,30.25vw,464px)}
+.art{position:absolute;display:block;z-index:1;inset:0 0 24%;width:100%;height:76%}
+.art img{width:100%;position:absolute;left:0;top:50%;translate:0 -56%;pointer-events:none}
+.song{z-index:2;grid-area:1/2/3/3;align-self:end;justify-self:center;width:min(92%,545px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 17px}
+.song p{grid-column:2/-1;color:var(--muted);font-size:clamp(14px,1.09vw,17px);letter-spacing:-.014em}
+.round{height:48px;width:48px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fffdf9;background:var(--ink);transition:scale .23s,background .23s}
+.round svg{width:45%;height:45%}
+.round .i-pause,.active .i-play{display:none}
+.active .round .i-pause{display:block}
+button:is(:hover,:focus-visible,.active) .round{background:var(--accent);scale:1.05}
+button:active .round{scale:.96}
+.song-line{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:16px}
+.song-link,.song-line strong{font-family:var(--mono);font-size:clamp(17px,1.37vw,22px);font-weight:700;letter-spacing:-.05em}
+.time{font:400 14px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.seek,.bars{display:block;position:relative;height:33px}
+.bars{color:var(--wave,#756778)}
+.bars svg,.played,.seek input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.played{color:var(--accent);clip-path:inset(0 calc(100% - var(--progress,0%)) 0 0)}
+.seek input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.volume{display:flex;align-items:center;gap:6px}
+.volume svg{width:19px}
+.volume input{accent-color:var(--ink);width:62px;margin:0;height:24px}
+.listen{padding:clamp(34px,3.15vw,60px) 0 clamp(40px,3.95vw,75px)}
+.line-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.line-head h2{font-size:clamp(26px,2.3vw,36px)}
+.sequence{white-space:nowrap;display:flex;align-items:center;gap:12px;min-height:42px;color:var(--accent);font:700 17px var(--mono);letter-spacing:-.04em}
+.sequence .round{background:var(--accent);width:25px;height:25px}
+.sequence:hover b{text-decoration:underline;text-underline-offset:5px}
+.clips{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px}
+.clip{display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;column-gap:14px;row-gap:14px;padding:5px clamp(21px,2.36vw,38px);border-left:1px solid var(--rule);min-width:0}
+.clip:first-child{padding-left:0;border:none}.clip:last-child{padding-right:0}
+.clip .round{width:37px;height:37px}
+.caption{display:grid;gap:1px}
+.clip strong{font:700 clamp(16px,1.35vw,22px)/1.2 var(--mono);letter-spacing:-.055em;white-space:nowrap}
+.clip small{font-size:15px;color:var(--muted)}
+.clip .bars{grid-column:1/-1;height:32px;--wave:#857786}
+.clip:is(:hover,:focus-visible,.active) strong{color:var(--accent)}
+.clip:is(:focus-visible,:hover) .bars{--wave:#805671}
+.tour{background:var(--wash);padding-block:clamp(52px,5.35vw,88px)}
+.guide{display:grid;align-items:center;grid-template-columns:52% 41%;column-gap:7%}
+.guide h2{grid-area:1/2;align-self:end;padding-bottom:24px}
+.screen{grid-area:1/1/3/2;text-align:center}
+.photo{position:relative;isolation:isolate}
+.big{display:block;position:relative;cursor:zoom-in;width:100%;border:1px solid #342c4924;border-radius:8px;box-shadow:0 8px 16px -10px #4f4a6840,0 26px 44px -20px #49395640;overflow:hidden;background:#ecfcff}
+.big img{width:100%;height:auto;aspect-ratio:1260 / 1042;object-fit:contain}
+.big span,.zoom button{display:grid;place-items:center;width:38px;height:38px;background:#fffdf9ef;border:1px solid #46434742;border-radius:50%;position:absolute;top:12px;right:12px;opacity:0;transition:opacity .2s}
+.big:hover span,.big:focus-visible span,.zoom button{opacity:1}
+.areas{position:absolute;display:grid;inset:55.7% 5% 36% 3.6%;grid-template-columns:18% 21% 21% 21% 19%}
+.areas button:hover{border-bottom:2px solid var(--accent)}
+.film{display:inline-flex;gap:9px;align-items:center;font:700 16px var(--mono);letter-spacing:-.044em;margin-top:26px;padding:9px 3px}
+.film svg{width:15px;color:var(--accent)}
+.parts{align-self:start;grid-area:2/2;min-width:0}
+.part{border-top:1px solid #64526f40}
+.part:last-child{border-bottom:1px solid #64526f40}
+.part button{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:16px 1px 14px;font:700 clamp(19px,1.68vw,27px)/1.2 var(--mono);letter-spacing:-.05em}
+.part button:after{content:'+';font-weight:400}
+.part button[aria-expanded=true]:after{content:'−'}
+.part button:is(:hover,[aria-expanded=true]){color:var(--accent)}
+.part p{font-size:clamp(16px,1.22vw,19px);line-height:1.48;letter-spacing:-.012em;max-width:48ch;text-wrap:pretty}
+.part .hint{font:italic 400 clamp(20px,1.64vw,26px)/1.15 var(--serif);margin:12px 0 23px;color:var(--accent)}
+.quotes{background:var(--quote);padding-block:42px}
+.quote-inner{position:relative;display:grid;place-items:center}
+.say{display:grid;width:80%;text-align:center;align-items:center}
+.say figure{grid-area:1/1}
+.say figure[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+blockquote{font:500 clamp(25px,2.23vw,35px)/1.11 var(--serif);max-width:48ch;text-wrap:balance;margin:auto;letter-spacing:-.015em}
+figcaption{font:700 15px/1.4 var(--mono);letter-spacing:-.04em;margin-top:14px}
+figcaption :is(span,a){color:var(--accent);font-weight:400;margin-left:7px}
+.browse{display:flex;align-items:center;justify-content:space-between;position:absolute;width:100%;pointer-events:none}
+.browse button,.stop{pointer-events:auto;width:46px;height:46px;border-radius:50%;border:1px solid #947e9375;display:grid;place-items:center;transition:background .2s}
+.browse button:hover,.stop:hover{background:#fff9}
+.closing,.family-inner{display:grid;grid-template-columns:47% 47%;gap:6%;align-items:start;padding-block:clamp(54px,5vw,84px)}
+.decision p,.family-inner p{font:500 clamp(22px,1.82vw,29px)/1.2 var(--serif);margin:14px 0 0;letter-spacing:-.02em}
+.people{margin-top:37px;display:flex;align-items:center;gap:22px}
+.people div{display:flex}
+.people img{width:74px;box-shadow:0 0 0 4px #fff,0 3px 14px #2d163524;rotate:-5deg}
+.people img+img{rotate:5deg}
+.people p{font:500 15px/1.45 var(--sans);margin:0}
+.people a{font:700 18px var(--mono);letter-spacing:-.04em}
+.answers h2{font-size:29px}
+.answers p{font-size:16px;line-height:1.54;margin:12px 0 20px;text-wrap:pretty}
+.answers summary{font-weight:600;min-height:52px;list-style:none;padding:15px 0;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:400 20px var(--mono)}
+details[open] summary:after{content:'−'}
+summary:hover,details[open] summary{color:var(--accent)}
+details{border-top:1px solid var(--rule)}
+details:last-child{border-bottom:1px solid var(--rule)}
+details p{margin-top:0}
+.family{background:#f8f4ec}
+.family-inner{padding-block:36px;grid-template-columns:40% 57%;gap:3%;align-items:center}
+.family h2{font-size:clamp(28px,2.43vw,39px)}
+.family h2 a{text-underline-offset:7px}
+.family nav{display:flex;gap:12px;justify-content:space-between}
+.family nav a{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;min-width:0;font:700 15px var(--mono);letter-spacing:-.05em;text-decoration:none;white-space:nowrap}
+.family nav img{width:100%;height:80px;object-fit:contain;transition:transform .26s}
+.family a:hover img{transform:translateY(-5px) rotate(-4deg)}
+footer{background:var(--ink);color:var(--paper);font:700 15px var(--mono)}
+footer div{display:flex;justify-content:space-between;padding-block:24px}
+footer a:hover{color:#fdd64c}
+body.docked footer{padding-bottom:105px}
+.dock{position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:12px 15px;background:#fffbf7;border:1px solid var(--rule);box-shadow:0 7px 28px #3215272b;border-radius:10px;width:min(96%,685px)}
+.dock .song-body{flex:1;min-width:0}
+.dock .round{width:43px;height:43px}
+.dock .bars,.dock .seek{height:25px}
+.dock strong{font-size:17px}
+.stop{width:40px;height:40px;border:0}
+.stop:hover{background:#eee5df}
+dialog{background:var(--paper);color:var(--ink);max-width:min(92vw,450px);border:none;padding:28px}
+dialog::backdrop{background:#211728ad;backdrop-filter:blur(5px)}
+dialog p{margin:14px 0 27px}
+dialog button{padding:10px 20px;background:var(--ink);color:white}
+dialog h2{font-size:28px}
+.zoom{max-width:none;width:fit-content;overflow:hidden;padding:0;background:transparent}
+.zoom div{max-width:96vw;max-height:91dvh;overflow:auto}
+.zoom img{width:min(1220px,94vw,105dvh);max-width:none;height:auto}
+.zoom button{position:fixed;top:12px;right:14px;z-index:2;color:var(--ink);padding:0}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:1120px){
+ .wrap{width:90%}.spec{gap:9px;font-size:14px}.song{width:96%;gap:9px 12px}.volume input{width:45px}.buy{padding-inline:14px}
+ .clip{padding-inline:16px;column-gap:10px}.clip .round{width:32px;height:32px}
+ .part button{padding-block:13px}.guide{grid-template-columns:50% 45%;column-gap:5%}
+ .family nav{gap:6px}.family nav a{font-size:14px}
+}
+@media(max-width:960px){
+ .hero{grid-template-columns:48% 49%;column-gap:3%}.spec{font-size:13px;gap:7px}.intro{font-size:23px}.row{gap:14px}.trial{font-size:14px}.buy{font-size:14px;padding:16px 10px}
+ .clip{padding-inline:11px;column-gap:8px}.clip .round{width:30px;height:30px}.clip strong{font-size:15px}.clip small{font-size:14px}.song p{grid-column:1/-1}.song .volume{display:none}
+ .stage{min-height:358px}.song .round{width:42px;height:42px}.song .song-body{grid-column:2/-1}.time{font-size:13px}
+ .guide h2{font-size:30px}.part button{font-size:18px}.decision h2{font-size:29px}.family h2{font-size:26px}.family nav img{height:62px}.family nav a{font-size:13px}
+ .people{gap:16px}.people img{width:58px}.people p{font-size:14px}
+}
+@media(max-width:760px){
+ .wrap{width:min(calc(100% - 40px),562px)}
+ .hero{display:flex;flex-direction:column;padding:34px 0 29px;text-align:center}
+ .pitch,.order,.stage,.song{width:100%;align-self:center}
+ h1{width:74%;max-width:320px;margin:auto}
+ .intro{font-size:clamp(21px,5.55vw,25px);line-height:1.1;max-width:33ch;margin:14px auto 0;text-wrap:balance}
+ .stage{min-height:0;height:clamp(150px,45vw,215px);margin-block:10px 8px}
+ .art{inset:0;height:100%;width:100%}
+ .art img{left:50%;max-width:392px;width:87%;translate:-50% -56%}
+ .song{order:3;gap:4px 12px;max-width:392px}
+ .song .song-body{grid-column:2/3}.song .volume{display:flex;gap:4px}.song .volume input{width:42px}.volume svg{width:16px}
+ .song p{grid-column:1/-1;font-size:14px;margin-top:3px}.song-line{line-height:1.2}.song-link{font-size:17px}
+ .bars,.seek{height:27px}.order{order:4}.spec{justify-content:center;gap:10px;font-size:clamp(12px,3.35vw,15px);margin-top:18px}
+ .row{justify-content:center;gap:22px;margin-top:17px}.buy{font-size:16px;padding:17px 14px 15px;min-height:50px}
+ .trial{font-size:15px}.bundle{margin-top:13px;font-size:14px;line-height:1.45;padding:8px 0}
+ .listen{padding-block:24px 30px}.line-head{gap:7px}.line-head h2{font-size:clamp(18px,5.2vw,26px)}
+ .sequence{gap:6px;font-size:14px}.sequence .round{width:20px;height:20px}
+ .clips{grid-template-columns:1fr 1fr;row-gap:24px;margin-top:17px}
+ .clip,.clip:first-child{padding:1px 0 0 14px;column-gap:7px;row-gap:9px}
+ .clip:nth-child(odd){border:none;padding-left:0;padding-right:14px}
+ .clip strong{font-size:clamp(14px,3.95vw,18px)}.clip small{font-size:13px}.clip .bars{height:24px}
+ .tour{padding:36px 0 40px}.guide{display:flex;flex-direction:column;gap:0}.guide h2{align-self:start;padding-bottom:18px}
+ .screen{display:contents}.photo,.parts{width:100%}.big span{opacity:1;inset:-7px -6px auto auto;width:33px;height:33px;border-radius:0 0 0 9px}
+ .film{order:4;margin-top:16px}.parts{margin-top:19px}
+ .part button{font-size:19px;padding-block:15px}.part p{font-size:16px;line-height:1.4}.part .hint{margin-bottom:20px;font-size:20px}
+ .quotes{padding:29px 0 19px}.say{width:100%}blockquote{font-size:23px}
+ figcaption{font-size:14px}figcaption :is(span,a){display:block;margin:4px 0 0}
+ .browse{position:static;width:auto;gap:32px;margin-top:18px}.browse button{height:42px;width:42px}
+ .closing,.family-inner{display:flex;flex-direction:column;gap:35px;padding-block:36px}
+ .decision,.answers{width:100%}.decision h2{font-size:32px}.decision .row{justify-content:flex-start;margin-top:22px}.decision p{font-size:22px}
+ .people{margin-top:28px;gap:20px}.people img{width:57px}.people p{font-size:14px}.answers h2{font-size:24px}
+ .family-inner{gap:20px;text-align:center}.family nav{width:100%}.family h2{font-size:27px}.family p{font-size:20px;margin-top:12px}
+ .family nav img{height:clamp(42px,13vw,66px)}.family nav a{font-size:clamp(10px,3.2vw,15px)}
+ .dock{padding:10px;gap:9px;bottom:max(6px,env(safe-area-inset-bottom))}.dock .volume{display:none}.dock .round{width:39px;height:39px}.dock .time{font-size:12px}.dock strong{font-size:16px}
+ .zoom img{width:max(95vw,640px)}
+}
+@media(max-width:405px){
+ .song .volume{display:none}.song .song-body{grid-column:2/-1}
+ .song{max-width:326px}.time{font-size:13px}.song .round{width:44px;height:44px}
+ .row{gap:16px}.buy{font-size:15px;padding-inline:8px;letter-spacing:-.055em}.trial{font-size:14px}.spec{gap:8px}.sequence{font-size:13px}
+}
+@media(max-width:372px){
+ .wrap{width:calc(100% - 30px)}.spec{font-size:11.5px;gap:6px}.buy{font-size:13px;padding-inline:6px}.row{gap:12px}.trial{font-size:13px}
+ .sequence{font-size:12px}.sequence .round{display:none}.clip,.clip:first-child{padding-inline:8px 0;column-gap:5px}.clip:nth-child(odd){padding-inline:0 8px}.clip .round{width:26px;height:26px}.clip strong{font-size:13px}.line-head h2{font-size:17px}
+ .intro{font-size:20px}.bundle{font-size:13px}.song p{font-size:13px}.dock{gap:6px}.dock strong{font-size:14px}.dock .time{font-size:11px}.dock .stop{width:28px}
+ .people p{font-size:13px}.people{gap:12px}.people img{width:49px}.decision h2{font-size:27px}
+}
+@media(max-width:340px){.row{gap:8px}.trial{font-size:12.5px}.spec{font-size:11px;gap:4px}.buy{letter-spacing:-.065em}.family nav{gap:2px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+.sr.problem{position:fixed;inset:auto 4% 24px;clip-path:none;width:auto;height:auto;padding:12px;background:var(--ink);color:white;z-index:100}
+
+a.buy{display:inline-block;align-content:center;color:#fffdf9;text-decoration:none;text-align:center}
+
+/* pro.css */
+.pro{--wash:#f0f9fb;--quote:linear-gradient(104deg,#e3f5fc 0%,#f2edf9 46%,#ffebe7);--wave:#65607d}
+.opening{background:radial-gradient(ellipse 54% 86% at 76% 38%,#fff8faaf,transparent),linear-gradient(165deg,#effbfb 0%,#dff5fe 44%,#eaeefc 70%,#fcebf4 100%)}
+.air{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ribbons{height:100%;width:100%;fill:none;stroke-linecap:round;stroke-width:1.2;mask-image:linear-gradient(90deg,transparent 43%,#000 51%,#0004 59%,#0006 84%,#000 92%);opacity:.69}
+.ribbons path{vector-effect:non-scaling-stroke;stroke:#64aeca}
+.ribbons path:nth-child(2){stroke:#9893cc}
+.ribbons path:nth-child(3){stroke:#bd79b4}
+.ribbons path:nth-child(4){stroke:#d991be}
+.ribbons path:nth-child(5){stroke:#ffa89e}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 47% 58% at 50% 50%,#ffd0f3bd,transparent);opacity:var(--power,.36)}
+.art img{transform:translate3d(var(--tx,0px),var(--ty,0px),0) scale(var(--s,1)) rotate(var(--tw,0deg))}
+@media(max-width:760px){
+ .ribbons{mask-image:linear-gradient(90deg,#000 0%,#0004 26%,#0002 58%,#0005 74%,#000 100%);opacity:.7}
+}
+
+
+/* refine.css */
+/* Instrument overview */
+:root{--accent:#852950;--wave:#564f6a}
+.opening{background:radial-gradient(ellipse 42% 80% at 76% 35%,#fffafbce,transparent),linear-gradient(160deg,#f3fcff 1%,#e1f7ff 43%,#edeeff 72%,#fff1f2 100%)}
+.ribbons{mask-image:linear-gradient(90deg,transparent 45%,#000 51%,#0002 60%,#0003 83%,#000 92%)}
+.hero{padding-block:clamp(37px,3.65vw,65px) clamp(33px,2.9vw,58px)}
+h1{margin-left:-.24em}
+.intro{max-width:29ch;text-wrap:pretty}
+.spec{margin-top:20px}
+.order .row{margin-top:clamp(22px,2vw,33px);gap:clamp(16px,2vw,30px)}
+.order .buy,.closing .buy{padding-inline:clamp(15px,1.25vw,21px)}
+.peek{display:inline-flex;align-items:center;gap:11px;font-size:16px;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
+.peek img{width:64px;border:1px solid #8daabb80;border-radius:3px;box-shadow:0 4px 7px #24304414;rotate:4deg;transition:transform .23s,box-shadow .23s}
+.peek:is(:hover,:focus-visible) img{transform:rotate(-4deg) translateY(-2px) scale(1.12);box-shadow:0 6px 14px #24304423}
+.offers{display:flex;gap:16px;align-items:center;margin-top:19px}
+.offers i{width:1px;height:14px;background:#9989a19e}
+.offers a{margin:0;padding-block:6px;font:500 clamp(14px,1.08vw,17px)/1.4 var(--sans);letter-spacing:-.012em}
+.offers .bundle{color:var(--muted);text-decoration-color:#b5a9b1}
+.offers .bundle:hover{color:var(--accent)}
+.art{inset:0 0 26%;height:74%}
+.stage{min-height:clamp(380px,31vw,485px)}
+.song{row-gap:4px}
+.song .byline{grid-column:2/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--muted);text-align:left}
+.song p{font-size:clamp(14px,1.1vw,16px);margin:0}
+.cue{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ae758a;font-weight:600;color:var(--accent);font-size:14px;white-space:nowrap;padding-block:6px}
+.cue:hover{color:var(--ink)}
+.time{font-weight:700;letter-spacing:-.035em}
+.seek{isolation:isolate}
+.song .bars{--wave:#575172}
+.seek input:focus-visible{outline:none}
+.volume input{cursor:pointer}
+.main-play .round{width:51px;height:51px}
+.main-play .round:after{content:'';position:absolute;border:1px solid currentColor;border-radius:50%;inset:5px;opacity:.25;pointer-events:none}
+.main-play .round{position:relative}
+.listen{padding-block:clamp(24px,2.3vw,46px) clamp(32px,3.15vw,60px)}
+.line-head h2{font-size:clamp(25px,2.35vw,37px)}
+.clips{margin-top:18px}
+.clip{row-gap:10px}
+.clip .bars{--wave:#746578;height:29px}
+.clip .caption{gap:2px}
+.clip .caption strong{font-size:clamp(19px,1.65vw,25px);letter-spacing:-.055em}
+.clip small{font-size:clamp(14px,1.08vw,16.5px);line-height:1.2;letter-spacing:-.012em;white-space:nowrap}
+.clip:hover .bars{transform:scaleY(1.09)}
+.clip .bars{transition:transform .25s}
+.clip .round{width:39px;height:39px}
+.played{color:var(--accent)}
+/* Five real views */
+.tour{padding-block:clamp(45px,4.5vw,80px);background:linear-gradient(#edf8fb,#f5fbfb)}
+.tools{display:none}
+.screen-links{display:flex;align-items:center;justify-content:center;column-gap:clamp(18px,2.2vw,35px);margin-top:20px}
+.expand,.film{display:inline-flex;gap:9px;align-items:center;padding:10px 0;margin:0;font:700 16px/1.25 var(--mono);letter-spacing:-.05em;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ae758a}
+.expand svg,.film svg{width:16px;height:16px;color:var(--accent)}
+.expand:hover{color:var(--accent)}
+.areas{inset:55.7% 5% 36% 3.6%}
+.big{border-radius:5px;box-shadow:0 2px 7px #28395811,0 18px 38px -18px #3c57763a}
+.zoom img{aspect-ratio:1260/1042}
+.zoom div{scrollbar-width:thin}
+.zoom button{top:10px;right:12px;width:44px;height:44px}
+.quotes{background:linear-gradient(111deg,#dfedf9,#f1effb 50%,#fbe9ef);padding-block:37px}
+blockquote{font-size:clamp(25px,2.18vw,34px);line-height:1.17}
+figcaption{font-size:16px}
+.closing{padding-block:clamp(46px,4.2vw,70px);align-items:center}
+.recall{display:inline-flex;gap:11px;align-items:center;font:700 17px/1.15 var(--mono);color:var(--accent);letter-spacing:-.04em;min-height:40px;margin-top:12px}
+.recall:hover span:last-child{text-decoration:underline;text-underline-offset:4px}
+.recall .round{width:27px;height:27px;background:var(--accent)}
+.decision .row{margin-top:21px}
+.people{margin-top:34px}
+.people img{width:62px}
+.answers summary{padding-block:14px}
+.answers a{color:var(--accent)}
+.family nav a{min-height:68px}
+body.docked footer{padding-bottom:110px}
+@media(max-width:1170px){
+ .order .row,.decision .row{gap:18px}
+ .peek{font-size:15px;gap:9px}.peek img{width:48px}
+ .order .buy,.decision .buy{padding-inline:12px;letter-spacing:-.05em}
+ .clip .round{width:34px;height:34px}
+ .song .byline{grid-column:1/-1}.song .cue{font-size:14px}
+ .song p{font-size:14px}
+}
+@media(min-width:761px) and (max-width:960px){
+ .peek img{width:38px}.peek{font-size:13px;gap:6px}
+ .order .row,.decision .row{gap:14px}
+ .intro{font-size:22px}
+ .order .buy,.decision .buy{padding-inline:9px;font-size:14px}
+ .stage{min-height:348px}
+ .clip .round{width:28px;height:28px}
+ .clip small{font-size:13px}
+ .clip .caption strong{font-size:18px}
+ .art{height:67%}
+ .song .byline{justify-content:flex-start;flex-wrap:wrap;gap:1px 12px}
+ .song .cue{font-size:13px;padding-block:4px}
+ .song p{font-size:13px}
+ .ribbons{mask-image:linear-gradient(90deg,transparent 48%,#000 52%,#0003 59%,#0003 85%,#000 93%)}
+ .film,.expand{font-size:14px}
+ .family-inner{grid-template-columns:38% 60%;gap:2%}
+ .family-inner p{font-size:19px}
+}
+@media(max-width:760px){
+ .hero{padding-block:28px 21px}
+ h1{margin:auto}
+ .intro{margin-top:11px;font-size:clamp(20px,5.5vw,24px);max-width:33ch;text-wrap:balance}
+ .stage{min-height:0;height:clamp(144px,42vw,210px);margin-block:10px 7px}
+ .art{inset:0;height:100%}
+ .art img{width:83%}
+ .song{gap:3px 11px;max-width:390px}
+ .song .byline{grid-column:1/-1;align-items:center;gap:7px;justify-content:center;flex-wrap:wrap}
+ .song p,.song .cue{font-size:clamp(13px,3.55vw,15px)}
+ .song .cue{padding-block:7px}
+ .song p{letter-spacing:-.03em}
+ .song .round{width:44px;height:44px}
+ .spec{margin-top:13px;font-size:clamp(12px,3.32vw,15px)}
+ .order .row{margin-top:16px}
+ .peek{font-size:14px;gap:8px}.peek img{width:44px}
+ .order .buy,.decision .buy{padding-inline:11px;font-size:15px}
+ .offers{margin-top:14px;justify-content:center}
+ .offers a{font-size:14px}
+ .ribbons{mask-image:linear-gradient(90deg,#000 0%,#0004 26%,#0002 58%,#0005 74%,#000 100%)}
+ .listen{padding-block:17px 28px}
+ .line-head h2{font-size:clamp(19px,5.4vw,27px)}
+ .clips{margin-top:13px;row-gap:21px}
+ .clip,.clip:first-child{row-gap:7px}
+ .clip .caption strong{font-size:18px}
+ .clip small{font-size:14px}
+ .clip .round{width:32px;height:32px}
+ .clip .bars{height:22px}
+ .tour{padding:29px 0}
+ .guide h2{font-size:clamp(26px,7.2vw,32px);padding-bottom:13px}
+ .screen-links{order:5;margin-top:9px;column-gap:29px}
+ .screen-links .film,.expand{font-size:15px;gap:8px;min-height:44px}
+ .tools{display:flex;width:100%;justify-content:space-between;border-bottom:1px solid #b8c9cf;margin-top:9px}
+ .tools button{flex:1;min-height:46px;font:700 16px/1.1 var(--mono);letter-spacing:-.04em;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--muted)}
+ .tools [aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+ .parts{display:grid;margin-top:18px}
+ .part{grid-area:1/1;border:0;visibility:hidden}
+ .part:last-child{border:0}
+ .part:has(button[aria-expanded=true]){visibility:visible}
+ .part div[hidden]{display:block!important;visibility:hidden}
+ .part button{font:700 19px/1.1 var(--mono);padding:0;pointer-events:none;color:var(--ink)!important}
+ .part button:after{display:none}
+ .part p{font-size:16px;line-height:1.38;margin-top:7px}
+ .part .hint{font-size:19px;margin:10px 0 0;line-height:1.15}
+ .quotes{padding-block:26px 18px}
+ blockquote{font-size:23px}
+ .browse{margin-top:10px}
+ figcaption{font-size:15px}
+ .closing{padding-block:35px;gap:30px}
+ .people img{width:54px}
+ .decision p{margin-top:10px}
+ .decision .row{margin-top:15px}
+ .people{margin-top:28px}
+ .recall{font-size:16px;min-height:44px;margin-top:7px}
+ .family nav img{height:clamp(38px,13vw,68px)}
+}
+@media(max-width:412px){
+ .song .volume{display:none}.song .song-body{grid-column:2/-1}
+ .order .buy,.decision .buy{font-size:14.5px;padding-inline:9px}
+ .order .row,.decision .row{gap:17px}.peek img{width:40px}.peek{font-size:13.5px;gap:6px}
+ .song{max-width:353px}
+}
+@media(max-width:374px){
+ .song .byline{gap:4px}
+ .song p,.song .cue{font-size:12.5px}
+ .spec{font-size:12px;gap:6px}
+ .order .buy,.decision .buy{font-size:13.5px;padding-inline:7px}
+ .order .row,.decision .row{gap:13px}
+ .peek{font-size:13px}.peek img{width:33px}.decision .trial{font-size:13px}
+ .clip .round{width:27px;height:27px}
+ .clip small{font-size:13px}
+ .clip .caption strong{font-size:17px}
+ .line-head h2{font-size:18px}
+}
+@media(max-width:344px){
+ .spec{font-size:11.5px;gap:5px}.song .byline{gap:1px;flex-direction:column}
+ .order .row,.decision .row{gap:13px}
+ .order .buy,.decision .buy{font-size:13px;padding-inline:6px}
+ .peek{white-space:normal;text-align:left;line-height:1.15}.peek img{width:41px}
+ .peek span{max-width:60px}.offers a{font-size:13.5px}
+ .tools button{font-size:14px}.screen-links{column-gap:16px}
+ .intro{font-size:19px}
+}
+@media(min-width:761px) and (max-width:825px){
+ .order .row,.decision .row{gap:11px}
+ .order .buy,.decision .buy{font-size:13.5px;padding-inline:7px}
+ .order .peek img{width:34px}
+ .order .peek{gap:5px}
+}
+@media(max-width:760px){
+ .part button:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}
+ .song .byline{justify-content:space-between}
+ .song p{font-size:clamp(12.5px,3.4vw,15px)}
+ .song .cue{font-size:clamp(12.5px,3.4vw,14px)}
+}
+@media(max-width:365px){
+ .song .byline{flex-direction:column;gap:0}
+}
+@media(max-width:405px){
+ .song .byline{padding-inline:2px}
+}
+@media(prefers-reduced-motion:reduce){
+ .art img,.clip:hover .bars,.peek:hover img,.family nav a:hover img{transform:none}
+}
+/* Leave room for the yellow offset and long preset names at the in-between sizes. */
+@media(min-width:961px) and (max-width:1010px){
+ .order .buy{font-size:15px;padding-inline:10px}
+ .order .row{gap:16px}
+}
+@media(min-width:345px) and (max-width:358px){
+ .order .row{gap:12px}
+ .order .buy{font-size:13px;padding-inline:6px}
+ .peek{gap:4px}
+}
+@media(min-width:375px) and (max-width:396px){
+ .order .buy{font-size:14px;padding-inline:8px}
+ .order .row{gap:15px}
+ .order .peek{font-size:13px;gap:6px}
+ .order .peek img{width:37px}
+}
+@media(max-width:760px){
+ .cue{min-height:36px}
+ .spec a{padding-block:6px}
+ .spec{margin-top:6px}
+ .order .row{margin-top:11px}
+}
+@media(min-width:761px){
+ .byline .cue{min-height:36px}
+}
+.clip:focus-visible .round,.clip.active .round{box-shadow:0 0 0 4px #eedfea}
+.seek:focus-within{border-radius:2px}
+.dock .song-body strong{overflow-wrap:anywhere}
+.song .seek::before{position:absolute;content:"";z-index:1;pointer-events:none;left:var(--cue);width:2px;top:0;bottom:0;opacity:.88;background:var(--accent);box-shadow:0 0 0 1px #fff9;transition:opacity .18s}
+.song .seek::after{content:"";position:absolute;pointer-events:none;background:var(--accent);left:calc(var(--cue) - 2px);top:-2px;width:6px;height:6px;transform:rotate(45deg);transition:transform .15s}
+.song:has(.cue:hover) .seek::after{transform:rotate(45deg) scale(1.5)}
+.song.intro-cue .seek::before,.song.intro-cue .seek::after{opacity:0}
+@media(max-width:760px){
+ .song .byline{flex-wrap:nowrap}
+ .hero .intro{min-height:2.2em}
+ .order .spec{white-space:nowrap}
+}
+@media(min-width:761px) and (max-width:940px){
+ .song .byline{flex-wrap:nowrap;gap:6px}
+}
+@media(min-width:761px) and (max-width:810px){
+ .song .byline{flex-direction:column;gap:0}
+ .song .cue{min-height:29px}
+}
+
+/* take.css */
+/* Pro-Osc. All movement inside the editor comes from the Studio take. */
+.opening{background:radial-gradient(ellipse 45% 82% at 74% 38%,#fffafbe0,transparent),linear-gradient(155deg,#f3fcff 1%,#e1f7ff 44%,#edeeff 73%,#fff2f2)}
+.intro{text-wrap:balance;max-width:30ch}
+.peek {min-height:44px}
+.peek span{text-decoration:underline;text-decoration-color:#ad8095;text-underline-offset:4px}
+.peek:focus-visible,.peek:hover{color:var(--accent)}
+.peek img{rotate:-4deg;box-shadow:0 5px 9px -2px #31274730}
+.peek:is(:hover,:focus-visible) img{transform:rotate(4deg) scale(1.08)}
+.hero .buy{box-shadow:5px 5px #ffd420}
+.hero .buy:hover{box-shadow:7px 7px #ffd420}
+.hero .buy:active{box-shadow:1px 1px #ffd420}
+.cue,.spec a,.offers a,.recall span:last-child,.peek span,.film,.expand,.answers a{transition:color .18s,text-decoration-color .18s}
+.peek:hover span,.cue:hover,.offers a:hover,.film:hover,.expand:hover,.answers a:hover{text-decoration-color:currentColor}
+.clip .caption strong,.part button,.family nav a{transition:color .18s}
+.clip .bars{--wave:#64586c}
+.song .seek:before{width:1.5px}
+.guide h2{padding-bottom:21px}
+.tour{background:radial-gradient(ellipse 44% 54% at 21% 45%,#d7e9f4,transparent),linear-gradient(152deg,#effafd,#edf7fc 58%,#f9f7fc)}
+.watch{display:flex;gap:14px;align-items:center;width:100%;margin:16px 0 0;min-height:44px;text-align:left}
+.watch .round{width:36px;height:36px}
+.watch strong{font:700 clamp(16px,1.48vw,22px)/1.1 var(--mono);letter-spacing:-.055em}
+.watch:hover strong,.watch:focus-visible strong,.watch:hover .bars{color:var(--accent)}
+.watch .bars{color:#77657c;flex:1;height:25px;min-width:22px}
+.watch small,.readout{font:700 15px/1 var(--mono);letter-spacing:-.03em}
+.screen-links{margin-top:5px}
+.screen-links .film,.screen-links .expand{min-height:44px}
+.part button:after,summary:after{display:grid;place-items:center;width:24px;height:24px;flex-shrink:0;line-height:1}
+.part .hint,.part p,.decision>p,.answers>p{text-wrap:pretty}
+.part .hint{max-width:40ch}
+.quotes{background:linear-gradient(108deg,#e3eef9,#f1effb 51%,#fbeaf0);padding-block:32px}
+.browse button:active,.stop:active{background:#fffffff0}
+.people{margin-top:31px}
+.family nav a:first-child{color:var(--accent)}
+.family nav a:hover{color:var(--accent)}
+.family nav a:focus-visible img{transform:translateY(-4px)}
+/* The film has no remote player or request on arrival. */
+.performance{width:min(94vw,742px,max(440px,calc(101dvh - 239px)));max-width:94vw;max-height:95dvh;overflow:auto;padding:0;border-radius:9px;box-shadow:0 15px 60px #190c2350;overscroll-behavior:contain}
+.performance::backdrop{background:#1d1428b8;backdrop-filter:blur(7px)}
+.player{padding:16px clamp(15px,2vw,26px) 20px;text-align:left}
+.performance header{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.performance h2{font-size:clamp(21px,4.7vw,31px)}
+.performance button{padding:0;color:inherit;background:none}
+.performance .dismiss{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);flex:none}
+.dismiss:hover{background:#f1eaf4}
+.dismiss svg{width:19px;height:19px}
+#take-copy{font-size:16px;line-height:1.34;margin:6px 0 17px;max-width:64ch;color:#4c4251;text-wrap:pretty}
+.player video{display:block;width:100%;height:auto;aspect-ratio:1440/1344;background:#edfcff;border-radius:4px;cursor:pointer;box-shadow:0 0 0 1px #28193c19}
+.waiting video{cursor:progress}
+.performance .player video[data-source]{object-fit:contain}
+.performance video::cue{font:500 16px var(--sans)}
+.controls{display:flex;gap:16px;align-items:center;margin-top:9px}
+.transport .round{width:44px;height:44px}
+.track{flex:1;min-width:0}
+
+
+
+
+
+.track .seek,.track .bars{height:31px}
+
+.broken{display:block;text-align:center;color:var(--accent)}
+@media(min-width:1121px){
+ .intro em{display:block}
+ .intro{max-width:30ch}
+ .stage{min-height:clamp(382px,30.5vw,485px)}
+ .spec{margin-top:23px}
+ .guide{column-gap:6%;grid-template-columns:52% 42%}
+ .guide h2{margin-bottom:3px}
+ .intro{font-size:clamp(27px,2.26vw,34px)}
+}
+@media(min-width:761px) and (max-width:960px){
+ .watch{gap:9px}.watch .round{width:30px;height:30px}
+ .watch strong{font-size:16px}.watch small{font-size:14px}
+ .guide h2{padding-bottom:16px}
+ .guide .part button{padding-block:12px}
+ .guide .part .hint{margin-bottom:18px;font-size:19px}
+}
+@media(max-width:760px){
+ .intro{max-width:35ch;line-height:1.13}
+ .order .row{gap:clamp(12px,4.8vw,24px)}
+ .order .peek img{width:41px}
+ .order .peek{gap:8px;font-size:14px;white-space:nowrap}
+ .hero .spec{margin-top:7px}
+ .tour{padding:27px 0 21px}
+ .guide h2{padding-bottom:15px}
+ .watch{gap:10px;margin-top:10px}
+ .watch strong{font-size:17px}
+ .watch small{font-size:14px}
+ .watch .round{width:32px;height:32px}
+ .watch .bars{height:23px}
+ .tools{margin-top:0}
+ .parts{margin-top:16px}
+ .part button:after{display:none}
+ .part .hint{max-width:100%}
+ .screen-links{margin-top:5px}
+ .quotes{padding-block:27px 17px}
+ .people{margin-top:27px}
+ .closing{gap:36px;padding-block:33px}
+ .decision>p{text-wrap:balance}
+ .decision .recall{margin-top:6px}
+ .answers>p{margin-top:9px}
+ .answers summary{padding-block:13px}
+ .say{max-width:96%}
+}
+@media(max-width:540px){
+ .player{padding:12px 14px 16px}
+ .performance{width:94vw}
+ .performance .volume{display:none}
+ .performance h2{font-size:clamp(20px,5.75vw,27px)}
+
+ #take-copy{font-size:15px;margin:5px 0 13px}
+ .controls{gap:10px}
+
+ .transport .round{width:41px;height:41px}
+ .readout{font-size:14px}
+}
+@media(max-width:374px){
+ .order .row{gap:13px}
+ .order .peek img{width:33px}
+ .order .peek{font-size:13px;gap:6px}
+ .watch{gap:7px}
+ .watch strong{font-size:15px}
+ .watch .round{width:29px;height:29px}
+
+ .performance .controls{gap:7px}
+}
+@media(max-width:344px){.order .peek img{display:none}.peek span{max-width:none}.song .byline{flex-direction:column}}
+@media(min-width:541px) and (max-height:735px){
+ .player{padding:9px 20px 13px}
+ .player #take-copy{font-size:15px;margin:1px 0 12px}
+
+ .performance h2{font-size:25px}
+ .performance{width:min(92vw,max(356px,calc(102dvh - 216px)))}
+ .controls{margin-top:5px;gap:12px}
+ .performance .readout{display:none}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .performance{width:min(96vw,840px);max-width:96vw}
+ .player{display:grid;grid-template-columns:min(47vw,100dvh) 1fr;align-items:center;gap:4px 16px;padding:9px 14px}
+ .player video{grid-column:1;grid-row:1/6}
+ .player header,.player>p,.player .controls,.player .chapters{grid-column:2;margin:0}
+ .performance h2{font-size:20px}
+ .performance .volume,.performance .readout{display:none}
+ .player #take-copy{font-size:14px;margin:0}
+
+}
+@media(prefers-reduced-motion:reduce){
+ .peek:is(:hover,:focus-visible) img,.family nav a:focus-visible img{transform:none}
+}
+
+
+.chapters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:5px;border-bottom:1px solid var(--rule)}
+.chapters button{position:relative;min-height:44px;text-align:center;font:700 clamp(13px,1.5vw,16px)/1 var(--mono);letter-spacing:-.06em;color:#514959}
+.chapters button[aria-current=true],.chapters button:hover{color:var(--accent)}
+.chapters button:after{position:absolute;bottom:-1px;height:3px;background:currentColor;left:7%;right:7%;content:"";transform:scaleX(0)}
+.chapters button[aria-current=true]:after{transform:scaleX(1)}
+@media(prefers-reduced-motion:no-preference){.chapters button:after{transition:transform .15s ease-out}}
+.chapters button:active{background:#f4e6ed}
+.performance .caption-line{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:-1px;white-space:nowrap}
+.performance:has(.broken:not([hidden])) .caption-line{position:static;clip-path:none;overflow:visible;width:auto;height:auto;text-align:center;margin:10px 0}
+.performance .broken[hidden]{display:none}
+.performance video::cue{background:rgba(34,25,43,.88);color:white}
+.performance .controls{margin-top:7px}
+.performance .track .seek{height:44px;display:flex;align-items:center}
+.performance .track .bars{height:31px;width:100%}
+.player #take-copy{margin:4px 0 13px}
+@media(max-width:490px){
+ .chapters{grid-template-columns:1fr 1fr 1fr 1.17fr 1fr}
+ .chapters button{font-size:clamp(12px,3.6vw,15px)}
+ .performance .player{padding-inline:12px}
+ .performance .controls{gap:10px}
+}
+@media(max-width:366px){
+ .performance h2{font-size:18px}
+ .watch strong{font-size:14px}
+ .watch .bars{min-width:12px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .performance .player{grid-template-columns:min(46vw,91dvh) 1fr}
+ .performance .chapters button{font-size:clamp(11px,1.7vw,15px)}
+ .player #take-copy{margin:0}
+}
+
+
+</style>
+</head><body class="pro">
+<main id="top">
+<section class="opening" aria-labelledby="title">
+<div class="air" aria-hidden="true"><svg class="ribbons" viewBox="0 0 1440 570" preserveAspectRatio="none"><defs><mask id="sky-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="570" style="mask-type:luminance"><rect width="1440" height="570" fill="white"/><g id="sky-cut" fill="black" stroke="black" stroke-width="6.4" stroke-linejoin="round"><polygon points="828.3,355.9 865.4,361.4 874.8,370.1 882.7,372.4 881.9,374.8 886.6,374.8 889.8,381.1 891.3,379.5 894.5,387.4 896.9,385.8 896.1,388.2 909.4,402.4 910.2,407.9 913.4,411.8 915,410.2 915,416.5 919.7,420.5 918.9,425.2 921.3,424.4 926,443.3 922,460.6 937.8,466.9 956.7,479.5 968.5,493.7 970.9,505.5 973.2,506.3 973.2,515.7 975.6,515 977.2,522 975.6,548.8 965.4,574.8 955.9,578.7 944.9,591.3 938.6,591.3 926.8,598.4 902.4,600 892.1,613.4 890.6,619.7 888.2,618.9 878.7,631.5 870.9,633.9 869.3,637.8 848.8,648.8 815,651.2 799.2,647.2 774.8,646.5 749.6,637 744.1,629.9 708.7,639.4 675.6,635.4 652.8,626.8 640.9,615 626.8,593.7 618.9,575.6 593.7,574 570.1,558.3 544.1,603.9 543.3,614.2 539.4,616.5 536.2,628.3 533.1,630.7 533.1,637.8 524.4,648 492.9,716.5 475.6,696.9 435.4,621.3 426,633.9 418.1,637.8 411,652 407.1,652 407.1,643.3 396.1,647.2 396.9,650.4 394.5,648 392.9,651.2 391.3,648.8 366.9,654.3 345.7,652.8 322,644.9 313.4,654.3 313.4,658.3 284.3,681.9 254.3,692.9 218.1,697.6 197.6,695.3 165.4,677.2 152,665.4 136.2,675.6 113.4,681.9 103.9,681.1 103.1,683.5 93.7,685 70.1,682.7 49.6,670.9 43.3,659.1 33.1,651.2 26,637 27.6,633.9 24.4,630.7 18.1,600.8 19.7,592.9 36.2,565.4 60.6,556.7 64.6,544.1 62.2,544.1 63,540.2 66.1,536.2 64.6,532.3 68.5,527.6 66.9,525.2 100.8,504.7 104.7,506.3 112.6,502.4 126,502.4 128.3,504.7 129.1,502.4 129.1,505.5 132.3,505.5 138.6,483.5 140.9,484.3 140.2,481.1 146.5,470.9 152,470.1 149.6,467.7 152,465.4 153.5,467.7 160.6,456.7 167.7,457.5 166.9,454.3 170.1,452 180.3,448.8 185,442.5 187.4,444.9 188.2,441.7 193.7,441.7 192.9,439.4 200.8,440.2 201.6,437 205.5,439.4 205.5,436.2 209.4,438.6 212.6,436.2 214.2,438.6 237.8,437.8 260.6,446.5 281.1,462.2 296.1,482.7 298.4,497.6 296.9,511.8 307.1,518.1 336.2,511 355.9,514.2 380.3,536.2 383.5,540.9 384.3,556.7 392.1,555.9 396.1,553.5 389.8,539.4 369.3,499.2 355.1,481.9 405.5,437 407.9,437.8 420.5,422.8 427.6,418.9 427.6,415.7 443.3,405.5 446.5,400 459.8,392.9 465.4,385 478.7,386.6 485,384.3 515.7,418.9 523.6,423.6 537.8,442.5 542.5,443.3 548.8,452 578.7,477.2 581.9,472.4 587.4,474 607.9,467.7 638.6,464.6 644.9,452 663,429.9 692.1,411.8 710.2,409.4 731.5,402.4 748.8,403.9 766.1,410.2 793.7,373.2 814.2,360.6 820.5,360.6"/><polygon points="467.7,245.7 470.1,245.7 471.7,252 472.4,255.9 475.6,278 477.2,292.1 478,300 479.5,318.1 480.3,337.8 480.3,346.5 479.5,364.6 478,366.1 477.2,366.1 474.8,361.4 474,355.9 467.7,246.5"/><polygon points="611,266.9 611.8,265.4 614.2,263 616.5,264.6 616.5,266.1 612.6,271.7 611.8,271.7 611,270.1"/><polygon points="542.5,377.2 544.9,372.4 605.5,275.6 606.3,275.6 608.7,278.7 588.2,317.3 578,333.9 556.7,367.7 548,381.1 545.7,383.5 543.3,381.9 542.5,378.7"/><polygon points="326.8,289 327.6,288.2 335.4,295.3 352,311.8 366.1,326.8 403.9,367.7 418.1,386.6 418.1,387.4 417.3,389 415.7,390.6 413.4,390.6 326.8,289.8"/><polygon points="400,306.3 409.4,316.5 422.8,333.1 435.4,351.2 439.4,357.5 442.5,363 442.5,363.8 441.7,366.1 440.9,366.9 438.6,366.1 435.4,363 407.1,320.5 401.6,311.8 400,308.7"/><polygon points="499.2,355.1 500.8,319.7 501.6,312.6 505.5,315 506.3,321.3 506.3,359.8 505.5,362.2 503.9,363.8 500,359.8"/><polygon points="570.1,411 570.9,409.4 626.8,333.9 629.9,329.9 630.7,329.1 633.9,329.1 633.9,329.9 633.1,333.1 609.4,370.9 600,385.8 598.4,388.2 586.6,403.1 575.6,415.7 574.8,415.7 573.2,415 570.1,412.6"/><polygon points="222,341.7 222.8,341.7 234.6,348 237,349.6 271.7,373.2 283.5,381.9 303.9,397.6 311,403.1 331.5,419.7 353.5,438.6 353.5,439.4 352,440.9 351.2,440.9 348.8,440.2 343.3,436.2 222,342.5"/><polygon points="293.7,362.2 294.5,362.2 297.6,363.8 310.2,372.4 316.5,377.2 337,392.9 341.7,396.9 352,405.5 366.9,418.9 366.9,420.5 366.1,421.3 364.6,421.3 358.3,418.1 294.5,364.6 293.7,363"/><polygon points="657.5,366.9 659.1,364.6 660.6,367.7 660.6,368.5 658.3,371.7 657.5,371.7"/><polygon points="586.6,440.2 647.2,378 650.4,374.8 652,374 652.8,374 654.3,375.6 654.3,376.4 647.2,386.6 635.4,400.8 622,415.7 610.2,428.3 605.5,432.3 592.9,442.5 590.6,443.3 587.4,443.3"/><polygon points="905.5,614.2 907.1,609.4 908.7,608.7 913.4,608.7 913.4,609.4 905.5,615"/><polygon points="604.7,640.9 605.5,640.2 608.7,638.6 610.2,638.6 612.6,639.4 615.7,640.9 697.6,693.7 729.1,715 748.8,729.9 753.5,733.9 755.1,737 755.1,740.9 754.3,740.9 746.5,736.2 655.1,678 637,666.1 627.6,659.8 607.1,645.7 605.5,644.1 604.7,641.7"/><polygon points="591.3,659.1 592.1,657.5 592.9,656.7 594.5,658.3 595.3,660.6 595.3,663 594.5,663.8 592.1,662.2 591.3,659.8"/><polygon points="596.9,658.3 597.6,657.5 600.8,657.5 618.9,668.5 626.8,674 644.1,686.6 648.8,691.3 648.8,693.7 647.2,696.9 646.5,696.9 641.7,694.5 637,691.3 602.4,667.7 597.6,663 596.9,659.8"/><polygon points="249.6,770.1 346.5,671.7 350.4,667.7 352.8,667.7 352.8,670.1 352,672.4 349.6,676.4 344.1,683.5 326.8,702.4 289.8,740.2 278,752 259.1,770.1 256.7,771.7 250.4,774.8 249.6,774"/><polygon points="203.1,794.5 203.9,792.1 220.5,774 237.8,755.9 261.4,731.5 293.7,699.2 302.4,691.3 308.7,685.8 313.4,682.7 316.5,682.7 320.5,686.6 319.7,687.4 233.1,770.9 217.3,785 211,790.6 205.5,794.5 203.1,796.1"/><polygon points="309.4,818.9 310.2,816.5 311,815 314.2,810.2 389,698.4 392.9,692.9 395.3,691.3 396.1,691.3 400,692.9 400.8,694.5 399.2,697.6 369.3,743.3 352.8,768.5 331.5,796.9 311,822.8 309.4,823.6"/><polygon points="648.8,696.9 651.2,696.9 653.5,697.6 653.5,701.6 650.4,699.2 649.6,698.4"/><polygon points="553.5,706.3 554.3,703.9 558.3,702.4 559.8,702.4 627.6,770.9 628.3,772.4 629.1,776.4 629.1,777.2 619.7,770.1 607.1,759.1 570.9,725.2"/><polygon points="360.6,789.8 361.4,786.6 363,782.7 363.8,781.1 378,756.7 386.6,743.3 412.6,704.7 413.4,703.9 415.7,703.9 415.7,704.7 415,707.1 413.4,711 396.9,739.4 363,791.3 361.4,793.7 360.6,790.6"/><polygon points="540.2,721.3 540.9,719.7 541.7,718.9 544.1,718.1 544.9,718.1 547.2,719.7 555.1,726.8 566.1,737.8 581.9,755.1 593.7,771.7 591.3,774 590.6,774 588.2,773.2 586.6,771.7 540.2,722"/><polygon points="755.1,733.9 757.5,733.9 759.8,735.4 759.8,737.8 758.3,741.7 757.5,741.7 756.7,740.9 755.9,738.6"/><polygon points="759.8,739.4 761.4,737.8 762.2,737.8 769.3,744.1 772.4,747.2 773.2,749.6 773.2,752 772.4,752.8 766.9,748.8 759.8,743.3"/><polygon points="478.7,931.5 485,786.6 486.6,763.8 487.4,756.7 488.2,752 489.8,748.8 490.6,748 492.1,747.2 493.7,747.2 494.5,748 494.5,752.8 489,857.5 487.4,879.5 484.3,914.2 481.1,927.6 479.5,932.3"/><polygon points="775.6,752.8 777.2,751.2 778,751.2 785.8,756.7 785.8,759.8 782.7,759.8 781.1,759.1 775.6,753.5"/><polygon points="465.4,789 466.1,774.8 466.9,766.1 468.5,761.4 469.3,760.6 472.4,760.6 474,761.4 474,763 470.9,826 470.1,831.5 469.3,836.2 468.5,838.6 466.1,842.5 465.4,837.8"/><polygon points="790.6,764.6 792.9,762.2 796.1,766.1 796.9,767.7 796.1,768.5 794.5,768.5"/><polygon points="801.6,770.9 803.1,770.9 805.5,772.4 806.3,774.8 806.3,775.6 805.5,775.6 801.6,771.7"/><polygon points="240.2,783.5 241.7,780.3 243.3,778 244.9,776.4 245.7,778 245.7,780.3 241.7,783.5 240.2,784.3"/><polygon points="296.1,836.2 307.1,819.7 307.9,819.7 307.9,824.4 304.7,830.7 298.4,837 296.9,837"/></g></mask></defs><g mask="url(#sky-gap)"><path data-curve="0"/><path data-curve="1"/><path data-curve="2"/><path data-curve="3"/><path data-curve="4"/></g></svg></div>
+<div class="wrap hero">
+<div class="pitch"><h1 id="title"><img alt="Pro-Osc" src="assets/name-940.webp" srcset="assets/name-550.webp 550w, assets/name-940.webp 940w" sizes="(max-width:760px) min(68vw,320px), min(37vw,465px)" width="1070" height="216"></h1><p class="intro">Muestreamos 14 formas de onda de un sintetizador analógico vintage y <em>dibujamos cada perilla a mano.</em></p></div>
+<div class="stage"><button type="button" class="art" aria-label="Reproducir Terry Town" data-take="0" title="Reproducir Terry Town"><img src="assets/sky-960.webp" srcset="assets/sky-400.webp 400w, assets/sky-640.webp 640w, assets/sky-960.webp 960w, assets/sky-1270.webp 1270w" sizes="(max-width:760px) min(77vw,392px), min(45vw,605px)" alt="" width="1576" height="1576" fetchpriority="high" draggable="false"></button></div>
+<div class="order"><p class="spec">83 presets <i></i> <a href="#details">Kontakt Player gratis</a> <i></i> Mac y Windows</p><div class="row"><a class="buy no-prefetch" target="_top" href="https://clayandkelsy.com/checkout/?add-to-cart=1149"><span>[</span> Compra Pro-Osc por $29 <span>]</span></a><button type="button" class="peek" data-performance aria-haspopup="dialog"><img src="assets/live-thumb.webp" width="170" height="140" alt=""><span>Ver video</span></button></div><div class="offers"><a target="_top" class="trial" href="https://clayandkelsy.com/es/dem-osc/">Prueba DEM-Osc gratis</a><i></i><a class="bundle" href="#bundle">Los cinco por $99</a></div></div>
+<div class="song" style="--cue:41.21%"><button type="button" class="main-play" data-take="0" aria-label="Reproducir Terry Town"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span></button>
+<div class="song-body"><div class="song-line"><button type="button" class="song-link" data-take="0">Terry Town</button><span class="time">0:00 / 1:20</span></div>
+<label class="seek"><span class="bars"><svg viewBox="0 0 824 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-1"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-1)" d="M2 15.24v5.52M6 15.72v4.56M10 15.40v5.20M14 16.20v3.60M18 15.40v5.20M22 15.40v5.20M26 14.28v7.44M30 14.44v7.12M34 14.76v6.48M38 14.60v6.80M42 14.92v6.16M46 14.44v7.12M50 14.12v7.76M54 13.80v8.40M58 13.96v8.08M62 14.76v6.48M66 14.28v7.44M70 14.12v7.76M74 14.28v7.44M78 13.80v8.40M82 14.76v6.48M86 14.60v6.80M90 13.48v9.04M94 13.48v9.04M98 13.48v9.04M102 13.48v9.04M106 14.28v7.44M110 12.68v10.64M114 13.64v8.72M118 14.44v7.12M122 13.80v8.40M126 13.32v9.36M130 13.16v9.68M134 13.48v9.04M138 13.32v9.36M142 13.32v9.36M146 13.00v10.00M150 13.32v9.36M154 13.64v8.72M158 13.00v10.00M162 12.84v10.32M166 13.96v8.08M170 12.20v11.60M174 12.52v10.96M178 12.36v11.28M182 13.16v9.68M186 12.84v10.32M190 12.36v11.28M194 12.84v10.32M198 12.68v10.64M202 12.68v10.64M206 12.36v11.28M210 11.72v12.56M214 11.56v12.88M218 10.76v14.48M222 10.76v14.48M226 10.76v14.48M230 12.04v11.92M234 11.08v13.84M238 11.56v12.88M242 12.04v11.92M246 11.56v12.88M250 11.08v13.84M254 9.64v16.72M258 10.44v15.12M262 10.28v15.44M266 11.40v13.20M270 11.24v13.52M274 8.04v19.92M278 8.36v19.28M282 8.84v18.32M286 8.68v18.64M290 8.04v19.92M294 7.24v21.52M298 8.52v18.96M302 7.88v20.24M306 7.72v20.56M310 8.36v19.28M314 6.44v23.12M318 5.96v24.08M322 6.60v22.80M326 5.80v24.40M330 7.24v21.52M334 6.76v22.48M338 5.64v24.72M342 5.48v25.04M346 2.76v30.48M350 1.16v33.68M354 2.60v30.80M358 2.76v30.48M362 3.24v29.52M366 2.44v31.12M370 2.44v31.12M374 2.28v31.44M378 2.28v31.44M382 2.44v31.12M386 2.44v31.12M390 2.60v30.80M394 2.44v31.12M398 1.00v34.00M402 1.80v32.40M406 2.44v31.12M410 1.64v32.72M414 2.44v31.12M418 1.00v34.00M422 2.12v31.76M426 2.28v31.44M430 1.80v32.40M434 2.92v30.16M438 3.72v28.56M442 3.08v29.84M446 5.16v25.68M450 5.32v25.36M454 3.24v29.52M458 5.32v25.36M462 3.88v28.24M466 5.16v25.68M470 4.04v27.92M474 3.88v28.24M478 4.04v27.92M482 3.72v28.56M486 4.68v26.64M490 4.52v26.96M494 5.48v25.04M498 3.88v28.24M502 5.80v24.40M506 4.68v26.64M510 3.40v29.20M514 5.96v24.08M518 5.64v24.72M522 4.52v26.96M526 3.72v28.56M530 5.16v25.68M534 4.52v26.96M538 5.16v25.68M542 4.20v27.60M546 2.76v30.48M550 6.12v23.76M554 4.36v27.28M558 4.68v26.64M562 3.72v28.56M566 6.44v23.12M570 5.48v25.04M574 6.44v23.12M578 3.24v29.52M582 6.44v23.12M586 4.20v27.60M590 4.04v27.92M594 4.36v27.28M598 5.00v26.00M602 5.16v25.68M606 4.04v27.92M610 7.24v21.52M614 6.92v22.16M618 7.08v21.84M622 6.76v22.48M626 7.72v20.56M630 7.88v20.24M634 7.40v21.20M638 7.24v21.52M642 7.08v21.84M646 8.36v19.28M650 8.68v18.64M654 9.32v17.36M658 8.68v18.64M662 8.84v18.32M666 10.12v15.76M670 10.12v15.76M674 9.80v16.40M678 9.00v18.00M682 10.12v15.76M686 11.08v13.84M690 11.88v12.24M694 10.76v14.48M698 11.56v12.88M702 11.88v12.24M706 11.72v12.56M710 11.72v12.56M714 12.20v11.60M718 11.56v12.88M722 10.76v14.48M726 10.92v14.16M730 12.20v11.60M734 10.92v14.16M738 13.32v9.36M742 13.48v9.04M746 14.44v7.12M750 14.12v7.76M754 14.28v7.44M758 14.44v7.12M762 15.24v5.52M766 15.40v5.20M770 15.40v5.20M774 14.92v6.16M778 15.72v4.56M782 16.36v3.28M786 16.52v2.96M790 16.68v2.64M794 16.84v2.32M798 17.00v2.00M802 17.00v2.00M806 17.00v2.00M810 17.00v2.00M814 17.00v2.00M818 17.00v2.00M822 17.00v2.00"/></svg></span><input aria-label="Buscar en Terry Town" type="range" min="0" max="1000" value="0"></label></div>
+<label class="volume"><svg class="i-sound" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4zM16 9a5 5 0 0 1 0 6M19 6a9.5 9.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><input type="range" min="0" max="100" value="35" aria-label="Volumen"></label><div class="byline"><p>Todo lo que suena, menos la batería, es Pro-Osc.</p><button type="button" class="cue" data-time="33">Ir a 0:33</button></div></div>
+</div></section>
+<section id="hear" class="wrap listen" aria-label="Ejemplos grabados">
+<div class="line-head"><h2>Pro-Osc en solitario</h2><button type="button" class="sequence" aria-pressed="false"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><b>Oír los cuatro</b></button></div>
+<div class="clips"><button type="button" data-take="1" class="clip"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span class="caption"><strong>Lead</strong> <small>Balto’s Beam</small></span><span class="bars"><svg viewBox="0 0 300 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-2"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-2)" d="M2 17.00v2.00M6 17.00v2.00M10 1.32v33.36M14 1.64v32.72M18 2.76v30.48M22 3.88v28.24M26 4.52v26.96M30 4.52v26.96M34 5.16v25.68M38 5.48v25.04M42 5.96v24.08M46 6.92v22.16M50 7.40v21.20M54 7.56v20.88M58 7.40v21.20M62 7.72v20.56M66 8.52v18.96M70 8.84v18.32M74 9.32v17.36M78 9.32v17.36M82 9.32v17.36M86 1.00v34.00M90 4.36v27.28M94 5.00v26.00M98 5.80v24.40M102 3.72v28.56M106 1.96v32.08M110 5.32v25.36M114 5.80v24.40M118 7.08v21.84M122 9.48v17.04M126 12.84v10.32M130 14.76v6.48M134 15.56v4.88M138 14.44v7.12M142 10.28v15.44M146 11.08v13.84M150 11.88v12.24M154 12.52v10.96M158 13.48v9.04M162 14.92v6.16M166 15.72v4.56M170 16.20v3.60M174 16.52v2.96M178 13.80v8.40M182 13.32v9.36M186 13.80v8.40M190 13.64v8.72M194 13.64v8.72M198 14.44v7.12M202 15.24v5.52M206 15.72v4.56M210 16.20v3.60M214 16.52v2.96M218 16.68v2.64M222 16.84v2.32M226 16.84v2.32M230 16.84v2.32M234 16.84v2.32M238 16.84v2.32M242 17.00v2.00M246 17.00v2.00M250 17.00v2.00M254 16.84v2.32M258 17.00v2.00M262 16.84v2.32M266 17.00v2.00M270 17.00v2.00M274 17.00v2.00M278 17.00v2.00M282 17.00v2.00M286 17.00v2.00M290 17.00v2.00M294 17.00v2.00M298 17.00v2.00"/></svg></span></button><button type="button" data-take="2" class="clip"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span class="caption"><strong>Bajo</strong> <small>Don’t Fret</small></span><span class="bars"><svg viewBox="0 0 300 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-3"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-3)" d="M2 17.00v2.00M6 6.92v22.16M10 1.80v32.40M14 1.00v34.00M18 4.68v26.64M22 14.28v7.44M26 16.84v2.32M30 16.84v2.32M34 16.84v2.32M38 16.84v2.32M42 14.60v6.80M46 1.32v33.36M50 1.64v32.72M54 1.96v32.08M58 11.24v13.52M62 16.84v2.32M66 16.68v2.64M70 2.12v31.76M74 3.40v29.20M78 3.08v29.84M82 1.80v32.40M86 3.40v29.20M90 3.72v28.56M94 8.36v19.28M98 15.08v5.84M102 16.68v2.64M106 16.84v2.32M110 16.84v2.32M114 16.84v2.32M118 8.68v18.64M122 3.24v29.52M126 4.84v26.32M130 5.96v24.08M134 14.44v7.12M138 16.36v3.28M142 16.52v2.96M146 16.84v2.32M150 16.84v2.32M154 15.56v4.88M158 1.32v33.36M162 5.16v25.68M166 6.28v23.44M170 8.52v18.96M174 15.40v5.20M178 16.36v3.28M182 16.52v2.96M186 16.68v2.64M190 16.84v2.32M194 4.36v27.28M198 6.28v23.44M202 8.84v18.32M206 7.40v21.20M210 11.72v12.56M214 15.72v4.56M218 15.88v4.24M222 16.68v2.64M226 16.68v2.64M230 16.84v2.32M234 16.84v2.32M238 17.00v2.00M242 17.00v2.00M246 17.00v2.00M250 17.00v2.00M254 17.00v2.00M258 17.00v2.00M262 17.00v2.00M266 17.00v2.00M270 17.00v2.00M274 17.00v2.00M278 17.00v2.00M282 17.00v2.00M286 17.00v2.00M290 17.00v2.00M294 17.00v2.00M298 17.00v2.00"/></svg></span></button><button type="button" data-take="3" class="clip"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span class="caption"><strong>Pluck</strong> <small>Doubble Pluck</small></span><span class="bars"><svg viewBox="0 0 300 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-4"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-4)" d="M2 17.00v2.00M6 17.00v2.00M10 3.08v29.84M14 3.24v29.52M18 3.24v29.52M22 3.08v29.84M26 7.72v20.56M30 2.28v31.44M34 6.76v22.48M38 3.24v29.52M42 2.28v31.44M46 4.36v27.28M50 1.00v34.00M54 5.64v24.72M58 9.32v17.36M62 11.40v13.20M66 12.52v10.96M70 13.16v9.68M74 14.12v7.76M78 15.40v5.20M82 16.36v3.28M86 16.68v2.64M90 16.68v2.64M94 16.68v2.64M98 16.84v2.32M102 16.84v2.32M106 16.84v2.32M110 16.84v2.32M114 17.00v2.00M118 17.00v2.00M122 16.84v2.32M126 17.00v2.00M130 17.00v2.00M134 17.00v2.00M138 17.00v2.00M142 17.00v2.00M146 17.00v2.00M150 17.00v2.00M154 17.00v2.00M158 17.00v2.00M162 17.00v2.00M166 17.00v2.00M170 17.00v2.00M174 17.00v2.00M178 17.00v2.00M182 17.00v2.00M186 17.00v2.00M190 17.00v2.00M194 17.00v2.00M198 17.00v2.00M202 17.00v2.00M206 17.00v2.00M210 17.00v2.00M214 17.00v2.00M218 17.00v2.00M222 17.00v2.00M226 17.00v2.00M230 17.00v2.00M234 17.00v2.00M238 17.00v2.00M242 17.00v2.00M246 17.00v2.00M250 17.00v2.00M254 17.00v2.00M258 17.00v2.00M262 17.00v2.00M266 17.00v2.00M270 17.00v2.00M274 17.00v2.00M278 17.00v2.00M282 17.00v2.00M286 17.00v2.00M290 17.00v2.00M294 17.00v2.00M298 17.00v2.00"/></svg></span></button><button type="button" data-take="4" class="clip"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span class="caption"><strong>Pad</strong> <small>Secret Garden</small></span><span class="bars"><svg viewBox="0 0 300 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-5"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-5)" d="M2 17.00v2.00M6 17.00v2.00M10 16.84v2.32M14 16.20v3.60M18 15.72v4.56M22 15.40v5.20M26 14.92v6.16M30 14.12v7.76M34 12.68v10.64M38 10.92v14.16M42 9.32v17.36M46 8.04v19.92M50 7.56v20.88M54 5.48v25.04M58 5.16v25.68M62 5.64v24.72M66 5.32v25.36M70 3.88v28.24M74 3.40v29.20M78 1.64v32.72M82 1.00v34.00M86 1.00v34.00M90 1.16v33.68M94 1.00v34.00M98 2.44v31.12M102 1.64v32.72M106 1.32v33.36M110 1.80v32.40M114 2.76v30.48M118 4.36v27.28M122 6.28v23.44M126 7.24v21.52M130 6.92v22.16M134 9.16v17.68M138 9.64v16.72M142 8.04v19.92M146 5.48v25.04M150 7.72v20.56M154 9.64v16.72M158 9.48v17.04M162 9.32v17.36M166 8.84v18.32M170 10.44v15.12M174 11.40v13.20M178 11.40v13.20M182 10.76v14.48M186 10.92v14.16M190 12.20v11.60M194 12.52v10.96M198 11.56v12.88M202 11.56v12.88M206 10.92v14.16M210 9.64v16.72M214 9.48v17.04M218 9.00v18.00M222 11.56v12.88M226 14.28v7.44M230 15.56v4.88M234 15.72v4.56M238 16.20v3.60M242 15.88v4.24M246 15.56v4.88M250 15.40v5.20M254 15.56v4.88M258 15.72v4.56M262 15.56v4.88M266 15.56v4.88M270 15.72v4.56M274 15.72v4.56M278 15.72v4.56M282 16.20v3.60M286 16.20v3.60M290 16.36v3.28M294 16.36v3.28M298 16.36v3.28"/></svg></span></button></div>
+</section>
+<section class="tour" id="inside"><div class="wrap guide">
+<h2>Pro-Osc por dentro</h2>
+<div class="screen"><div class="photo"><button type="button" class="big" aria-label="Ampliar Pro-Osc"><img alt="Pro-Osc, secuenciador por pasos" width="1260" height="1040" src="assets/steps.webp" srcset="assets/take-small.webp 780w, assets/steps.webp 1260w" sizes="(max-width:760px) 90vw, min(46vw,630px)" loading="lazy" decoding="async"></button>
+<div class="areas"><button type="button" tabindex="-1" data-area="0" title="Tres osciladores" aria-label="Tres osciladores"></button><button type="button" tabindex="-1" data-area="1" title="Reverb y efectos" aria-label="Reverb y efectos"></button><button type="button" tabindex="-1" data-area="2" title="Filtro y rueda de modulación" aria-label="Filtro y rueda de modulación"></button><button type="button" tabindex="-1" data-area="3" title="Secuenciador por pasos" aria-label="Secuenciador por pasos"></button><button type="button" tabindex="-1" data-area="4" title="Vibrato y glide" aria-label="Vibrato y glide"></button></div></div>
+<button type="button" class="watch" data-performance aria-haspopup="dialog"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><strong>Terry Town por dentro</strong><span class="bars"><svg viewBox="0 0 720 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-6"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-6)" d="M2 7.72v20.56M6 7.08v21.84M10 7.72v20.56M14 8.04v19.92M18 7.56v20.88M22 7.40v21.20M26 6.76v22.48M30 7.08v21.84M34 7.24v21.52M38 6.92v22.16M42 7.72v20.56M46 7.24v21.52M50 7.72v20.56M54 7.88v20.24M58 9.16v17.68M62 9.80v16.40M66 6.92v22.16M70 6.44v23.12M74 6.12v23.76M78 6.44v23.12M82 6.76v22.48M86 7.56v20.88M90 8.04v19.92M94 7.88v20.24M98 8.84v18.32M102 9.00v18.00M106 8.84v18.32M110 9.64v16.72M114 8.36v19.28M118 7.56v20.88M122 7.72v20.56M126 5.64v24.72M130 5.64v24.72M134 5.00v26.00M138 5.16v25.68M142 6.60v22.80M146 6.60v22.80M150 5.96v24.08M154 5.80v24.40M158 6.92v22.16M162 7.72v20.56M166 7.24v21.52M170 8.04v19.92M174 9.32v17.36M178 8.68v18.64M182 8.20v19.60M186 5.48v25.04M190 5.96v24.08M194 4.84v26.32M198 5.96v24.08M202 5.00v26.00M206 5.64v24.72M210 7.24v21.52M214 6.12v23.76M218 5.48v25.04M222 5.96v24.08M226 7.72v20.56M230 6.44v23.12M234 4.36v27.28M238 5.80v24.40M242 6.76v22.48M246 5.48v25.04M250 4.68v26.64M254 5.48v25.04M258 7.56v20.88M262 6.12v23.76M266 5.64v24.72M270 6.76v22.48M274 6.12v23.76M278 6.44v23.12M282 6.28v23.44M286 6.12v23.76M290 6.60v22.80M294 7.56v20.88M298 7.72v20.56M302 6.28v23.44M306 6.76v22.48M310 6.92v22.16M314 5.32v25.36M318 6.92v22.16M322 4.84v26.32M326 5.96v24.08M330 5.00v26.00M334 6.92v22.16M338 6.12v23.76M342 6.44v23.12M346 6.12v23.76M350 6.76v22.48M354 7.56v20.88M358 8.04v19.92M362 6.44v23.12M366 6.28v23.44M370 6.44v23.12M374 5.80v24.40M378 6.60v22.80M382 5.32v25.36M386 6.44v23.12M390 6.28v23.44M394 6.28v23.44M398 5.48v25.04M402 4.84v26.32M406 5.64v24.72M410 4.20v27.60M414 4.20v27.60M418 5.32v25.36M422 4.84v26.32M426 6.44v23.12M430 4.84v26.32M434 4.68v26.64M438 5.96v24.08M442 5.32v25.36M446 6.12v23.76M450 5.96v24.08M454 5.96v24.08M458 5.80v24.40M462 5.48v25.04M466 5.96v24.08M470 6.44v23.12M474 5.80v24.40M478 5.80v24.40M482 5.64v24.72M486 5.16v25.68M490 6.92v22.16M494 7.24v21.52M498 5.80v24.40M502 6.12v23.76M506 6.60v22.80M510 5.64v24.72M514 6.60v22.80M518 7.08v21.84M522 6.76v22.48M526 7.24v21.52M530 6.44v23.12M534 6.12v23.76M538 4.36v27.28M542 3.72v28.56M546 4.68v26.64M550 2.28v31.44M554 4.68v26.64M558 3.08v29.84M562 4.20v27.60M566 4.36v27.28M570 3.24v29.52M574 5.16v25.68M578 3.88v28.24M582 3.88v28.24M586 3.72v28.56M590 3.88v28.24M594 4.20v27.60M598 3.88v28.24M602 4.20v27.60M606 4.20v27.60M610 3.24v29.52M614 2.28v31.44M618 3.56v28.88M622 3.56v28.88M626 4.84v26.32M630 4.52v26.96M634 3.24v29.52M638 4.20v27.60M642 4.04v27.92M646 3.56v28.88M650 3.88v28.24M654 4.04v27.92M658 3.56v28.88M662 1.64v32.72M666 1.96v32.08M670 4.36v27.28M674 6.76v22.48M678 7.08v21.84M682 8.20v19.60M686 9.32v17.36M690 11.08v13.84M694 12.04v11.92M698 12.36v11.28M702 13.16v9.68M706 14.28v7.44M710 15.24v5.52M714 16.20v3.60M718 16.84v2.32"/></svg></span><small>0:24</small></button><div class="screen-links"><button type="button" class="expand"><svg class="i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7M3 14v7h7m11-18-7 7M3 21l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Ampliar</button><a target="_blank" rel="noopener" class="film" href="https://www.youtube.com/watch?v=inPEXDp2xmg"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg> Mira el tutorial</a></div></div>
+<div class="tools" role="group" aria-label="Vistas del instrumento"><button type="button" data-view="0" aria-pressed="false">Osc</button><button type="button" data-view="1" aria-pressed="false">FX</button><button type="button" data-view="2" aria-pressed="false">Filtro</button><button type="button" data-view="3" aria-pressed="true">Pasos</button><button type="button" data-view="4" aria-pressed="false">Glide</button></div>
+<div class="parts"><div class="part"><h3><button type="button" data-part="0" data-screen="pro-0.webp" aria-controls="info-0" aria-expanded="false">Tres osciladores</button></h3><div id="info-0" hidden><p>Superpón hasta tres de las 14 ondas que muestreamos de un sintetizador analógico con filtro Curtis. Afina y panea cada una por separado.</p><p class="hint">Para un chorus natural, sube la afinación de un oscilador unos pocos cents.</p></div></div><div class="part"><h3><button type="button" data-part="1" data-screen="pro-2.webp" aria-controls="info-1" aria-expanded="false">Reverb y efectos</button></h3><div id="info-1" hidden><p>Grabamos 15 reverbs y 15 efectos eurorack. Puedes usar uno de cada tipo al mismo tiempo.</p><p class="hint">Sube Pre-Del para dejar un poco de espacio antes de que entre el reverb.</p></div></div><div class="part"><h3><button type="button" data-part="2" data-screen="pro-3.webp" aria-controls="info-2" aria-expanded="false">Filtro y rueda de modulación</button></h3><div id="info-2" hidden><p>Ajusta la velocidad y la forma del LFO del filtro. Asigna varios controles a la rueda de modulación y muévelos juntos.</p><p class="hint">En los presets que empiezan con “Mod”, sube la rueda para oír el sonido.</p></div></div><div class="part"><h3><button type="button" data-part="3" data-screen="steps.webp" aria-controls="info-3" aria-expanded="true">Secuenciador por pasos</button></h3><div id="info-3" ><p>Cada nota que tocas hace avanzar el secuenciador un paso. Elige una onda distinta para cada paso.</p><p class="hint">Pon Reset en Never. Así puedes cambiar el sonido sin cambiar de tecla.</p></div></div><div class="part"><h3><button type="button" data-part="4" data-screen="pro-4.webp" aria-controls="info-4" aria-expanded="false">Vibrato y glide</button></h3><div id="info-4" hidden><p>Define cuánto tarda en entrar el vibrato. Usa el glide en una sola melodía o en un acorde completo.</p><p class="hint">Agrega un poco de Pitch Slop y deja que los tres osciladores se desafinen apenas entre sí.</p></div></div></div>
+</div></section>
+<section class="quotes" id="reviews" aria-label="Reseñas"><div class="wrap quote-inner"><div aria-live="polite" class="say"><figure ><blockquote>“Tocar Pro OSC es como tocar un sintetizador analógico de gama alta”</blockquote><figcaption>Sean Tobin <a target="_top" href="https://clayandkelsy.com/product/pro-osc/#comment-319">Comprador verificado</a></figcaption></figure><figure hidden><blockquote>“¡Pro-Osc está repleto de bondad analógica! Tiene un sonido exuberante y cálido...”</blockquote><figcaption>Patrick C. <span>Comprador verificado</span></figcaption></figure><figure hidden><blockquote>"El sonido aquí es serio... me gusta mucho."</blockquote><figcaption>Warsaw Wave <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=BNwyWm17rAs">YouTube</a></figcaption></figure><figure hidden><blockquote>“Los gráficos y el diseño son de primera. Los presets son muy útiles como punto de partida para la exploración sonora.”</blockquote><figcaption>CarloAlberto Villani Rigo <span>Comprador de la Osc Collection</span></figcaption></figure></div><div class="browse"><button type="button" data-review="-1" aria-label="Reseña anterior"><svg class="i-prev" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-review="1" aria-label="Reseña siguiente"><svg class="i-next" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></section>
+<section class="wrap closing" id="buy"><div class="decision"><h2>Obtén Pro-Osc</h2><p>14 formas de onda, 30 espacios de convolución y 83 presets.</p><button type="button" class="recall" data-take="0"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span>Reproducir Terry Town</span></button><div class="row"><a class="buy no-prefetch" target="_top" href="https://clayandkelsy.com/checkout/?add-to-cart=1149"><span>[</span> Compra Pro-Osc por $29 <span>]</span></a><a target="_top" class="trial" href="https://clayandkelsy.com/es/dem-osc/">Prueba DEM-⁠Osc gratis</a></div>
+<div class="people"><div><img src="assets/clay.webp" alt="Clay Burton" width="520" height="520" loading="lazy"><img src="assets/kelsy.webp" alt="Kelsy Burton" width="520" height="520" loading="lazy"></div><p><a target="_top" href="https://clayandkelsy.com/es/aboutus/">Clay & Kelsy</a> <br>Hacemos instrumentos desde 2021.</p></div></div>
+<div class="answers" id="details"><h2>Lo que necesitas</h2><p>Pro-⁠Osc funciona en Mac y Windows con el <a target="_blank" rel="noopener" href="https://www.native-instruments.com/products/kontakt-player">Kontakt Player gratuito</a>. No necesitas la versión de pago de Kontakt.</p><details><summary>Cómo instalar y actualizar</summary><p>Te enviaremos tu número de serie por correo. Agrégalo en Native Access para descargar Pro-⁠Osc y recibir actualizaciones. <a target="_top" href="https://clayandkelsy.com/es/install-guide-faq/">Guía de instalación</a></p></details><details><summary>Con qué funciona Pro-Osc</summary><p>Pro-⁠Osc es compatible con NKS para Maschine y Komplete Kontrol. También puedes usarlo en Kontakt Player 6 o superior.</p></details><details><summary>Qué incluye la demo gratis</summary><p>Tomamos un oscilador de cada uno de los cinco e hicimos DEM-⁠Osc. Los 25 presets son tuyos para siempre. <a target="_top" href="https://clayandkelsy.com/es/dem-osc/">Obtén DEM-⁠Osc</a></p></details><details><summary>Ayuda y reembolsos</summary><p>Una vez que recibes tu número de serie, la venta es final. Lee la <a target="_top" href="https://clayandkelsy.com/refund_returns/">política de reembolsos</a> o <a target="_top" href="https://clayandkelsy.com/es/contact-us/">contáctanos</a>.</p></details></div></section>
+<section class="family" id="bundle"><div class="wrap family-inner"><div><h2><a target="_top" href="https://clayandkelsy.com/es/osc-collection/">Osc Collection</a></h2><p>Llévate los cinco por $99. Ahorra $46.</p></div><nav aria-label="Los cinco instrumentos"><a href="#top"><img alt="" width="100" height="74" src="assets/family-pro.webp" loading="lazy">Pro-Osc</a><a target="_top" href="https://clayandkelsy.com/es/chip-osc/"><img alt="" width="100" height="74" src="assets/family-chip.webp" loading="lazy">Chip-Osc</a><a target="_top" href="https://clayandkelsy.com/es/jx-osc/"><img alt="" width="100" height="74" src="assets/family-jx.webp" loading="lazy">JX-Osc</a><a target="_top" href="https://clayandkelsy.com/es/digi-osc/"><img alt="" width="100" height="74" src="assets/family-digi.webp" loading="lazy">Digi-Osc</a><a target="_top" href="https://clayandkelsy.com/es/moo-osc/"><img alt="" width="100" height="74" src="assets/family-moo.webp" loading="lazy">Moo-Osc</a></nav></div></section>
+</main>
+<footer><div class="wrap"><a target="_top" href="https://clayandkelsy.com/es/plugins/">Todos los plugins</a><a href="#top">Volver arriba</a></div></footer>
+<audio preload="none"></audio><div class="sr" role="status"></div>
+<aside class="dock" aria-label="Reproductor de audio" hidden><button type="button" class="toggle" aria-label="Pausar"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span></button><div class="song-body"><div class="song-line"><strong></strong><span class="time"></span></div><label class="seek"><input aria-label="Buscar en la grabación" type="range" min="0" max="1000" value="0"></label></div><label class="volume"><svg class="i-sound" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4zM16 9a5 5 0 0 1 0 6M19 6a9.5 9.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><input type="range" min="0" max="100" value="35" aria-label="Volumen"></label><button type="button" class="stop" aria-label="Detener y cerrar el reproductor"><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></aside>
+<dialog class="performance" aria-labelledby="take-title" aria-describedby="take-copy">
+<div class="player">
+<header><h2 id="take-title">Terry Town por dentro</h2><button type="button" class="dismiss" aria-label="Cerrar el video" autofocus><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
+<p id="take-copy">Nuestra mezcla original con nuevas capas de Pro-Osc.</p>
+<video preload="none" width="1440" height="1344" playsinline disablepictureinpicture aria-label="Terry Town con Pro-Osc" data-source="assets/pro-osc-terry-town.mp4"><track kind="captions" label="Español" srclang="es" src="data:text/vtt;charset=utf-8,WEBVTT%0A%0A00%3A00%3A00.000%20--%3E%2000%3A00%3A04.066%0A%5BEl%20piano%20entra%20solo.%0AEl%20filtro%20se%20abre%20mientras%20entra%20el%20resto%20de%20la%20canci%C3%B3n.%5D%0A%0A00%3A00%3A04.067%20--%3E%2000%3A00%3A09.999%0A%5BUna%20melod%C3%ADa%20r%C3%A1pida%20y%20aguda%20recorre%20distintas%20formas%20de%20onda.%5D%0A%0A00%3A00%3A10.000%20--%3E%2000%3A00%3A13.932%0A%5BUna%20segunda%20voz%20se%20desliza%20entre%20las%20notas.%5D%0A%0A00%3A00%3A13.933%20--%3E%2000%3A00%3A17.849%0A%5BEl%20piano%20resuena%20m%C3%A1s%20tiempo%20mientras%20crece%20el%20reverb.%5D%0A%0A00%3A00%3A17.850%20--%3E%2000%3A00%3A24.000%0A%5BTodas%20las%20partes%20suenan%20juntas.%0ALas%20%C3%BAltimas%20notas%20se%20apagan.%5D%0A"></video>
+<div class="chapters" role="group" aria-label="Ir a una parte">
+<button type="button" data-jump="0" data-note="Terry Town. Las tijeras abren el filtro mientras suena el piano.">Filtro</button>
+<button type="button" data-jump="4.067" data-note="Morphing Piano. Las huellas siguen la melodía por seis pasos.">Pasos</button>
+<button type="button" data-jump="10.000" data-note="Glossy Slip. La flor se mueve mientras el lead se desliza entre las notas.">Glide</button>
+<button type="button" data-jump="13.934" data-note="Morphing Piano. El reverb Warm Hall crece y se calma.">Reverb</button>
+<button type="button" data-jump="17.850" data-note="Todos los instrumentos suenan juntos mientras aparece el panel completo de Pro-Osc.">Todo</button>
+</div>
+<div class="controls"><button type="button" class="transport" aria-label="Reproducir el video"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span></button>
+<div class="track"><label class="seek"><span class="bars"><svg viewBox="0 0 720 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-0"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-0)" d="M2 7.72v20.56M6 7.08v21.84M10 7.72v20.56M14 8.04v19.92M18 7.56v20.88M22 7.40v21.20M26 6.76v22.48M30 7.08v21.84M34 7.24v21.52M38 6.92v22.16M42 7.72v20.56M46 7.24v21.52M50 7.72v20.56M54 7.88v20.24M58 9.16v17.68M62 9.80v16.40M66 6.92v22.16M70 6.44v23.12M74 6.12v23.76M78 6.44v23.12M82 6.76v22.48M86 7.56v20.88M90 8.04v19.92M94 7.88v20.24M98 8.84v18.32M102 9.00v18.00M106 8.84v18.32M110 9.64v16.72M114 8.36v19.28M118 7.56v20.88M122 7.72v20.56M126 5.64v24.72M130 5.64v24.72M134 5.00v26.00M138 5.16v25.68M142 6.60v22.80M146 6.60v22.80M150 5.96v24.08M154 5.80v24.40M158 6.92v22.16M162 7.72v20.56M166 7.24v21.52M170 8.04v19.92M174 9.32v17.36M178 8.68v18.64M182 8.20v19.60M186 5.48v25.04M190 5.96v24.08M194 4.84v26.32M198 5.96v24.08M202 5.00v26.00M206 5.64v24.72M210 7.24v21.52M214 6.12v23.76M218 5.48v25.04M222 5.96v24.08M226 7.72v20.56M230 6.44v23.12M234 4.36v27.28M238 5.80v24.40M242 6.76v22.48M246 5.48v25.04M250 4.68v26.64M254 5.48v25.04M258 7.56v20.88M262 6.12v23.76M266 5.64v24.72M270 6.76v22.48M274 6.12v23.76M278 6.44v23.12M282 6.28v23.44M286 6.12v23.76M290 6.60v22.80M294 7.56v20.88M298 7.72v20.56M302 6.28v23.44M306 6.76v22.48M310 6.92v22.16M314 5.32v25.36M318 6.92v22.16M322 4.84v26.32M326 5.96v24.08M330 5.00v26.00M334 6.92v22.16M338 6.12v23.76M342 6.44v23.12M346 6.12v23.76M350 6.76v22.48M354 7.56v20.88M358 8.04v19.92M362 6.44v23.12M366 6.28v23.44M370 6.44v23.12M374 5.80v24.40M378 6.60v22.80M382 5.32v25.36M386 6.44v23.12M390 6.28v23.44M394 6.28v23.44M398 5.48v25.04M402 4.84v26.32M406 5.64v24.72M410 4.20v27.60M414 4.20v27.60M418 5.32v25.36M422 4.84v26.32M426 6.44v23.12M430 4.84v26.32M434 4.68v26.64M438 5.96v24.08M442 5.32v25.36M446 6.12v23.76M450 5.96v24.08M454 5.96v24.08M458 5.80v24.40M462 5.48v25.04M466 5.96v24.08M470 6.44v23.12M474 5.80v24.40M478 5.80v24.40M482 5.64v24.72M486 5.16v25.68M490 6.92v22.16M494 7.24v21.52M498 5.80v24.40M502 6.12v23.76M506 6.60v22.80M510 5.64v24.72M514 6.60v22.80M518 7.08v21.84M522 6.76v22.48M526 7.24v21.52M530 6.44v23.12M534 6.12v23.76M538 4.36v27.28M542 3.72v28.56M546 4.68v26.64M550 2.28v31.44M554 4.68v26.64M558 3.08v29.84M562 4.20v27.60M566 4.36v27.28M570 3.24v29.52M574 5.16v25.68M578 3.88v28.24M582 3.88v28.24M586 3.72v28.56M590 3.88v28.24M594 4.20v27.60M598 3.88v28.24M602 4.20v27.60M606 4.20v27.60M610 3.24v29.52M614 2.28v31.44M618 3.56v28.88M622 3.56v28.88M626 4.84v26.32M630 4.52v26.96M634 3.24v29.52M638 4.20v27.60M642 4.04v27.92M646 3.56v28.88M650 3.88v28.24M654 4.04v27.92M658 3.56v28.88M662 1.64v32.72M666 1.96v32.08M670 4.36v27.28M674 6.76v22.48M678 7.08v21.84M682 8.20v19.60M686 9.32v17.36M690 11.08v13.84M694 12.04v11.92M698 12.36v11.28M702 13.16v9.68M706 14.28v7.44M710 15.24v5.52M714 16.20v3.60M718 16.84v2.32"/></svg></span><input type="range" aria-label="Buscar en el video de Pro-Osc" min="0" max="2400" value="0"></label></div>
+<span class="readout">0:00</span><label class="volume"><svg class="i-sound" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4zM16 9a5 5 0 0 1 0 6M19 6a9.5 9.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><input type="range" min="0" max="100" value="35" aria-label="Volumen"></label></div>
+<p class="caption-line" aria-live="polite" aria-atomic="true"></p>
+<a class="broken" hidden href="assets/pro-osc-terry-town.mp4" download>Descargar el video</a>
+</div></dialog>
+<dialog class="zoom" aria-label="Instrumento ampliado"><button type="button" aria-label="Cerrar"><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div tabindex="0" role="region" aria-label="Primer plano del instrumento"><img alt=""></div></dialog>
+
+<script src="assets/tracks.js"></script><script src="assets/pro.js"></script><script src="assets/listen-es.js"></script>
+</body></html>
