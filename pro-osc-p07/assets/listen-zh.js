@@ -18,6 +18,10 @@ const ink=(el,f)=>{
  if(!wave)return;
  const value=f.toFixed(4);
  if(wave.dataset.pos===value)return;
+ if(!el.classList.contains('track')){
+  wave.style.setProperty('--osc-head',(f*100).toFixed(3)+'%');
+  wave.classList.toggle('is-tracking',f>0&&f<1)
+ }
  wave.dataset.pos=value;
  for(const stop of wave.querySelectorAll('stop'))stop.setAttribute('offset',value)
 };

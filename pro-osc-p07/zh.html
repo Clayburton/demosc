@@ -689,6 +689,11 @@ body.docked footer{padding-bottom:110px}
 }
 
 
+.song .bars.is-tracking::after,.clip .bars.is-tracking::after,.dock .bars.is-tracking::after{
+ content:"";position:absolute;pointer-events:none;left:clamp(1px,var(--osc-head),calc(100% - 1px));
+ top:0;bottom:0;width:2px;transform:translateX(-50%);background:var(--accent,#271d2c);
+ border-radius:2px;box-shadow:0 0 0 1px #fffdf7de
+}
 </style>
 <style>em,.hint,[lang] i{font-style:normal!important}.intro em{font-weight:inherit}p,blockquote,h1,h2,h3,summary{line-break:strict;overflow-wrap:anywhere;word-break:normal;text-wrap:pretty}</style></head><body class="pro">
 <main id="top">
