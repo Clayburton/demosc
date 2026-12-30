@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, indexifembedded">
+<title>Chip-Osc | Clay and Kelsy Instruments</title>
+<meta name="description" content="Listen to Chip-Osc, a hand-drawn digital hybrid synth for the free Kontakt Player. Hear Chip Girl and four of its 81 presets.">
+<style>@font-face{font-family:'Courier Prime';src:url(assets/courier-prime-normal-400-latin.woff2)}
+@font-face{font-family:'Courier Prime';font-weight:700;src:url(assets/courier-prime-normal-700-latin.woff2)}
+@font-face{font-family:'EB Garamond';font-weight:500;src:url(assets/eb-garamond-normal-500-latin.woff2)}
+@font-face{font-family:'EB Garamond';font-style:italic;src:url(assets/eb-garamond-italic-400-latin.woff2)}
+@font-face{font-family:'DM Sans';font-weight:400 500;src:url(assets/dm-6.woff)}
+
+@font-face{font-family:'DM Sans';font-weight:600 700;src:url(assets/dm-4.woff)}
+
+
+:root{--ink:#241e2b;--accent:#902852;--muted:#584f5b;--rule:#d8d2ce;--paper:#fffdf9;--mono:"Courier Prime",monospace;--sans:"DM Sans",sans-serif;--serif:"EB Garamond",serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+*,*:before,*:after{box-sizing:border-box}
+body,h1,h2,h3,p,figure,blockquote{margin:0}
+body{font:17px/1.45 var(--sans)}
+main{overflow:clip}
+[hidden]{display:none!important}
+a,button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;padding:0;background:none}
+img{display:block;max-width:100%;height:auto}
+svg{display:block;width:21px;height:21px;flex:none}
+a{text-decoration-thickness:1px;text-decoration-color:#ae758a;text-underline-offset:4px}
+a:hover{color:var(--accent)}
+:focus-visible,.seek:focus-within{outline:3px solid var(--accent);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+.wrap{width:min(85%,1210px);margin:auto}
+h2,h3{font-family:var(--mono);letter-spacing:-.058em;line-height:1.04}
+h2{font-size:clamp(33px,3.05vw,48px)}
+.opening{position:relative;isolation:isolate}
+.hero{display:grid;position:relative;grid-template-columns:45% 50%;column-gap:5%;align-items:center;padding:clamp(46px,4.6vw,76px) 0 clamp(38px,3.45vw,56px)}
+.pitch{align-self:end;z-index:1;grid-area:1/1;pointer-events:none}
+h1{width:93%;max-width:465px}
+.intro{font:500 clamp(25px,2.27vw,35px)/1.12 var(--serif);max-width:28ch;letter-spacing:-.019em;margin:clamp(18px,1.65vw,28px) 0 0;text-wrap:pretty}
+.intro em{font-weight:400}
+.order{grid-area:2/1;align-self:start;z-index:1}
+.spec{display:flex;align-items:center;gap:clamp(8px,1vw,15px);font:500 clamp(14px,1.12vw,17px)/1.4 var(--sans);letter-spacing:-.012em;margin-top:22px}
+.spec a{text-decoration-style:dotted;text-decoration-color:#776170}
+.spec i{width:1px;height:1em;background:#846a8182}
+.row{display:flex;align-items:center;gap:clamp(20px,2.25vw,36px);margin-top:clamp(24px,2.2vw,34px)}
+.buy{background:var(--ink);box-shadow:5px 5px #ffd420;color:#fffdf9;font:700 clamp(16px,1.29vw,20px)/1.15 var(--mono);letter-spacing:-.04em;white-space:nowrap;padding:19px 21px 17px;transition:transform .22s,box-shadow .22s}
+.buy span{color:#ffda20}
+.buy:is(:focus-visible,:hover){box-shadow:8px 8px #ffda20;transform:translate(-2px,-2px)}
+.buy:active{box-shadow:2px 2px #ffd420;transform:translate(3px,3px)}
+.trial,.bundle{font-size:clamp(15px,1.18vw,18px);font-weight:600;letter-spacing:-.014em}
+.trial{color:var(--accent);padding-block:9px}
+.trial:hover{color:var(--ink)}
+.bundle{display:inline-block;margin-top:24px;font-size:clamp(14px,1.08vw,17px);font-weight:500;padding:3px 0}
+.stage{position:relative;grid-area:1/2/3/3;align-self:stretch;min-height:clamp(390px,30.25vw,464px)}
+.art{position:absolute;display:block;z-index:1;inset:0 0 24%;width:100%;height:76%}
+.art img{width:100%;position:absolute;left:0;top:50%;translate:0 -56%;pointer-events:none}
+.song{z-index:2;grid-area:1/2/3/3;align-self:end;justify-self:center;width:min(92%,545px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 17px}
+.song p{grid-column:2/-1;color:var(--muted);font-size:clamp(14px,1.09vw,17px);letter-spacing:-.014em}
+.round{height:48px;width:48px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fffdf9;background:var(--ink);transition:scale .23s,background .23s}
+.round svg{width:45%;height:45%}
+.round .i-pause,.active .i-play{display:none}
+.active .round .i-pause{display:block}
+button:is(:hover,:focus-visible,.active) .round{background:var(--accent);scale:1.05}
+button:active .round{scale:.96}
+.song-line{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:16px}
+.song-link,.song-line strong{font-family:var(--mono);font-size:clamp(17px,1.37vw,22px);font-weight:700;letter-spacing:-.05em}
+.time{font:400 14px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.seek,.bars{display:block;position:relative;height:33px}
+.bars{color:var(--wave,#756778)}
+.bars svg,.played,.seek input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.played{color:var(--accent);clip-path:inset(0 calc(100% - var(--progress,0%)) 0 0)}
+.seek input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.volume{display:flex;align-items:center;gap:6px}
+.volume svg{width:19px}
+.volume input{accent-color:var(--ink);width:62px;margin:0;height:24px}
+.listen{padding:clamp(34px,3.15vw,60px) 0 clamp(40px,3.95vw,75px)}
+.line-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.line-head h2{font-size:clamp(26px,2.3vw,36px)}
+.sequence{white-space:nowrap;display:flex;align-items:center;gap:12px;min-height:42px;color:var(--accent);font:700 17px var(--mono);letter-spacing:-.04em}
+.sequence .round{background:var(--accent);width:25px;height:25px}
+.sequence:hover b{text-decoration:underline;text-underline-offset:5px}
+.clips{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px}
+.clip{display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;column-gap:14px;row-gap:14px;padding:5px clamp(21px,2.36vw,38px);border-left:1px solid var(--rule);min-width:0}
+.clip:first-child{padding-left:0;border:none}.clip:last-child{padding-right:0}
+.clip .round{width:37px;height:37px}
+.caption{display:grid;gap:1px}
+.clip strong{font:700 clamp(16px,1.35vw,22px)/1.2 var(--mono);letter-spacing:-.055em;white-space:nowrap}
+.clip small{font-size:15px;color:var(--muted)}
+.clip .bars{grid-column:1/-1;height:32px;--wave:#857786}
+.clip:is(:hover,:focus-visible,.active) strong{color:var(--accent)}
+.clip:is(:focus-visible,:hover) .bars{--wave:#805671}
+.tour{background:var(--wash);padding-block:clamp(52px,5.35vw,88px)}
+.guide{display:grid;align-items:center;grid-template-columns:52% 41%;column-gap:7%}
+.guide h2{grid-area:1/2;align-self:end;padding-bottom:24px}
+.screen{grid-area:1/1/3/2;text-align:center}
+.photo{position:relative;isolation:isolate}
+.big{display:block;position:relative;cursor:zoom-in;width:100%;border:1px solid #342c4924;border-radius:8px;box-shadow:0 8px 16px -10px #4f4a6840,0 26px 44px -20px #49395640;overflow:hidden;background:#ecfcff}
+.big img{width:100%;height:auto;aspect-ratio:1260 / 1042;object-fit:contain}
+.big span,.zoom button{display:grid;place-items:center;width:38px;height:38px;background:#fffdf9ef;border:1px solid #46434742;border-radius:50%;position:absolute;top:12px;right:12px;opacity:0;transition:opacity .2s}
+.big:hover span,.big:focus-visible span,.zoom button{opacity:1}
+.areas{position:absolute;display:grid;inset:55.7% 5% 36% 3.6%;grid-template-columns:18% 21% 21% 21% 19%}
+.areas button:hover{border-bottom:2px solid var(--accent)}
+.film{display:inline-flex;gap:9px;align-items:center;font:700 16px var(--mono);letter-spacing:-.044em;margin-top:26px;padding:9px 3px}
+.film svg{width:15px;color:var(--accent)}
+.parts{align-self:start;grid-area:2/2;min-width:0}
+.part{border-top:1px solid #64526f40}
+.part:last-child{border-bottom:1px solid #64526f40}
+.part button{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:16px 1px 14px;font:700 clamp(19px,1.68vw,27px)/1.2 var(--mono);letter-spacing:-.05em}
+.part button:after{content:'+';font-weight:400}
+.part button[aria-expanded=true]:after{content:'−'}
+.part button:is(:hover,[aria-expanded=true]){color:var(--accent)}
+.part p{font-size:clamp(16px,1.22vw,19px);line-height:1.48;letter-spacing:-.012em;max-width:48ch;text-wrap:pretty}
+.part .hint{font:italic 400 clamp(20px,1.64vw,26px)/1.15 var(--serif);margin:12px 0 23px;color:var(--accent)}
+.quotes{background:var(--quote);padding-block:42px}
+.quote-inner{position:relative;display:grid;place-items:center}
+.say{display:grid;width:80%;text-align:center;align-items:center}
+.say figure{grid-area:1/1}
+.say figure[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+blockquote{font:500 clamp(25px,2.23vw,35px)/1.11 var(--serif);max-width:48ch;text-wrap:balance;margin:auto;letter-spacing:-.015em}
+figcaption{font:700 15px/1.4 var(--mono);letter-spacing:-.04em;margin-top:14px}
+figcaption :is(span,a){color:var(--accent);font-weight:400;margin-left:7px}
+.browse{display:flex;align-items:center;justify-content:space-between;position:absolute;width:100%;pointer-events:none}
+.browse button,.stop{pointer-events:auto;width:46px;height:46px;border-radius:50%;border:1px solid #947e9375;display:grid;place-items:center;transition:background .2s}
+.browse button:hover,.stop:hover{background:#fff9}
+.closing,.family-inner{display:grid;grid-template-columns:47% 47%;gap:6%;align-items:start;padding-block:clamp(54px,5vw,84px)}
+.decision p,.family-inner p{font:500 clamp(22px,1.82vw,29px)/1.2 var(--serif);margin:14px 0 0;letter-spacing:-.02em}
+.people{margin-top:37px;display:flex;align-items:center;gap:22px}
+.people div{display:flex}
+.people img{width:74px;box-shadow:0 0 0 4px #fff,0 3px 14px #2d163524;rotate:-5deg}
+.people img+img{rotate:5deg}
+.people p{font:500 15px/1.45 var(--sans);margin:0}
+.people a{font:700 18px var(--mono);letter-spacing:-.04em}
+.answers h2{font-size:29px}
+.answers p{font-size:16px;line-height:1.54;margin:12px 0 20px;text-wrap:pretty}
+.answers summary{font-weight:600;min-height:52px;list-style:none;padding:15px 0;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:400 20px var(--mono)}
+details[open] summary:after{content:'−'}
+summary:hover,details[open] summary{color:var(--accent)}
+details{border-top:1px solid var(--rule)}
+details:last-child{border-bottom:1px solid var(--rule)}
+details p{margin-top:0}
+.family{background:#f8f4ec}
+.family-inner{padding-block:36px;grid-template-columns:40% 57%;gap:3%;align-items:center}
+.family h2{font-size:clamp(28px,2.43vw,39px)}
+.family h2 a{text-underline-offset:7px}
+.family nav{display:flex;gap:12px;justify-content:space-between}
+.family nav a{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;min-width:0;font:700 15px var(--mono);letter-spacing:-.05em;text-decoration:none;white-space:nowrap}
+.family nav img{width:100%;height:80px;object-fit:contain;transition:transform .26s}
+.family a:hover img{transform:translateY(-5px) rotate(-4deg)}
+footer{background:var(--ink);color:var(--paper);font:700 15px var(--mono)}
+footer div{display:flex;justify-content:space-between;padding-block:24px}
+footer a:hover{color:#fdd64c}
+body.docked footer{padding-bottom:105px}
+.dock{position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:12px 15px;background:#fffbf7;border:1px solid var(--rule);box-shadow:0 7px 28px #3215272b;border-radius:10px;width:min(96%,685px)}
+.dock .song-body{flex:1;min-width:0}
+.dock .round{width:43px;height:43px}
+.dock .bars,.dock .seek{height:25px}
+.dock strong{font-size:17px}
+.stop{width:40px;height:40px;border:0}
+.stop:hover{background:#eee5df}
+dialog{background:var(--paper);color:var(--ink);max-width:min(92vw,450px);border:none;padding:28px}
+dialog::backdrop{background:#211728ad;backdrop-filter:blur(5px)}
+dialog p{margin:14px 0 27px}
+dialog button{padding:10px 20px;background:var(--ink);color:white}
+dialog h2{font-size:28px}
+.zoom{max-width:none;width:fit-content;overflow:hidden;padding:0;background:transparent}
+.zoom div{max-width:96vw;max-height:91dvh;overflow:auto}
+.zoom img{width:min(1220px,94vw,105dvh);max-width:none;height:auto}
+.zoom button{position:fixed;top:12px;right:14px;z-index:2;color:var(--ink);padding:0}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:1120px){
+ .wrap{width:90%}.spec{gap:9px;font-size:14px}.song{width:96%;gap:9px 12px}.volume input{width:45px}.buy{padding-inline:14px}
+ .clip{padding-inline:16px;column-gap:10px}.clip .round{width:32px;height:32px}
+ .part button{padding-block:13px}.guide{grid-template-columns:50% 45%;column-gap:5%}
+ .family nav{gap:6px}.family nav a{font-size:14px}
+}
+@media(max-width:960px){
+ .hero{grid-template-columns:48% 49%;column-gap:3%}.spec{font-size:13px;gap:7px}.intro{font-size:23px}.row{gap:14px}.trial{font-size:14px}.buy{font-size:14px;padding:16px 10px}
+ .clip{padding-inline:11px;column-gap:8px}.clip .round{width:30px;height:30px}.clip strong{font-size:15px}.clip small{font-size:14px}.song p{grid-column:1/-1}.song .volume{display:none}
+ .stage{min-height:358px}.song .round{width:42px;height:42px}.song .song-body{grid-column:2/-1}.time{font-size:13px}
+ .guide h2{font-size:30px}.part button{font-size:18px}.decision h2{font-size:29px}.family h2{font-size:26px}.family nav img{height:62px}.family nav a{font-size:13px}
+ .people{gap:16px}.people img{width:58px}.people p{font-size:14px}
+}
+@media(max-width:760px){
+ .wrap{width:min(calc(100% - 40px),562px)}
+ .hero{display:flex;flex-direction:column;padding:34px 0 29px;text-align:center}
+ .pitch,.order,.stage,.song{width:100%;align-self:center}
+ h1{width:74%;max-width:320px;margin:auto}
+ .intro{font-size:clamp(21px,5.55vw,25px);line-height:1.1;max-width:33ch;margin:14px auto 0;text-wrap:balance}
+ .stage{min-height:0;height:clamp(150px,45vw,215px);margin-block:10px 8px}
+ .art{inset:0;height:100%;width:100%}
+ .art img{left:50%;max-width:392px;width:87%;translate:-50% -56%}
+ .song{order:3;gap:4px 12px;max-width:392px}
+ .song .song-body{grid-column:2/3}.song .volume{display:flex;gap:4px}.song .volume input{width:42px}.volume svg{width:16px}
+ .song p{grid-column:1/-1;font-size:14px;margin-top:3px}.song-line{line-height:1.2}.song-link{font-size:17px}
+ .bars,.seek{height:27px}.order{order:4}.spec{justify-content:center;gap:10px;font-size:clamp(12px,3.35vw,15px);margin-top:18px}
+ .row{justify-content:center;gap:22px;margin-top:17px}.buy{font-size:16px;padding:17px 14px 15px;min-height:50px}
+ .trial{font-size:15px}.bundle{margin-top:13px;font-size:14px;line-height:1.45;padding:8px 0}
+ .listen{padding-block:24px 30px}.line-head{gap:7px}.line-head h2{font-size:clamp(18px,5.2vw,26px)}
+ .sequence{gap:6px;font-size:14px}.sequence .round{width:20px;height:20px}
+ .clips{grid-template-columns:1fr 1fr;row-gap:24px;margin-top:17px}
+ .clip,.clip:first-child{padding:1px 0 0 14px;column-gap:7px;row-gap:9px}
+ .clip:nth-child(odd){border:none;padding-left:0;padding-right:14px}
+ .clip strong{font-size:clamp(14px,3.95vw,18px)}.clip small{font-size:13px}.clip .bars{height:24px}
+ .tour{padding:36px 0 40px}.guide{display:flex;flex-direction:column;gap:0}.guide h2{align-self:start;padding-bottom:18px}
+ .screen{display:contents}.photo,.parts{width:100%}.big span{opacity:1;inset:-7px -6px auto auto;width:33px;height:33px;border-radius:0 0 0 9px}
+ .film{order:4;margin-top:16px}.parts{margin-top:19px}
+ .part button{font-size:19px;padding-block:15px}.part p{font-size:16px;line-height:1.4}.part .hint{margin-bottom:20px;font-size:20px}
+ .quotes{padding:29px 0 19px}.say{width:100%}blockquote{font-size:23px}
+ figcaption{font-size:14px}figcaption :is(span,a){display:block;margin:4px 0 0}
+ .browse{position:static;width:auto;gap:32px;margin-top:18px}.browse button{height:42px;width:42px}
+ .closing,.family-inner{display:flex;flex-direction:column;gap:35px;padding-block:36px}
+ .decision,.answers{width:100%}.decision h2{font-size:32px}.decision .row{justify-content:flex-start;margin-top:22px}.decision p{font-size:22px}
+ .people{margin-top:28px;gap:20px}.people img{width:57px}.people p{font-size:14px}.answers h2{font-size:24px}
+ .family-inner{gap:20px;text-align:center}.family nav{width:100%}.family h2{font-size:27px}.family p{font-size:20px;margin-top:12px}
+ .family nav img{height:clamp(42px,13vw,66px)}.family nav a{font-size:clamp(10px,3.2vw,15px)}
+ .dock{padding:10px;gap:9px;bottom:max(6px,env(safe-area-inset-bottom))}.dock .volume{display:none}.dock .round{width:39px;height:39px}.dock .time{font-size:12px}.dock strong{font-size:16px}
+ .zoom img{width:max(95vw,640px)}
+}
+@media(max-width:405px){
+ .song .volume{display:none}.song .song-body{grid-column:2/-1}
+ .song{max-width:326px}.time{font-size:13px}.song .round{width:44px;height:44px}
+ .row{gap:16px}.buy{font-size:15px;padding-inline:8px;letter-spacing:-.055em}.trial{font-size:14px}.spec{gap:8px}.sequence{font-size:13px}
+}
+@media(max-width:372px){
+ .wrap{width:calc(100% - 30px)}.spec{font-size:11.5px;gap:6px}.buy{font-size:13px;padding-inline:6px}.row{gap:12px}.trial{font-size:13px}
+ .sequence{font-size:12px}.sequence .round{display:none}.clip,.clip:first-child{padding-inline:8px 0;column-gap:5px}.clip:nth-child(odd){padding-inline:0 8px}.clip .round{width:26px;height:26px}.clip strong{font-size:13px}.line-head h2{font-size:17px}
+ .intro{font-size:20px}.bundle{font-size:13px}.song p{font-size:13px}.dock{gap:6px}.dock strong{font-size:14px}.dock .time{font-size:11px}.dock .stop{width:28px}
+ .people p{font-size:13px}.people{gap:12px}.people img{width:49px}.decision h2{font-size:27px}
+}
+@media(max-width:340px){.row{gap:8px}.trial{font-size:12.5px}.spec{font-size:11px;gap:4px}.buy{letter-spacing:-.065em}.family nav{gap:2px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+.sr.problem{position:fixed;inset:auto 4% 24px;clip-path:none;width:auto;height:auto;padding:12px;background:var(--ink);color:white;z-index:100}
+
+/* Instrument overview */
+:root{--accent:#852950;--wave:#564f6a}
+.opening{background:radial-gradient(ellipse 42% 80% at 76% 35%,#fffafbce,transparent),linear-gradient(160deg,#f3fcff 1%,#e1f7ff 43%,#edeeff 72%,#fff1f2 100%)}
+.ribbons{mask-image:linear-gradient(90deg,transparent 45%,#000 51%,#0002 60%,#0003 83%,#000 92%)}
+.hero{padding-block:clamp(37px,3.65vw,65px) clamp(33px,2.9vw,58px)}
+h1{margin-left:-.24em}
+.intro{max-width:29ch;text-wrap:pretty}
+.spec{margin-top:20px}
+.order .row{margin-top:clamp(22px,2vw,33px);gap:clamp(16px,2vw,30px)}
+.order .buy,.closing .buy{padding-inline:clamp(15px,1.25vw,21px)}
+.peek{display:inline-flex;align-items:center;gap:11px;font-size:16px;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
+.peek img{width:64px;border:1px solid #8daabb80;border-radius:3px;box-shadow:0 4px 7px #24304414;rotate:4deg;transition:transform .23s,box-shadow .23s}
+.peek:is(:hover,:focus-visible) img{transform:rotate(-4deg) translateY(-2px) scale(1.12);box-shadow:0 6px 14px #24304423}
+.offers{display:flex;gap:16px;align-items:center;margin-top:19px}
+.offers i{width:1px;height:14px;background:#9989a19e}
+.offers a{margin:0;padding-block:6px;font:500 clamp(14px,1.08vw,17px)/1.4 var(--sans);letter-spacing:-.012em}
+.offers .bundle{color:var(--muted);text-decoration-color:#b5a9b1}
+.offers .bundle:hover{color:var(--accent)}
+.art{inset:0 0 26%;height:74%}
+.stage{min-height:clamp(380px,31vw,485px)}
+.song{row-gap:4px}
+.song .byline{grid-column:2/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--muted);text-align:left}
+.song p{font-size:clamp(14px,1.1vw,16px);margin:0}
+.cue{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ae758a;font-weight:600;color:var(--accent);font-size:14px;white-space:nowrap;padding-block:6px}
+.cue:hover{color:var(--ink)}
+.time{font-weight:700;letter-spacing:-.035em}
+.seek{isolation:isolate}
+.song .bars{--wave:#575172}
+.seek input:focus-visible{outline:none}
+.volume input{cursor:pointer}
+.main-play .round{width:51px;height:51px}
+.main-play .round:after{content:'';position:absolute;border:1px solid currentColor;border-radius:50%;inset:5px;opacity:.25;pointer-events:none}
+.main-play .round{position:relative}
+.listen{padding-block:clamp(24px,2.3vw,46px) clamp(32px,3.15vw,60px)}
+.line-head h2{font-size:clamp(25px,2.35vw,37px)}
+.clips{margin-top:18px}
+.clip{row-gap:10px}
+.clip .bars{--wave:#746578;height:29px}
+.clip .caption{gap:2px}
+.clip .caption strong{font-size:clamp(19px,1.65vw,25px);letter-spacing:-.055em}
+.clip small{font-size:clamp(14px,1.08vw,16.5px);line-height:1.2;letter-spacing:-.012em;white-space:nowrap}
+.clip:hover .bars{transform:scaleY(1.09)}
+.clip .bars{transition:transform .25s}
+.clip .round{width:39px;height:39px}
+.played{color:var(--accent)}
+/* Five real views */
+.tour{padding-block:clamp(45px,4.5vw,80px);background:linear-gradient(#edf8fb,#f5fbfb)}
+.tools{display:none}
+.screen-links{display:flex;align-items:center;justify-content:center;column-gap:clamp(18px,2.2vw,35px);margin-top:20px}
+.expand,.film{display:inline-flex;gap:9px;align-items:center;padding:10px 0;margin:0;font:700 16px/1.25 var(--mono);letter-spacing:-.05em;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ae758a}
+.expand svg,.film svg{width:16px;height:16px;color:var(--accent)}
+.expand:hover{color:var(--accent)}
+.areas{inset:55.7% 5% 36% 3.6%}
+.big{border-radius:5px;box-shadow:0 2px 7px #28395811,0 18px 38px -18px #3c57763a}
+.zoom img{aspect-ratio:1260/1042}
+.zoom div{scrollbar-width:thin}
+.zoom button{top:10px;right:12px;width:44px;height:44px}
+.quotes{background:linear-gradient(111deg,#dfedf9,#f1effb 50%,#fbe9ef);padding-block:37px}
+blockquote{font-size:clamp(25px,2.18vw,34px);line-height:1.17}
+figcaption{font-size:16px}
+.closing{padding-block:clamp(46px,4.2vw,70px);align-items:center}
+.recall{display:inline-flex;gap:11px;align-items:center;font:700 17px/1.15 var(--mono);color:var(--accent);letter-spacing:-.04em;min-height:40px;margin-top:12px}
+.recall:hover span:last-child{text-decoration:underline;text-underline-offset:4px}
+.recall .round{width:27px;height:27px;background:var(--accent)}
+.decision .row{margin-top:21px}
+.people{margin-top:34px}
+.people img{width:62px}
+.answers summary{padding-block:14px}
+.answers a{color:var(--accent)}
+.family nav a{min-height:68px}
+body.docked footer{padding-bottom:110px}
+@media(max-width:1170px){
+ .order .row,.decision .row{gap:18px}
+ .peek{font-size:15px;gap:9px}.peek img{width:48px}
+ .order .buy,.decision .buy{padding-inline:12px;letter-spacing:-.05em}
+ .clip .round{width:34px;height:34px}
+ .song .byline{grid-column:1/-1}.song .cue{font-size:14px}
+ .song p{font-size:14px}
+}
+@media(min-width:761px) and (max-width:960px){
+ .peek img{width:38px}.peek{font-size:13px;gap:6px}
+ .order .row,.decision .row{gap:14px}
+ .intro{font-size:22px}
+ .order .buy,.decision .buy{padding-inline:9px;font-size:14px}
+ .stage{min-height:348px}
+ .clip .round{width:28px;height:28px}
+ .clip small{font-size:13px}
+ .clip .caption strong{font-size:18px}
+ .art{height:67%}
+ .song .byline{justify-content:flex-start;flex-wrap:wrap;gap:1px 12px}
+ .song .cue{font-size:13px;padding-block:4px}
+ .song p{font-size:13px}
+ .ribbons{mask-image:linear-gradient(90deg,transparent 48%,#000 52%,#0003 59%,#0003 85%,#000 93%)}
+ .film,.expand{font-size:14px}
+ .family-inner{grid-template-columns:38% 60%;gap:2%}
+ .family-inner p{font-size:19px}
+}
+@media(max-width:760px){
+ .hero{padding-block:28px 21px}
+ h1{margin:auto}
+ .intro{margin-top:11px;font-size:clamp(20px,5.5vw,24px);max-width:33ch;text-wrap:balance}
+ .stage{min-height:0;height:clamp(144px,42vw,210px);margin-block:10px 7px}
+ .art{inset:0;height:100%}
+ .art img{width:83%}
+ .song{gap:3px 11px;max-width:390px}
+ .song .byline{grid-column:1/-1;align-items:center;gap:7px;justify-content:center;flex-wrap:wrap}
+ .song p,.song .cue{font-size:clamp(13px,3.55vw,15px)}
+ .song .cue{padding-block:7px}
+ .song p{letter-spacing:-.03em}
+ .song .round{width:44px;height:44px}
+ .spec{margin-top:13px;font-size:clamp(12px,3.32vw,15px)}
+ .order .row{margin-top:16px}
+ .peek{font-size:14px;gap:8px}.peek img{width:44px}
+ .order .buy,.decision .buy{padding-inline:11px;font-size:15px}
+ .offers{margin-top:14px;justify-content:center}
+ .offers a{font-size:14px}
+ .ribbons{mask-image:linear-gradient(90deg,#000 0%,#0004 26%,#0002 58%,#0005 74%,#000 100%)}
+ .listen{padding-block:17px 28px}
+ .line-head h2{font-size:clamp(19px,5.4vw,27px)}
+ .clips{margin-top:13px;row-gap:21px}
+ .clip,.clip:first-child{row-gap:7px}
+ .clip .caption strong{font-size:18px}
+ .clip small{font-size:14px}
+ .clip .round{width:32px;height:32px}
+ .clip .bars{height:22px}
+ .tour{padding:29px 0}
+ .guide h2{font-size:clamp(26px,7.2vw,32px);padding-bottom:13px}
+ .screen-links{order:5;margin-top:9px;column-gap:29px}
+ .screen-links .film,.expand{font-size:15px;gap:8px;min-height:44px}
+ .tools{display:flex;width:100%;justify-content:space-between;border-bottom:1px solid #b8c9cf;margin-top:9px}
+ .tools button{flex:1;min-height:46px;font:700 16px/1.1 var(--mono);letter-spacing:-.04em;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--muted)}
+ .tools [aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+ .parts{display:grid;margin-top:18px}
+ .part{grid-area:1/1;border:0;visibility:hidden}
+ .part:last-child{border:0}
+ .part:has(button[aria-expanded=true]){visibility:visible}
+ .part div[hidden]{display:block!important;visibility:hidden}
+ .part button{font:700 19px/1.1 var(--mono);padding:0;pointer-events:none;color:var(--ink)!important}
+ .part button:after{display:none}
+ .part p{font-size:16px;line-height:1.38;margin-top:7px}
+ .part .hint{font-size:19px;margin:10px 0 0;line-height:1.15}
+ .quotes{padding-block:26px 18px}
+ blockquote{font-size:23px}
+ .browse{margin-top:10px}
+ figcaption{font-size:15px}
+ .closing{padding-block:35px;gap:30px}
+ .people img{width:54px}
+ .decision p{margin-top:10px}
+ .decision .row{margin-top:15px}
+ .people{margin-top:28px}
+ .recall{font-size:16px;min-height:44px;margin-top:7px}
+ .family nav img{height:clamp(38px,13vw,68px)}
+}
+@media(max-width:412px){
+ .song .volume{display:none}.song .song-body{grid-column:2/-1}
+ .order .buy,.decision .buy{font-size:14.5px;padding-inline:9px}
+ .order .row,.decision .row{gap:17px}.peek img{width:40px}.peek{font-size:13.5px;gap:6px}
+ .song{max-width:353px}
+}
+@media(max-width:374px){
+ .song .byline{gap:4px}
+ .song p,.song .cue{font-size:12.5px}
+ .spec{font-size:12px;gap:6px}
+ .order .buy,.decision .buy{font-size:13.5px;padding-inline:7px}
+ .order .row,.decision .row{gap:13px}
+ .peek{font-size:13px}.peek img{width:33px}.decision .trial{font-size:13px}
+ .clip .round{width:27px;height:27px}
+ .clip small{font-size:13px}
+ .clip .caption strong{font-size:17px}
+ .line-head h2{font-size:18px}
+}
+@media(max-width:344px){
+ .spec{font-size:11.5px;gap:5px}.song .byline{gap:1px;flex-direction:column}
+ .order .row,.decision .row{gap:13px}
+ .order .buy,.decision .buy{font-size:13px;padding-inline:6px}
+ .peek{white-space:normal;text-align:left;line-height:1.15}.peek img{width:41px}
+ .peek span{max-width:60px}.offers a{font-size:13.5px}
+ .tools button{font-size:14px}.screen-links{column-gap:16px}
+ .intro{font-size:19px}
+}
+@media(min-width:761px) and (max-width:825px){
+ .order .row,.decision .row{gap:11px}
+ .order .buy,.decision .buy{font-size:13.5px;padding-inline:7px}
+ .order .peek img{width:34px}
+ .order .peek{gap:5px}
+}
+@media(max-width:760px){
+ .part button:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}
+ .song .byline{justify-content:space-between}
+ .song p{font-size:clamp(12.5px,3.4vw,15px)}
+ .song .cue{font-size:clamp(12.5px,3.4vw,14px)}
+}
+@media(max-width:365px){
+ .song .byline{flex-direction:column;gap:0}
+}
+@media(max-width:405px){
+ .song .byline{padding-inline:2px}
+}
+@media(prefers-reduced-motion:reduce){
+ .art img,.clip:hover .bars,.peek:hover img,.family nav a:hover img{transform:none}
+}
+/* Leave room for the yellow offset and long preset names at the in-between sizes. */
+@media(min-width:961px) and (max-width:1010px){
+ .order .buy{font-size:15px;padding-inline:10px}
+ .order .row{gap:16px}
+}
+@media(min-width:345px) and (max-width:358px){
+ .order .row{gap:12px}
+ .order .buy{font-size:13px;padding-inline:6px}
+ .peek{gap:4px}
+}
+@media(min-width:375px) and (max-width:396px){
+ .order .buy{font-size:14px;padding-inline:8px}
+ .order .row{gap:15px}
+ .order .peek{font-size:13px;gap:6px}
+ .order .peek img{width:37px}
+}
+@media(max-width:760px){
+ .cue{min-height:36px}
+ .spec a{padding-block:6px}
+ .spec{margin-top:6px}
+ .order .row{margin-top:11px}
+}
+@media(min-width:761px){
+ .byline .cue{min-height:36px}
+}
+.clip:focus-visible .round,.clip.active .round{box-shadow:0 0 0 4px #eedfea}
+.seek:focus-within{border-radius:2px}
+.dock .song-body strong{overflow-wrap:anywhere}
+.song .seek::before{position:absolute;content:"";z-index:1;pointer-events:none;left:var(--cue);width:2px;top:0;bottom:0;opacity:.88;background:var(--accent);box-shadow:0 0 0 1px #fff9;transition:opacity .18s}
+.song .seek::after{content:"";position:absolute;pointer-events:none;background:var(--accent);left:calc(var(--cue) - 2px);top:-2px;width:6px;height:6px;transform:rotate(45deg);transition:transform .15s}
+.song:has(.cue:hover) .seek::after{transform:rotate(45deg) scale(1.5)}
+.song.intro-cue .seek::before,.song.intro-cue .seek::after{opacity:0}
+@media(max-width:760px){
+ .song .byline{flex-wrap:nowrap}
+ .hero .intro{min-height:2.2em}
+ .order .spec{white-space:nowrap}
+}
+@media(min-width:761px) and (max-width:940px){
+ .song .byline{flex-wrap:nowrap;gap:6px}
+}
+@media(min-width:761px) and (max-width:810px){
+ .song .byline{flex-direction:column;gap:0}
+ .song .cue{min-height:29px}
+}
+
+.chip{--ink:#251f29;--accent:#852950;--rule:#d8d6cb;--wash:#f1faef;--wave:#5b7261;--quote:#fbeff2}
+.opening{background:radial-gradient(ellipse 49% 83% at 76% 32%,#ffffdebd,transparent),linear-gradient(141deg,#f4fbed 3%,#dbf6de 50%,#e1f6ec 74%,#e2f2f9 100%)}
+.stage{min-height:clamp(405px,32vw,482px)}
+.art{height:72%;inset:0 0 auto;outline-offset:7px}
+.art img{width:auto;height:99%;max-width:none;top:50%;left:50%;translate:-50% -50%;filter:drop-shadow(1px 6px 3px #473c4a12)}
+.stage>.circuit{position:absolute;pointer-events:none;inset:-5% -10% auto;width:120%;height:84%}
+h1{margin-left:0}
+.intro{max-width:29ch;text-wrap:pretty}
+.peek{min-height:44px}
+.peek img{rotate:3deg;border-color:#4c805b45}
+.hero .peek span{text-underline-offset:4px}
+.clip,.clip:first-child{grid-template-columns:minmax(0,1fr);row-gap:4px}
+.listen-clip{display:flex;width:100%;gap:clamp(8px,1.1vw,18px);align-items:center;text-align:left;min-height:44px}
+.listen-clip.active strong{color:var(--accent)}
+.scrub{grid-column:1/-1;display:grid;align-items:center;position:relative;min-height:38px}
+.scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y;opacity:0}
+.seek input,.scrub input{appearance:none;border:none}
+.scrub input::-webkit-slider-thumb,.seek input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.scrub input::-moz-range-thumb,.seek input::-moz-range-thumb{border:0;width:1px}
+.scrub:has(input:focus-visible),.seek:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.seek:focus-within:not(:has(input:focus-visible)){outline:none}
+.bars.is-tracking::after{content:"";position:absolute;pointer-events:none;left:clamp(1px,var(--osc-head),calc(100% - 1px));top:-2px;bottom:-2px;width:2px;transform:translateX(-50%);background:var(--accent);border-radius:2px;box-shadow:0 0 0 1px #fffdf7de}
+.song .bars,.clip .bars{--wave:#536a60}
+.song .seek::before{display:none}
+.song .seek::after{top:-5px;width:5px;height:5px}
+.tour{background:radial-gradient(ellipse at 30% 65%,#daf1d9,transparent 60%),linear-gradient(115deg,#ecf8ed,#f5fcf2 75%,#faf8eb)}
+.big{border:0;background:transparent;box-shadow:0 16px 35px -13px #32593436,0 1px 2px #31593517}
+.big img{aspect-ratio:1100/904}
+.areas{inset:55% 5% 35.9% 4%}
+.areas button:hover{border:0}
+.quotes{background:linear-gradient(112deg,#fff4dd,#feeef0 55%,#faedf8)}
+.tools{border-color:#bbc9be}
+.tools [aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.zoom img{width:min(1100px,94vw,105dvh)}
+@media(min-width:761px) and (max-width:1010px){
+ .art{height:64%}
+ .stage{min-height:365px}
+ .order .row{gap:13px}.order .buy{padding-inline:11px}
+ .clip small{font-size:13px}
+ .art img{max-width:none}
+}
+@media(max-width:760px){
+ .intro{margin-inline:auto;text-wrap:balance}
+ h1{margin:auto}
+ .stage{min-height:0;height:clamp(153px,47vw,228px);margin:13px 0 10px}
+ .art{height:100%}
+ .stage>.circuit{height:110%;left:0;width:100%}
+ .art img{max-width:none;width:auto;height:100%}
+ .song .byline{flex-direction:row;gap:9px;flex-wrap:wrap;margin-top:2px;justify-content:space-between}
+ .song .byline p{margin:0}
+ .scrub{min-height:32px}
+ .clips{row-gap:14px}
+ .clip,.clip:first-child{row-gap:0}
+ .listen-clip{gap:8px}
+ .clip small{font-size:clamp(12px,3.44vw,15px)}
+ .zoom img{width:max(95vw,720px)}
+}
+@media(max-width:365px){
+ .song .byline{gap:2px;justify-content:center;flex-direction:column}
+ .song .byline p{font-size:13px}
+ .intro{font-size:19px}
+ .line-head{gap:3px}
+ .line-head h2{font-size:17px}
+ .order .row{gap:14px}
+ .sequence{gap:5px}
+}
+@media(max-width:960px){
+ .song .volume{display:flex;gap:4px}
+ .song .volume input{width:clamp(42px,11vw,56px);height:35px}
+ .song .song-body{grid-column:2/3}
+ .song{column-gap:9px}
+ .song .time{font-size:12px}
+ .song .song-link{font-size:16px}
+}
+@media(max-width:360px){
+ .peek img,.song .volume svg{display:none}
+ .song .time{font-size:11px}
+}
+@media(min-width:761px) and (max-width:1160px){
+ .song .byline{flex-flow:row nowrap;align-items:baseline;justify-content:space-between;gap:6px}
+ .song .byline p,.song .cue{font-size:clamp(12px,1.59vw,14px);letter-spacing:-.02em}
+}
+@media(max-width:365px){
+ .order .peek img{display:none}
+ .order .peek span{white-space:nowrap;max-width:none}
+}
+.system-volume .song .song-body{grid-column:2/-1}
+.system-volume .volume{display:none!important}
+a.buy,a.buy:hover{display:inline-block;align-content:center;color:#fffdf9;text-decoration:none;text-align:center}
+</style>
+</head><body class="chip">
+<main id="top">
+<section class="opening" aria-labelledby="title">
+<div class="wrap hero">
+<div class="pitch"><h1 id="title"><img alt="Chip-Osc" src="assets/name-940.webp" srcset="assets/name-550.webp 550w, assets/name-940.webp 940w" sizes="(max-width:760px) min(68vw,320px), min(37vw,465px)" width="940" height="166"></h1><p class="intro">A digital hybrid synth with 20 wave shapes, <em>from 8-bit to eerie.</em></p></div>
+<div class="stage"><canvas aria-hidden="true" class="circuit"></canvas><button type="button" class="art" aria-label="Play Chip Girl" data-take="0" title="Play Chip Girl"><img src="assets/chip-960.webp" srcset="assets/chip-400.webp 400w, assets/chip-640.webp 640w, assets/chip-960.webp 960w" sizes="(max-width:760px) min(50vw,240px), (max-width:1010px) 245px, clamp(305px,24vw,365px)" alt="" width="960" height="918" fetchpriority="high" draggable="false"></button></div>
+<div class="order"><p class="spec">81 presets <i></i> <a href="#details">Free Kontakt Player</a> <i></i> Mac &amp; Windows</p><div class="row"><a class="buy no-prefetch" target="_top" href="https://clayandkelsy.com/checkout/?add-to-cart=1817"><span>[</span> Buy Chip-Osc for $29 <span>]</span></a><a class="peek" href="#inside"><img src="assets/tab-stepped-sequencer.webp" width="1100" height="904" alt=""><span>See inside</span></a></div><div class="offers"><a target="_top" class="trial" href="https://clayandkelsy.com/dem-osc/">Try DEM-Osc free</a><i></i><a class="bundle" href="#bundle">All five for $99</a></div></div>
+<div class="song" style="--cue:27.02%"><button type="button" class="main-play" data-take="0" aria-label="Play Chip Girl"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span></button>
+<div class="song-body"><div class="song-line"><button type="button" class="song-link" data-take="0">Chip Girl</button><span class="time">0:00 / 1:02</span></div>
+<label class="seek"><span class="bars"><svg viewBox="0 0 824 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-0"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-0)" d="M2 11.24v13.52M6 13.96v8.08M10 14.76v6.48M14 14.60v6.80M18 14.12v7.76M22 14.12v7.76M26 9.64v16.72M30 12.68v10.64M34 13.64v8.72M38 11.88v12.24M42 12.04v11.92M46 14.44v7.12M50 15.08v5.84M54 10.60v14.80M58 13.80v8.40M62 15.08v5.84M66 15.24v5.52M70 16.20v3.60M74 16.36v3.28M78 16.36v3.28M82 10.60v14.80M86 13.48v9.04M90 14.92v6.16M94 13.32v9.36M98 13.32v9.36M102 14.76v6.48M106 15.08v5.84M110 11.88v12.24M114 12.84v10.32M118 14.44v7.12M122 14.76v6.48M126 14.28v7.44M130 15.08v5.84M134 14.92v6.16M138 10.12v15.76M142 13.48v9.04M146 13.96v8.08M150 12.68v10.64M154 12.84v10.32M158 14.44v7.12M162 15.72v4.56M166 11.08v13.84M170 13.16v9.68M174 14.44v7.12M178 15.24v5.52M182 15.24v5.52M186 14.60v6.80M190 14.12v7.76M194 14.28v7.44M198 9.96v16.08M202 13.48v9.04M206 14.92v6.16M210 15.88v4.24M214 16.04v3.92M218 16.52v2.96M222 9.16v17.68M226 1.00v34.00M230 2.76v30.48M234 2.60v30.80M238 4.84v26.32M242 5.00v26.00M246 5.16v25.68M250 6.92v22.16M254 8.52v18.96M258 9.96v16.08M262 10.76v14.48M266 10.76v14.48M270 10.76v14.48M274 10.76v14.48M278 9.32v17.36M282 4.36v27.28M286 2.92v30.16M290 6.12v23.76M294 5.80v24.40M298 7.08v21.84M302 5.00v26.00M306 5.80v24.40M310 6.60v22.80M314 9.00v18.00M318 9.32v17.36M322 9.32v17.36M326 9.16v17.68M330 9.32v17.36M334 9.16v17.68M338 9.16v17.68M342 13.80v8.40M346 14.44v7.12M350 8.68v18.64M354 7.56v20.88M358 7.88v20.24M362 8.20v19.60M366 6.60v22.80M370 6.12v23.76M374 10.60v14.80M378 9.32v17.36M382 10.44v15.12M386 7.40v21.20M390 5.00v26.00M394 6.44v23.12M398 6.44v23.12M402 9.00v18.00M406 6.92v22.16M410 9.64v16.72M414 6.60v22.80M418 6.92v22.16M422 6.60v22.80M426 5.96v24.08M430 10.28v15.44M434 9.00v18.00M438 10.28v15.44M442 6.76v22.48M446 7.40v21.20M450 5.64v24.72M454 8.20v19.60M458 8.84v18.32M462 8.20v19.60M466 9.16v17.68M470 9.16v17.68M474 7.72v20.56M478 7.88v20.24M482 6.12v23.76M486 9.00v18.00M490 8.84v18.32M494 9.32v17.36M498 5.96v24.08M502 5.48v25.04M506 7.24v21.52M510 6.12v23.76M514 11.08v13.84M518 8.68v18.64M522 9.96v16.08M526 6.28v23.44M530 6.60v22.80M534 6.60v22.80M538 6.44v23.12M542 7.56v20.88M546 7.56v20.88M550 8.36v19.28M554 6.44v23.12M558 6.44v23.12M562 5.32v25.36M566 9.00v18.00M570 11.40v13.20M574 7.24v21.52M578 9.48v17.04M582 9.64v16.72M586 6.44v23.12M590 6.92v22.16M594 8.52v18.96M598 10.12v15.76M602 7.72v20.56M606 8.68v18.64M610 6.44v23.12M614 6.28v23.44M618 5.48v25.04M622 6.92v22.16M626 8.68v18.64M630 7.40v21.20M634 9.32v17.36M638 5.96v24.08M642 7.56v20.88M646 5.32v25.36M650 7.40v21.20M654 10.60v14.80M658 7.40v21.20M662 9.00v18.00M666 6.12v23.76M670 6.60v22.80M674 6.12v23.76M678 7.24v21.52M682 9.48v17.04M686 8.20v19.60M690 8.84v18.32M694 10.28v15.44M698 6.76v22.48M702 6.28v23.44M706 8.36v19.28M710 10.44v15.12M714 7.40v21.20M718 8.20v19.60M722 6.44v23.12M726 5.96v24.08M730 5.64v24.72M734 8.52v18.96M738 10.60v14.80M742 7.88v20.24M746 8.52v18.96M750 6.44v23.12M754 6.28v23.44M758 5.96v24.08M762 7.08v21.84M766 9.00v18.00M770 7.08v21.84M774 7.40v21.20M778 6.28v23.44M782 5.00v26.00M786 6.92v22.16M790 9.32v17.36M794 10.12v15.76M798 11.24v13.52M802 12.36v11.28M806 12.04v11.92M810 14.12v7.76M814 16.84v2.32M818 17.00v2.00M822 17.00v2.00"/></svg></span><input aria-label="Seek in Chip Girl" type="range" min="0" max="1000" value="0"></label></div>
+<label class="volume"><svg class="i-sound" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4zM16 9a5 5 0 0 1 0 6M19 6a9.5 9.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><input type="range" min="0" max="100" value="35" aria-label="Volume"></label><div class="byline"><p>Chip-Osc on keys, bass and lead.</p><button type="button" class="cue" data-time="16.65">Skip intro</button></div></div>
+</div></section>
+<section id="hear" class="wrap listen" aria-label="Recorded examples">
+<div class="line-head"><h2>Hear Chip-Osc solo</h2><button type="button" class="sequence" aria-pressed="false"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><b>Play all four</b></button></div>
+<div class="clips"><div class="clip"><button type="button" class="listen-clip" data-take="1"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span class="caption"><strong>Pluck</strong> <small>Chip-Monk</small></span></button><label class="scrub"><span class="bars"><svg viewBox="0 0 300 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-1"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-1)" d="M2 17.00v2.00M6 17.00v2.00M10 9.16v17.68M14 9.32v17.36M18 11.56v12.88M22 1.00v34.00M26 10.44v15.12M30 1.48v33.04M34 8.52v18.96M38 6.12v23.76M42 6.60v22.80M46 10.44v15.12M50 2.60v30.80M54 11.24v13.52M58 13.16v9.68M62 14.28v7.44M66 15.40v5.20M70 15.72v4.56M74 16.20v3.60M78 16.52v2.96M82 16.68v2.64M86 16.84v2.32M90 16.84v2.32M94 17.00v2.00M98 17.00v2.00M102 17.00v2.00M106 17.00v2.00M110 17.00v2.00M114 17.00v2.00M118 17.00v2.00M122 17.00v2.00M126 17.00v2.00M130 17.00v2.00M134 17.00v2.00M138 17.00v2.00M142 17.00v2.00M146 17.00v2.00M150 17.00v2.00M154 17.00v2.00M158 17.00v2.00M162 17.00v2.00M166 17.00v2.00M170 17.00v2.00M174 17.00v2.00M178 17.00v2.00M182 17.00v2.00M186 17.00v2.00M190 17.00v2.00M194 17.00v2.00M198 17.00v2.00M202 17.00v2.00M206 17.00v2.00M210 17.00v2.00M214 17.00v2.00M218 17.00v2.00M222 17.00v2.00M226 17.00v2.00M230 17.00v2.00M234 17.00v2.00M238 17.00v2.00M242 17.00v2.00M246 17.00v2.00M250 17.00v2.00M254 17.00v2.00M258 17.00v2.00M262 17.00v2.00M266 17.00v2.00M270 17.00v2.00M274 17.00v2.00M278 17.00v2.00M282 17.00v2.00M286 17.00v2.00M290 17.00v2.00M294 17.00v2.00M298 17.00v2.00"/></svg></span><input type="range" min="0" max="1000" value="0" aria-label="Seek in Chip-Monk"></label></div><div class="clip"><button type="button" class="listen-clip" data-take="2"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span class="caption"><strong>Lead</strong> <small>Game Over</small></span></button><label class="scrub"><span class="bars"><svg viewBox="0 0 300 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-2"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-2)" d="M2 17.00v2.00M6 17.00v2.00M10 4.04v27.92M14 1.00v34.00M18 4.20v27.60M22 5.00v26.00M26 5.48v25.04M30 5.96v24.08M34 5.96v24.08M38 5.96v24.08M42 5.96v24.08M46 5.96v24.08M50 5.96v24.08M54 6.12v23.76M58 6.12v23.76M62 5.96v24.08M66 5.96v24.08M70 6.12v23.76M74 5.96v24.08M78 5.96v24.08M82 6.28v23.44M86 5.96v24.08M90 7.88v20.24M94 8.20v19.60M98 8.84v18.32M102 9.00v18.00M106 1.16v33.68M110 4.04v27.92M114 4.36v27.28M118 5.16v25.68M122 5.80v24.40M126 7.24v21.52M130 14.92v6.16M134 16.84v2.32M138 13.00v10.00M142 1.96v32.08M146 1.64v32.72M150 4.68v26.64M154 4.84v26.32M158 9.80v16.40M162 15.08v5.84M166 16.84v2.32M170 16.68v2.64M174 16.84v2.32M178 4.20v27.60M182 1.48v33.04M186 5.32v25.36M190 4.36v27.28M194 7.40v21.20M198 15.40v5.20M202 16.52v2.96M206 16.68v2.64M210 16.68v2.64M214 16.84v2.32M218 16.84v2.32M222 16.84v2.32M226 16.84v2.32M230 17.00v2.00M234 17.00v2.00M238 16.84v2.32M242 17.00v2.00M246 16.84v2.32M250 17.00v2.00M254 17.00v2.00M258 17.00v2.00M262 17.00v2.00M266 17.00v2.00M270 17.00v2.00M274 17.00v2.00M278 17.00v2.00M282 17.00v2.00M286 17.00v2.00M290 17.00v2.00M294 17.00v2.00M298 17.00v2.00"/></svg></span><input type="range" min="0" max="1000" value="0" aria-label="Seek in Game Over"></label></div><div class="clip"><button type="button" class="listen-clip" data-take="3"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span class="caption"><strong>Bass</strong> <small>Hot Sub</small></span></button><label class="scrub"><span class="bars"><svg viewBox="0 0 300 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-3"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-3)" d="M2 17.00v2.00M6 9.80v16.40M10 3.40v29.20M14 7.40v21.20M18 10.12v15.76M22 12.84v10.32M26 13.96v8.08M30 15.40v5.20M34 16.52v2.96M38 16.68v2.64M42 13.00v10.00M46 2.76v30.48M50 7.56v20.88M54 8.36v19.28M58 10.76v14.48M62 13.32v9.36M66 14.92v6.16M70 4.52v26.96M74 3.24v29.52M78 9.16v17.68M82 1.64v32.72M86 3.72v28.56M90 7.88v20.24M94 11.88v12.24M98 12.68v10.64M102 15.08v5.84M106 15.88v4.24M110 16.20v3.60M114 16.52v2.96M118 9.32v17.36M122 3.24v29.52M126 7.56v20.88M130 10.12v15.76M134 12.52v10.96M138 14.28v7.44M142 15.40v5.20M146 16.04v3.92M150 16.52v2.96M154 16.04v3.92M158 1.00v34.00M162 5.32v25.36M166 8.84v18.32M170 11.24v13.52M174 13.00v10.00M178 14.28v7.44M182 15.72v4.56M186 16.36v3.28M190 16.68v2.64M194 3.56v28.88M198 3.40v29.20M202 7.88v20.24M206 9.96v16.08M210 12.36v11.28M214 13.80v8.40M218 15.08v5.84M222 16.20v3.60M226 16.52v2.96M230 16.52v2.96M234 16.52v2.96M238 16.52v2.96M242 16.52v2.96M246 16.52v2.96M250 16.84v2.32M254 16.84v2.32M258 16.84v2.32M262 16.84v2.32M266 16.84v2.32M270 16.84v2.32M274 16.84v2.32M278 16.84v2.32M282 16.84v2.32M286 17.00v2.00M290 17.00v2.00M294 17.00v2.00M298 17.00v2.00"/></svg></span><input type="range" min="0" max="1000" value="0" aria-label="Seek in Hot Sub"></label></div><div class="clip"><button type="button" class="listen-clip" data-take="4"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span class="caption"><strong>Pad</strong> <small>Photosynthesis</small></span></button><label class="scrub"><span class="bars"><svg viewBox="0 0 300 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-4"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-4)" d="M2 17.00v2.00M6 12.68v10.64M10 2.92v30.16M14 5.00v26.00M18 6.28v23.44M22 5.80v24.40M26 10.12v15.76M30 10.76v14.48M34 8.36v19.28M38 4.68v26.64M42 1.00v34.00M46 1.48v33.04M50 3.72v28.56M54 5.64v24.72M58 3.24v29.52M62 1.48v33.04M66 1.64v32.72M70 4.52v26.96M74 6.60v22.80M78 7.88v20.24M82 9.32v17.36M86 10.44v15.12M90 10.12v15.76M94 9.48v17.04M98 8.52v18.96M102 9.32v17.36M106 9.80v16.40M110 10.92v14.16M114 12.52v10.96M118 12.36v11.28M122 12.84v10.32M126 13.64v8.72M130 13.80v8.40M134 14.12v7.76M138 14.28v7.44M142 14.44v7.12M146 14.76v6.48M150 15.40v5.20M154 15.56v4.88M158 15.24v5.52M162 15.24v5.52M166 15.24v5.52M170 15.56v4.88M174 15.88v4.24M178 16.04v3.92M182 16.04v3.92M186 15.88v4.24M190 16.04v3.92M194 16.20v3.60M198 16.36v3.28M202 16.36v3.28M206 16.36v3.28M210 16.36v3.28M214 16.36v3.28M218 16.36v3.28M222 16.52v2.96M226 16.52v2.96M230 16.36v3.28M234 16.36v3.28M238 16.36v3.28M242 16.52v2.96M246 16.52v2.96M250 16.52v2.96M254 16.68v2.64M258 16.36v3.28M262 16.36v3.28M266 16.52v2.96M270 16.68v2.64M274 16.68v2.64M278 16.68v2.64M282 16.84v2.32M286 16.84v2.32M290 16.68v2.64M294 16.84v2.32M298 16.84v2.32"/></svg></span><input type="range" min="0" max="1000" value="0" aria-label="Seek in Photosynthesis"></label></div></div>
+</section>
+<section class="tour" id="inside"><div class="wrap guide">
+<h2>Inside Chip-Osc</h2>
+<div class="screen"><div class="photo"><button type="button" class="big" aria-label="Enlarge Chip-Osc"><img alt="Chip-Osc instrument, Stepped sequencer" width="1100" height="904" src="assets/tab-stepped-sequencer.webp" loading="lazy" decoding="async"></button>
+<div class="areas"><button type="button" tabindex="-1" data-area="0" title="Three oscillators" aria-label="Three oscillators"></button><button type="button" tabindex="-1" data-area="1" title="Reverb & effects" aria-label="Reverb & effects"></button><button type="button" tabindex="-1" data-area="2" title="Filter & mod wheel" aria-label="Filter & mod wheel"></button><button type="button" tabindex="-1" data-area="3" title="Stepped sequencer" aria-label="Stepped sequencer"></button><button type="button" tabindex="-1" data-area="4" title="Vibrato & glide" aria-label="Vibrato & glide"></button></div></div>
+<div class="screen-links"><button type="button" class="expand"><svg class="i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7M3 14v7h7m11-18-7 7M3 21l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Enlarge</button><a target="_blank" rel="noopener" class="film" href="https://www.youtube.com/watch?v=RGn8CFdfMDE"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg> Watch on YouTube</a></div></div>
+<div class="tools" role="group" aria-label="Instrument views"><button type="button" data-view="0" aria-pressed="false">Osc</button><button type="button" data-view="1" aria-pressed="false">FX</button><button type="button" data-view="2" aria-pressed="false">Filter</button><button type="button" data-view="3" aria-pressed="true">Steps</button><button type="button" data-view="4" aria-pressed="false">Glide</button></div>
+<div class="parts"><div class="part"><h3><button type="button" data-part="0" data-screen="tab-env-cut.webp" aria-controls="info-0" aria-expanded="false">Three oscillators</button></h3><div id="info-0" hidden><p>Layer up to three of the 20 digital wave shapes. Tune and pan each one separately.</p><p class="hint">Try a little detuning on one side and listen in stereo.</p></div></div><div class="part"><h3><button type="button" data-part="1" data-screen="tab-reverb-fx.webp" aria-controls="info-1" aria-expanded="false">Reverb & effects</button></h3><div id="info-1" hidden><p>We recorded 15 reverbs and 15 Eurorack effects. You can use one of each at the same time.</p><p class="hint">Try turning up Pre-Del to leave a little space before the reverb comes in.</p></div></div><div class="part"><h3><button type="button" data-part="2" data-screen="tab-c-lfo.webp" aria-controls="info-2" aria-expanded="false">Filter & mod wheel</button></h3><div id="info-2" hidden><p>Set the speed and shape of the filter LFO. Map several controls to the mod wheel and move them together.</p><p class="hint">Try moving the filter and reverb together.</p></div></div><div class="part"><h3><button type="button" data-part="3" data-screen="tab-stepped-sequencer.webp" aria-controls="info-3" aria-expanded="true">Stepped sequencer</button></h3><div id="info-3" ><p>Each note you play moves the sequencer forward one step. Pick a different wave for each step.</p><p class="hint">Set Reset to Never, then play the same note six times.</p></div></div><div class="part"><h3><button type="button" data-part="4" data-screen="tab-vib-misc.webp" aria-controls="info-4" aria-expanded="false">Vibrato & glide</button></h3><div id="info-4" hidden><p>Set how long the vibrato takes to fade in. Use glide on a single melody or a whole chord.</p><p class="hint">Try a little Pitch Slop to let the three oscillators drift apart.</p></div></div></div>
+</div></section>
+<section class="quotes" id="reviews" aria-label="Reviews"><div class="wrap quote-inner"><div aria-live="polite" class="say"><figure ><blockquote>“These CKI synths have totally been the barn find of the decade.”</blockquote><figcaption>Sean Tobin <span>Verified buyer, Chip-Osc</span></figcaption></figure><figure hidden><blockquote>“The graphic and the design are top. Presets are really useful as start point for sonic exploration.”</blockquote><figcaption>CarloAlberto Villani Rigo <span>Verified buyer, Osc Collection</span></figcaption></figure><figure hidden><blockquote>“These are probably my favorite synths in Kontakt now.”</blockquote><figcaption>AreDoubleYou <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WSYkeU5QOYc">Osc Collection review</a></figcaption></figure></div><div class="browse"><button type="button" data-review="-1" aria-label="Previous review"><svg class="i-prev" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-review="1" aria-label="Next review"><svg class="i-next" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></section>
+<section class="wrap closing" id="buy"><div class="decision"><h2>Get Chip-Osc</h2><p>20 wave shapes, 30 convolution spaces and 81 presets.</p><button type="button" class="recall" data-take="0"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span>Play Chip Girl</span></button><div class="row"><a class="buy no-prefetch" target="_top" href="https://clayandkelsy.com/checkout/?add-to-cart=1817"><span>[</span> Buy Chip-Osc for $29 <span>]</span></a><a target="_top" class="trial" href="https://clayandkelsy.com/dem-osc/">Try DEM-Osc free</a></div>
+<div class="people"><div><img src="assets/clay.webp" alt="Clay Burton" width="520" height="520" loading="lazy"><img src="assets/kelsy.webp" alt="Kelsy Burton" width="520" height="520" loading="lazy"></div><p><a target="_top" href="https://clayandkelsy.com/aboutus/">Clay &amp; Kelsy</a> <br>Making instruments since 2021.</p></div></div>
+<div class="answers" id="details"><h2>What you’ll need</h2><p>The <a target="_blank" rel="noopener" href="https://www.native-instruments.com/products/kontakt-player">free Kontakt Player</a> runs Chip-Osc on Mac and Windows. You don’t need the paid version of Kontakt.</p><details><summary>How to install and update</summary><p>We’ll email your serial number. Add it in Native Access to download Chip-Osc and get updates. <a target="_top" href="https://clayandkelsy.com/install-guide-faq/">Installation guide</a></p></details><details><summary>What works with Chip-Osc</summary><p>Chip-Osc supports NKS for Maschine and Komplete Kontrol. You can also use it in Kontakt Player 6 or higher.</p></details><details><summary>What’s in the free demo</summary><p>We took one oscillator from each of the five and made DEM-Osc. All 25 presets are yours to keep. <a target="_top" href="https://clayandkelsy.com/dem-osc/">Get DEM-Osc</a></p></details><details><summary>Help & refunds</summary><p>Sales are final once you receive your serial number. <a target="_top" href="https://clayandkelsy.com/refund_returns/">Refund policy</a> or <a target="_top" href="https://clayandkelsy.com/contact-us/">contact us</a>.</p></details></div></section>
+<section class="family" id="bundle"><div class="wrap family-inner"><div><h2><a target="_top" href="https://clayandkelsy.com/shopcki/">The Osc Collection</a></h2><p>Get all five for $99. Save $46.</p></div><nav aria-label="All five instruments"><a target="_top" href="https://clayandkelsy.com/pro-osc/"><img alt="" width="100" height="74" src="assets/family-pro.webp" loading="lazy">Pro-Osc</a><a href="#top"><img alt="" width="100" height="74" src="assets/family-chip.webp" loading="lazy">Chip-Osc</a><a target="_top" href="https://clayandkelsy.com/jx-osc/"><img alt="" width="100" height="74" src="assets/family-jx.webp" loading="lazy">JX-Osc</a><a target="_top" href="https://clayandkelsy.com/digi-osc/"><img alt="" width="100" height="74" src="assets/family-digi.webp" loading="lazy">Digi-Osc</a><a target="_top" href="https://clayandkelsy.com/moo-osc/"><img alt="" width="100" height="74" src="assets/family-moo.webp" loading="lazy">Moo-Osc</a></nav></div></section>
+</main>
+<footer><div class="wrap"><a target="_top" href="https://clayandkelsy.com/plugins/">All plugins</a><a href="#top">Back to top</a></div></footer>
+<audio preload="none"></audio><div class="sr" role="status"></div>
+<aside class="dock" aria-label="Audio player" hidden><button type="button" class="toggle" aria-label="Pause"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span></button><div class="song-body"><div class="song-line"><strong></strong><span class="time"></span></div><label class="seek"><input aria-label="Seek in recording" type="range" min="0" max="1000" value="0"></label></div><label class="volume"><svg class="i-sound" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4zM16 9a5 5 0 0 1 0 6M19 6a9.5 9.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><input type="range" min="0" max="100" value="35" aria-label="Volume"></label><button type="button" class="stop" aria-label="Stop and close player"><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></aside>
+
+<dialog class="zoom" aria-label="Enlarged instrument"><button type="button" aria-label="Close"><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div tabindex="0" role="region" aria-label="Instrument close-up"><img alt=""></div></dialog>
+
+<script src="assets/tracks.js"></script><script src="assets/chip.js"></script><script src="assets/listen.js"></script>
+</body></html>
