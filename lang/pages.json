@@ -547,6 +547,74 @@
   "head": {
    "title": "Hot Mess: Chaos Distortion Plugin (VST3, AU) | Clay and Kelsy",
    "description": "A chaos distortion plugin for Mac and Windows. Warm saturation to full chaotic breakup. Twenty equations shape your sound, and the display draws them live."
+  },
+  "extra": {
+   "ja": [
+    [
+     "data-label-stop=\"Stop\"",
+     "data-label-stop=\"停止\""
+    ],
+    [
+     "data-label-cancel=\"Cancel\"",
+     "data-label-cancel=\"キャンセル\""
+    ],
+    [
+     "data-label-loading=\"Loading\"",
+     "data-label-loading=\"読み込み中\""
+    ],
+    [
+     "data-label-volume=\"Volume\"",
+     "data-label-volume=\"音量\""
+    ],
+    [
+     ".ckhm.hmReady .heroBuy .m{padding-left:10px}",
+     ".ckhm.hmReady .heroBuy .m{padding-left:10px}.ckhm.hmReady .heroBuy{grid-template-columns:1.24fr 1fr!important}.ckhm.hmReady .heroBuy .key{white-space:nowrap}.ckhm.hmReady .heroSub{word-break:keep-all}@media(max-width:374px){.ckhm.hmReady .heroBuy .key{white-space:normal;word-break:keep-all}}@media(min-width:560px) and (max-width:859px){.ckhm.hmReady.hmReady .hero{padding-top:154px}}"
+    ]
+   ],
+   "zh": [
+    [
+     "data-label-stop=\"Stop\"",
+     "data-label-stop=\"停止\""
+    ],
+    [
+     "data-label-cancel=\"Cancel\"",
+     "data-label-cancel=\"取消\""
+    ],
+    [
+     "data-label-loading=\"Loading\"",
+     "data-label-loading=\"正在载入\""
+    ],
+    [
+     "data-label-volume=\"Volume\"",
+     "data-label-volume=\"音量\""
+    ],
+    [
+     ".ckhm.hmReady .heroBuy .m{padding-left:10px}",
+     ".ckhm.hmReady .heroBuy .m{padding-left:10px}.ckhm.hmReady .heroBuy .key{white-space:nowrap}.ckhm.hmReady .heroSub{word-break:keep-all}@media(max-width:374px){.ckhm.hmReady .heroBuy .key{white-space:normal;word-break:keep-all}}"
+    ]
+   ],
+   "es": [
+    [
+     "data-label-stop=\"Stop\"",
+     "data-label-stop=\"Detener\""
+    ],
+    [
+     "data-label-cancel=\"Cancel\"",
+     "data-label-cancel=\"Cancelar\""
+    ],
+    [
+     "data-label-loading=\"Loading\"",
+     "data-label-loading=\"Cargando\""
+    ],
+    [
+     "data-label-volume=\"Volume\"",
+     "data-label-volume=\"Volumen\""
+    ],
+    [
+     ".ckhm.hmReady .heroBuy .m{padding-left:10px}",
+     ".ckhm.hmReady .heroBuy .m{padding-left:10px}.ckhm.hmReady .heroBuy .key{white-space:nowrap}@media(max-width:374px){.ckhm.hmReady .heroBuy .key{white-space:normal}}@media(min-width:560px) and (max-width:839px){.ckhm.hmReady.hmReady .hero{padding-top:154px}}"
+    ]
+   ]
   }
  },
  {
