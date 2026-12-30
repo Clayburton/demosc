@@ -58,6 +58,8 @@ export function replacements(lang, opts = {}) {
     }
   }
   if (!opts.noFrames) for (const g of GH) for (const end of ['"', "'"]) out.push(['https://clayburton.github.io/' + g + end, 'https://clayburton.github.io/' + g + lang + '.html' + end]);
+  // These pages' own script loads the frame a second time, by a path without the language, so visitors saw English (2026-12-29).
+  if (!opts.noFrames) for (const g of ['moo-osc', 'digi-osc', 'jx-osc', 'chip-osc']) out.push(['"/demosc/' + g + '/?v="', '"/demosc/' + g + '/' + lang + '.html?v="']);
   // Dates a page script writes (the journal rail) come out in the page's language (Japanese audit, 2026-11-23).
   out.push(["toLocaleDateString('en-US'", "toLocaleDateString('" + { ja: 'ja-JP', zh: 'zh-CN', es: 'es-MX' }[lang] + "'"]);
   if (lang === 'ja') out.push(['https://apps.apple.com/app/', 'https://apps.apple.com/jp/app/']);
