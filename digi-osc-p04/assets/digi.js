@@ -39,6 +39,14 @@ const prism=document.querySelector(".prism"),rays=prism.getContext("2d");
 const base=document.createElement('canvas'),paper=base.getContext('2d');
 const stamp=document.createElement('canvas');
 let source=null,scale=1,ox=0,oy=0,ratio=1,ready=false,visible=true;
+// iPhone Safari can paint a picture as blank right after decoding it, and the two sheets above are painted only once.
+// So each one is checked for pencil and painted again until it has some. Until then the plain drawing stays on show.
+let drawn=false,again=0,tries=0;
+const inked=(g,x,y,s)=>{
+ const d=g.getImageData(Math.round(x),Math.round(y),Math.max(8,Math.round(s)),Math.max(8,Math.round(s))).data;let n=0;
+ for(let i=0;i<d.length;i+=4)if(d[i+3]>60&&d[i]+d[i+1]+d[i+2]<420)n++;
+ return n>d.length/400
+};
 let releaseAt=0;
 let cut=0,frame=0,previous=0,playing=false,track=0,volume=0,point=null,intro=0,bloom=.69;
 function size(){
@@ -73,6 +81,9 @@ function size(){
    ink.fillStyle=pigment;ink.globalAlpha=strength*.54;ink.fill(shape);
   }
   ink.restore();
+  clearTimeout(again);
+  drawn=inked(ink,(ox+430*scale)*ratio,(oy+780*scale)*ratio,130*u);
+  if(!drawn&&tries++<60){again=setTimeout(size,50);return}
   wake();
  }
 }
@@ -118,12 +129,18 @@ async function init(){
  source=next;
  const first=!ready;
  cut=source.naturalWidth/1050;
- base.width=base.height=source.naturalWidth;
- paper.drawImage(source,0,0);
+ for(let go=0;;go++){
+  base.width=base.height=source.naturalWidth;
+  paper.drawImage(source,0,0);
+  if(inked(paper,430*cut,780*cut,130*cut))break;
+  if(go>60)return;
+  await new Promise(r=>setTimeout(r,50));
+  if(source!==next)return
+ }
  paper.setTransform(cut,0,0,cut,0,0);
  paper.clearRect(255,29,525,136);
  for(const t of blocks)paper.clearRect(t.x,t.y,t.w,t.h);
- ready=true;size();
+ ready=true;tries=0;size();
  if(first&&!still.matches)intro=performance.now();
  wake();
 }
@@ -135,7 +152,7 @@ new IntersectionObserver(entries=>{
  if(visible)wake();
 }).observe(art);
 function wake(){
- if(!frame&&ready&&visible&&!art.hidden&&!document.hidden)frame=requestAnimationFrame(render);
+ if(!frame&&ready&&drawn&&visible&&!art.hidden&&!document.hidden)frame=requestAnimationFrame(render);
 }
 function enter(x,y){
  if(still.matches)return;
