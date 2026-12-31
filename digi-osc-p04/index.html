@@ -1376,7 +1376,11 @@ h1{margin-left:0}
 
 a.buy,a.buy:is(:hover,:focus,:active){display:inline-block;align-content:center;color:#fffdf9;text-decoration:none;text-align:center}
 </style>
-</head><body class="digi">
+<style id="ck-panel-edge">/* Keep the host-window edge outside the visible instrument. */
+.big img[src$="/tab-env-cut.webp"]{object-fit:cover;object-position:right center;aspect-ratio:1262/1044}
+.zoom img[src$="/tab-env-cut.webp"]{aspect-ratio:1262/1044;object-fit:cover;object-position:right center}
+.digi .stage .reveal-face img[src$="/tab-env-cut.webp"]{width:auto;aspect-ratio:1266/1044;clip-path:inset(0 0 0 .32% round 4px);filter:none}
+.digi .stage .reveal-face:has(img[src$="/tab-env-cut.webp"]){filter:drop-shadow(0 12px 15px #47301321)}</style></head><body class="digi">
 <main id="top">
 <section class="opening" aria-labelledby="title">
 <div class="wrap hero">
