@@ -348,7 +348,35 @@
   "template": "default",
   "head": {
    "title": "Install Guide & FAQ - Clay and Kelsy",
-   "description": "[ install guide ] Getting set up. There are two ways our instruments install, depending on which one you have. Find yours below. The free synth takes about a minute, the Kontakt instruments a few more. the quick one DEM-Osc Our free synth installs itself. Download it, open the installer, done. No"
+   "description": "Getting set up. Choose what you downloaded. DEM-OscMac installer or KontaktOsc CollectionPro, Chip, JX, Digi or MooHot MessMac or WindowsFree ThingsFull Kontakt only DEM-Osc Mac installer Kontakt (Mac & Windows) Mac installer Use Kontakt if you're on Windows or have a serial number. Download DEM-OscClick Mac Installer in your order email. If you need a"
+  },
+  "extra": {
+   "ja": [
+    [
+     "https://clayburton.github.io/demosc/install-guide-p03/install-314238f93053.js",
+     "https://clayburton.github.io/demosc/install-guide-p03/install-314238f93053-ja.js"
+    ],
+    [
+     "<div id=\"ck-install\">",
+     "<style id=\"ck-guide-cjk\">#ck-install :is(.intro p,.view .position){font-style:normal}#ck-install :is(h1,h3,summary,.view h2,.switcher button,#copy-path){letter-spacing:0}#ck-install :is(p,summary,small){line-break:strict;overflow-wrap:anywhere}#ck-install :is(h1,h2,h3,.intro p,.route>p,.route [data-page]>p,summary,small){word-break:auto-phrase}</style><div id=\"ck-install\">"
+    ]
+   ],
+   "zh": [
+    [
+     "https://clayburton.github.io/demosc/install-guide-p03/install-314238f93053.js",
+     "https://clayburton.github.io/demosc/install-guide-p03/install-314238f93053-zh.js"
+    ],
+    [
+     "<div id=\"ck-install\">",
+     "<style id=\"ck-guide-cjk\">#ck-install :is(.intro p,.view .position){font-style:normal}#ck-install :is(h1,h3,summary,.view h2,.switcher button,#copy-path){letter-spacing:0}#ck-install :is(p,summary,small){line-break:strict;overflow-wrap:anywhere}</style><div id=\"ck-install\">"
+    ]
+   ],
+   "es": [
+    [
+     "https://clayburton.github.io/demosc/install-guide-p03/install-314238f93053.js",
+     "https://clayburton.github.io/demosc/install-guide-p03/install-314238f93053-es.js"
+    ]
+   ]
   }
  },
  {
