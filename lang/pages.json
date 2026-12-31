@@ -358,7 +358,7 @@
     ],
     [
      "<div id=\"ck-install\">",
-     "<style id=\"ck-guide-cjk\">#ck-install :is(.intro p,.view .position){font-style:normal}#ck-install :is(h1,h3,summary,.view h2,.switcher button,#copy-path){letter-spacing:0}#ck-install :is(p,summary,small){line-break:strict;overflow-wrap:anywhere}#ck-install :is(h1,h2,h3,.intro p,.route>p,.route [data-page]>p,summary,small){word-break:auto-phrase}</style><div id=\"ck-install\">"
+     "<style id=\"ck-guide-cjk\">#ck-install :is(.intro p,.view .position){font-style:normal}#ck-install :is(h1,h3,summary,.view h2,.switcher button,#copy-path){letter-spacing:0}.ck-ph{display:inline-block}#ck-install :is(h3,.intro p,.view h2){text-wrap:balance}#ck-install :is(p,summary,small){line-break:strict;overflow-wrap:anywhere}#ck-install :is(h1,h2,h3,.intro p,.route>p,.route [data-page]>p,summary,small){word-break:auto-phrase}</style><div id=\"ck-install\">"
     ]
    ],
    "zh": [
@@ -368,7 +368,7 @@
     ],
     [
      "<div id=\"ck-install\">",
-     "<style id=\"ck-guide-cjk\">#ck-install :is(.intro p,.view .position){font-style:normal}#ck-install :is(h1,h3,summary,.view h2,.switcher button,#copy-path){letter-spacing:0}#ck-install :is(p,summary,small){line-break:strict;overflow-wrap:anywhere}</style><div id=\"ck-install\">"
+     "<style id=\"ck-guide-cjk\">#ck-install :is(.intro p,.view .position){font-style:normal}#ck-install :is(h1,h3,summary,.view h2,.switcher button,#copy-path){letter-spacing:0}.ck-ph{display:inline-block}#ck-install :is(h3,.intro p,.view h2){text-wrap:balance}#ck-install :is(p,summary,small){line-break:strict;overflow-wrap:anywhere}</style><div id=\"ck-install\">"
     ]
    ],
    "es": [
