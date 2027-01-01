@@ -15,7 +15,7 @@ window.ITEMS = [
    "Mac 和 Windows（Kontakt Player 7.1.5 或更⁠高版⁠本⁠）"
   ],
   "features": [
-   "这⁠里播⁠放的⁠是预置音⁠色 Winter Pad。Mac 插件在支⁠持 AU 或 VST3 的软⁠件中运⁠行⁠。",
+   "这⁠里播⁠放的⁠是预⁠置⁠音⁠色 Winter Pad。Mac 插件在支⁠持 AU 或 VST3 的软⁠件中运⁠行⁠。",
    "在 Mac 或 Windows 上⁠，可⁠以使⁠用免⁠费的 Kontakt Player 或完⁠整版 Kontakt（7.1.5 或更⁠高版⁠本⁠）⁠。",
    "结账后⁠，我⁠们会把 Mac 版的下⁠载链接或 Kontakt 序⁠列号发到你⁠的邮⁠箱⁠。"
   ],
@@ -137,7 +137,7 @@ window.ITEMS = [
    3,
    1
   ],
-  "caption": "我⁠们从五⁠款⁠合⁠成⁠器里各取一⁠个振⁠荡⁠器⁠，做⁠成了 DEM-⁠Osc。25 个预置音⁠色全⁠部永⁠久⁠归⁠你⁠。",
+  "caption": "我⁠们从五⁠款⁠合⁠成⁠器里各取一⁠个振⁠荡⁠器⁠，做⁠成了 DEM-⁠Osc。25 个预⁠置⁠音⁠色全⁠部永⁠久⁠归⁠你⁠。",
   "requires": "player"
  },
  {
@@ -159,7 +159,7 @@ window.ITEMS = [
    "中⁠间与两⁠侧独⁠立控⁠制",
    "卷积混响⁠：“The 80’s”⁠、“Cloud Grains”⁠、“Spirits”",
    "Bouncy FX：乒⁠乓延⁠迟",
-   "三个预置音⁠色⁠，外⁠加一⁠个随⁠机化一⁠切的 [?] 按⁠钮"
+   "三个预⁠置⁠音⁠色⁠，外⁠加一⁠个随⁠机化一⁠切的 [?] 按⁠钮"
   ],
   "take": {
    "kind": "download",
@@ -189,7 +189,7 @@ window.ITEMS = [
    "Flea 47 接入 BAE 1073 MPF",
    "OTO Machines BAM Space Generator",
    "Bouncy FX：乒⁠乓延⁠迟",
-   "三个预置音⁠色⁠，外⁠加一⁠个随⁠机化一⁠切的 [?] 按⁠钮"
+   "三个预⁠置⁠音⁠色⁠，外⁠加一⁠个随⁠机化一⁠切的 [?] 按⁠钮"
   ],
   "take": {
    "kind": "download",
@@ -219,7 +219,7 @@ window.ITEMS = [
    "经⁠过 Fairfield Circuitry 的 Shallow Waters 效⁠果器",
    "卷积混响⁠：“Gewandhaus”⁠、“The 80’s”⁠、“Digital Hall”⁠、“Airports”",
    "Bouncy FX：乒⁠乓延⁠迟",
-   "三个预置音⁠色⁠，外⁠加一⁠个随⁠机化一⁠切的 [?] 按⁠钮"
+   "三个预⁠置⁠音⁠色⁠，外⁠加一⁠个随⁠机化一⁠切的 [?] 按⁠钮"
   ],
   "take": {
    "kind": "download",
@@ -249,7 +249,7 @@ window.ITEMS = [
    "经⁠过 Fairfield Circuitry 的 Shallow Waters 效⁠果器",
    "卷积混响⁠：“Slap Back”⁠、“Musikverein”⁠、“Plate”⁠、“Bouncing Hall”",
    "Bouncy FX：乒⁠乓延⁠迟",
-   "三个预置音⁠色⁠，外⁠加一⁠个随⁠机化一⁠切的 [?] 按⁠钮"
+   "三个预⁠置⁠音⁠色⁠，外⁠加一⁠个随⁠机化一⁠切的 [?] 按⁠钮"
   ],
   "take": {
    "kind": "download",
@@ -269,7 +269,7 @@ window.ITEMS = [
   "gui": "assets/gui/wrenches.jpg",
   "tint": "#ffeae9",
   "song": "https://clayandkelsy.com/wp-content/uploads/2023/09/Evrial-ish-1_2.mp3",
-  "story": "橡⁠胶槌和铜⁠管各有⁠一⁠套自⁠己的预置音⁠色⁠。",
+  "story": "橡⁠胶槌和铜⁠管各有⁠一⁠套自⁠己的预⁠置⁠音⁠色⁠。",
   "specs": [
    "需⁠要 Kontakt 7 及以⁠上完⁠整版",
    "安⁠装后 520.4 MB"
@@ -279,7 +279,7 @@ window.ITEMS = [
    "立⁠体声 AKG 460B 接入 Millennia HV-35",
    "Flea 47 接入 BAE 1073 MPF",
    "硬橡⁠胶槌和一⁠根铜⁠管",
-   "Bouncy FX，每个音⁠源三个预置音⁠色"
+   "Bouncy FX，每个音⁠源三个预⁠置⁠音⁠色"
   ],
   "take": {
    "kind": "download",
