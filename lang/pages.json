@@ -454,6 +454,25 @@
   }
  },
  {
+  "en": 8547,
+  "type": "posts",
+  "slug": "how-to-write-your-first-song",
+  "langs": [
+   "ja",
+   "zh",
+   "es"
+  ],
+  "template": "template-page-builder-no-sidebar.php",
+  "head": {
+   "title": "How to Write Your First Song While You’re Still Feeling It - Clay and Kelsy",
+   "description": "When a line or a melody comes to you, stop, grab your phone and record it the way it came. Then stay with it until you have a verse and a chorus."
+  },
+  "pre": {
+   "ja": [["<h1>How to write your first song</h1>", "<h1><span class=\"ck-ph\">初めての</span><span class=\"ck-ph\">曲の書き方</span></h1>"]],
+   "zh": [["<h1>How to write your first song</h1>", "<h1><span class=\"ck-ph\">怎样写</span><span class=\"ck-ph\">你的第一首歌</span></h1>"]]
+  }
+ },
+ {
   "en": 7231,
   "type": "posts",
   "slug": "how-to-write-a-song-for-someone",
