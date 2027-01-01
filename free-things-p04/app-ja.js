@@ -41,9 +41,9 @@ function wavePath(data){
  return wave+wave
 }
 function format(it){
- if(it.requires==='player')return 'Mac は AU / VST3、または無料の Kontakt\u00a0Player\u00a07.1.5 以降（Mac・Windows）'
- if(it.requires==='k6')return 'Kontakt 6 以降の製品版'
- if(it.requires==='k7')return 'Kontakt 7 以降の製品版'
+ if(it.requires==='player')return 'Mac は AU / VST3、ま⁠た⁠は無⁠料⁠の Kontakt\u00a0Player\u00a07.1.5 以⁠降（Mac・Windows）'
+ if(it.requires==='k6')return 'Kontakt 6 以⁠降⁠の製⁠品版'
+ if(it.requires==='k7')return 'Kontakt 7 以⁠降⁠の製⁠品版'
  return it.specs?.[0]||it.kind||''
 }
 function installation(it){
@@ -273,7 +273,7 @@ document.addEventListener('error',e=>{const img=e.target
 catalog.forEach(create)
 const signup=window.ITEMS.find(i=>i.end)
 if(signup?.href)$('#signup').href=signup.href
-const group=it=>it.requires==='player'?'無料の Kontakt Player':it.requires?.startsWith('k')?'製品版 Kontakt のみ':it.cat||'プラグイン'
+const group=it=>it.requires==='player'?'無料の Kontakt Player':it.requires?.startsWith('k')?'製⁠品版 Kontakt の⁠み':it.cat||'プラグイン'
 const choose=$('#choose')
 choose.onchange=()=>bar.children[choose.selectedIndex].click()
 const groups=['すべて',...new Set(catalog.map(group))]

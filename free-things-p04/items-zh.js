@@ -4,7 +4,7 @@ window.ITEMS = [
   "id": "dem-osc",
   "trimDb": -0.8,
   "title": "DEM-Osc",
-  "kind": "音源",
+  "kind": "音⁠源",
   "art": "assets/art/dem-osc.jpg",
   "gui": "assets/gui/dem-osc-mac.webp",
   "page": "https://clayandkelsy.com/zh/dem-osc/",
@@ -12,17 +12,17 @@ window.ITEMS = [
   "story": "",
   "specs": [
    "Mac（AU 或 VST3）",
-   "Mac 和 Windows（Kontakt Player 7.1.5 或更高版本）"
+   "Mac 和 Windows（Kontakt Player 7.1.5 或更⁠高版⁠本⁠）"
   ],
   "features": [
-   "这里播放的是预置音色 Winter Pad。Mac 插件在支持 AU 或 VST3 的软件中运行。",
-   "在 Mac 或 Windows 上，可以使用免费的 Kontakt Player 或完整版 Kontakt（7.1.5 或更高版本）。",
-   "结账后，我们会把 Mac 版的下载链接或 Kontakt 序列号发到你的邮箱。"
+   "这⁠里播⁠放的⁠是预置音⁠色 Winter Pad。Mac 插件在支⁠持 AU 或 VST3 的软⁠件中运⁠行⁠。",
+   "在 Mac 或 Windows 上⁠，可⁠以使⁠用免⁠费的 Kontakt Player 或完⁠整版 Kontakt（7.1.5 或更⁠高版⁠本⁠）⁠。",
+   "结账后⁠，我⁠们会把 Mac 版的下⁠载链接或 Kontakt 序⁠列号发到你⁠的邮⁠箱⁠。"
   ],
   "take": {
    "kind": "page",
    "href": "https://clayandkelsy.com/zh/dem-osc/",
-   "label": "获取 DEM-Osc"
+   "label": "获⁠取 DEM-Osc"
   },
   "links": [],
   "song": "https://clayburton.github.io/demosc/dem-osc-p06/assets/pad.mp3",
@@ -137,29 +137,29 @@ window.ITEMS = [
    3,
    1
   ],
-  "caption": "我们从五⁠款⁠合⁠成⁠器里各取一个振⁠荡⁠器⁠，做成了 DEM-⁠Osc。25 个预置音色全部永⁠久⁠归⁠你⁠。",
+  "caption": "我⁠们从五⁠款⁠合⁠成⁠器里各取一⁠个振⁠荡⁠器⁠，做⁠成了 DEM-⁠Osc。25 个预置音⁠色全⁠部永⁠久⁠归⁠你⁠。",
   "requires": "player"
  },
  {
   "id": "gr808",
   "trimDb": -9.2,
   "title": "gr808 kick",
-  "kind": "Kontakt 音源",
+  "kind": "Kontakt 音⁠源",
   "art": "assets/art/gr808.jpg",
   "gui": "assets/gui/gr808.jpg",
   "tint": "#fef4ea",
   "song": "https://clayandkelsy.com/wp-content/uploads/2023/07/gr808.mp3",
-  "story": "中间和两侧可以分开混音，调出底鼓和铺底之间的平衡。",
+  "story": "中⁠间和两⁠侧可⁠以分⁠开混音⁠，调出底鼓和铺底之⁠间的平⁠衡⁠。",
   "specs": [
-   "需要 Kontakt 6 及以上完整版",
-   "安装后 127.1 MB"
+   "需⁠要 Kontakt 6 及以⁠上完⁠整版",
+   "安⁠装后 127.1 MB"
   ],
   "features": [
-   "808 采样经过 Little Labs 的 Voice of God",
-   "中间与两侧独立控制",
-   "卷积混响：“The 80’s”、“Cloud Grains”、“Spirits”",
-   "Bouncy FX：乒乓延迟",
-   "三个预置音色，外加一个随机化一切的 [?] 按钮"
+   "808 采⁠样经⁠过 Little Labs 的 Voice of God",
+   "中⁠间与两⁠侧独⁠立控⁠制",
+   "卷积混响⁠：“The 80’s”⁠、“Cloud Grains”⁠、“Spirits”",
+   "Bouncy FX：乒⁠乓延⁠迟",
+   "三个预置音⁠色⁠，外⁠加一⁠个随⁠机化一⁠切的 [?] 按⁠钮"
   ],
   "take": {
    "kind": "download",
@@ -167,29 +167,29 @@ window.ITEMS = [
    "size": "74 MB"
   },
   "links": [],
-  "caption": "我们最常用的 808 底鼓，过了一遍 Voice of God。往高音区弹，它就变成铺⁠底⁠音⁠色⁠。",
+  "caption": "我⁠们最常⁠用的 808 底鼓⁠，过了一⁠遍 Voice of God。往高⁠音区弹⁠，它就变⁠成铺⁠底⁠音⁠色⁠。",
   "requires": "k6"
  },
  {
   "id": "agong",
   "trimDb": -0.1,
   "title": "aGong",
-  "kind": "Kontakt 音源",
+  "kind": "Kontakt 音⁠源",
   "art": "assets/art/agong.jpg",
   "gui": "assets/gui/agong.jpg",
   "tint": "#fef0fd",
   "song": "https://clayandkelsy.com/wp-content/uploads/2023/07/aGong.mp3",
-  "story": "可以从平静的冥想锣声，一路变成敲击感十足的电钢琴。",
+  "story": "可⁠以从平⁠静的冥⁠想锣声⁠，一⁠路变⁠成敲⁠击感十⁠足的电钢⁠琴⁠。",
   "specs": [
-   "需要 Kontakt 6 及以上完整版",
-   "安装后 59.8 MB"
+   "需⁠要 Kontakt 6 及以⁠上完⁠整版",
+   "安⁠装后 59.8 MB"
   ],
   "features": [
-   "立体声 AKG 460B 接入 Millennia HV-35",
+   "立⁠体声 AKG 460B 接入 Millennia HV-35",
    "Flea 47 接入 BAE 1073 MPF",
    "OTO Machines BAM Space Generator",
-   "Bouncy FX：乒乓延迟",
-   "三个预置音色，外加一个随机化一切的 [?] 按钮"
+   "Bouncy FX：乒⁠乓延⁠迟",
+   "三个预置音⁠色⁠，外⁠加一⁠个随⁠机化一⁠切的 [?] 按⁠钮"
   ],
   "take": {
    "kind": "download",
@@ -197,29 +197,29 @@ window.ITEMS = [
    "size": "26 MB"
   },
   "links": [],
-  "caption": "Clay 在海牙的一个集市上淘到这面小⁠锣⁠，它成了我们的第一个 Kontakt 音⁠源⁠。",
+  "caption": "Clay 在海⁠牙的一⁠个集市上淘到这面小⁠锣⁠，它成⁠了我⁠们的第一⁠个 Kontakt 音⁠源⁠。",
   "requires": "k6"
  },
  {
   "id": "diddley-ebow",
   "trimDb": -3.4,
   "title": "Diddley ebow",
-  "kind": "Kontakt 音源",
+  "kind": "Kontakt 音⁠源",
   "art": "assets/art/diddley-ebow.jpg",
   "gui": "assets/gui/diddley-ebow.jpg",
   "tint": "#f3fff5",
   "song": "https://clayandkelsy.com/wp-content/uploads/2023/07/Diddley-ebow.mp3",
-  "story": "这把单弦 Diddley bow 由 Tom Burton 在洛杉矶的 Chatsworth Guitars 制作。我们用 DARK MATTER 滑棒演奏。",
+  "story": "这把单弦 Diddley bow 由 Tom Burton 在洛⁠杉⁠矶的 Chatsworth Guitars 制⁠作⁠。我⁠们用 DARK MATTER 滑棒演⁠奏⁠。",
   "specs": [
-   "需要 Kontakt 6 及以上完整版",
-   "安装后 126.1 MB"
+   "需⁠要 Kontakt 6 及以⁠上完⁠整版",
+   "安⁠装后 126.1 MB"
   ],
   "features": [
-   "单弦 Diddley bow 直接接入 BAE 1073 MPF",
-   "经过 Fairfield Circuitry 的 Shallow Waters 效果器",
-   "卷积混响：“Gewandhaus”、“The 80’s”、“Digital Hall”、“Airports”",
-   "Bouncy FX：乒乓延迟",
-   "三个预置音色，外加一个随机化一切的 [?] 按钮"
+   "单弦 Diddley bow 直⁠接接入 BAE 1073 MPF",
+   "经⁠过 Fairfield Circuitry 的 Shallow Waters 效⁠果器",
+   "卷积混响⁠：“Gewandhaus”⁠、“The 80’s”⁠、“Digital Hall”⁠、“Airports”",
+   "Bouncy FX：乒⁠乓延⁠迟",
+   "三个预置音⁠色⁠，外⁠加一⁠个随⁠机化一⁠切的 [?] 按⁠钮"
   ],
   "take": {
    "kind": "download",
@@ -227,29 +227,29 @@ window.ITEMS = [
    "size": "100 MB"
   },
   "links": [],
-  "caption": "我们用 Ebow 和滑棒演奏一把单弦雪⁠茄⁠盒⁠吉⁠他，出来的是忧郁的合⁠唱⁠铺⁠底⁠。",
+  "caption": "我⁠们用 Ebow 和滑棒演⁠奏一⁠把单弦雪⁠茄⁠盒⁠吉⁠他⁠，出⁠来的⁠是忧⁠郁的合⁠唱⁠铺⁠底⁠。",
   "requires": "k6"
  },
  {
   "id": "diddley-plucks",
   "trimDb": -0.8,
   "title": "Diddley plucks",
-  "kind": "Kontakt 音源",
+  "kind": "Kontakt 音⁠源",
   "art": "assets/art/diddley-plucks.jpg",
   "gui": "assets/gui/diddley-plucks.jpg",
   "tint": "#eff3ff",
   "song": "https://clayandkelsy.com/wp-content/uploads/2023/07/Diddley-Plucks.mp3",
-  "story": "它是 Ebow 版更亲切的兄弟姐妹。",
+  "story": "它⁠是 Ebow 版更亲⁠切的兄⁠弟姐⁠妹⁠。",
   "specs": [
-   "需要 Kontakt 6 及以上完整版",
-   "安装后 331.2 MB"
+   "需⁠要 Kontakt 6 及以⁠上完⁠整版",
+   "安⁠装后 331.2 MB"
   ],
   "features": [
-   "单弦 Diddley bow 直接接入 BAE 1073 MPF",
-   "经过 Fairfield Circuitry 的 Shallow Waters 效果器",
-   "卷积混响：“Slap Back”、“Musikverein”、“Plate”、“Bouncing Hall”",
-   "Bouncy FX：乒乓延迟",
-   "三个预置音色，外加一个随机化一切的 [?] 按钮"
+   "单弦 Diddley bow 直⁠接接入 BAE 1073 MPF",
+   "经⁠过 Fairfield Circuitry 的 Shallow Waters 效⁠果器",
+   "卷积混响⁠：“Slap Back”⁠、“Musikverein”⁠、“Plate”⁠、“Bouncing Hall”",
+   "Bouncy FX：乒⁠乓延⁠迟",
+   "三个预置音⁠色⁠，外⁠加一⁠个随⁠机化一⁠切的 [?] 按⁠钮"
   ],
   "take": {
    "kind": "download",
@@ -257,29 +257,29 @@ window.ITEMS = [
    "size": "225 MB"
   },
   "links": [],
-  "caption": "我们用滑棒拨响雪⁠茄⁠盒⁠吉⁠他。可⁠爱⁠，又有民⁠谣⁠味⁠。",
+  "caption": "我⁠们用滑棒拨响雪⁠茄⁠盒⁠吉⁠他⁠。可⁠爱⁠，又⁠有民⁠谣⁠味⁠。",
   "requires": "k6"
  },
  {
   "id": "wrenches",
   "trimDb": 0,
   "title": "Wrenches",
-  "kind": "Kontakt 音源",
+  "kind": "Kontakt 音⁠源",
   "art": "assets/art/wrenches.jpg",
   "gui": "assets/gui/wrenches.jpg",
   "tint": "#ffeae9",
   "song": "https://clayandkelsy.com/wp-content/uploads/2023/09/Evrial-ish-1_2.mp3",
-  "story": "橡胶槌和铜管各有一套自己的预置音色。",
+  "story": "橡⁠胶槌和铜⁠管各有⁠一⁠套自⁠己的预置音⁠色⁠。",
   "specs": [
-   "需要 Kontakt 7 及以上完整版",
-   "安装后 520.4 MB"
+   "需⁠要 Kontakt 7 及以⁠上完⁠整版",
+   "安⁠装后 520.4 MB"
   ],
   "features": [
-   "一次下载两个音源：Mallet 和 Copper",
-   "立体声 AKG 460B 接入 Millennia HV-35",
+   "一⁠次下⁠载两个音⁠源⁠：Mallet 和 Copper",
+   "立⁠体声 AKG 460B 接入 Millennia HV-35",
    "Flea 47 接入 BAE 1073 MPF",
-   "硬橡胶槌和一根铜管",
-   "Bouncy FX，每个音源三个预置音色"
+   "硬橡⁠胶槌和一⁠根铜⁠管",
+   "Bouncy FX，每个音⁠源三个预置音⁠色"
   ],
   "take": {
    "kind": "download",
@@ -287,13 +287,13 @@ window.ITEMS = [
    "size": "342 MB"
   },
   "links": [],
-  "caption": "这些扳手是我们在车库里找到的。用槌⁠子一敲，听起来有点像教堂的钟⁠声⁠。",
+  "caption": "这⁠些扳⁠手是我⁠们在车⁠库⁠里找⁠到的⁠。用槌⁠子一敲⁠，听⁠起⁠来有⁠点像教⁠堂的钟⁠声⁠。",
   "requires": "k7"
  },
  {
-  "divider": "即将推出",
+  "divider": "即⁠将推⁠出",
   "end": true,
-  "label": "订阅新的免费好物",
+  "label": "订⁠阅新⁠的免⁠费好⁠物",
   "href": "https://clayandkelsy.com/zh/#mailpoet_form_1"
  }
 ];

@@ -4,25 +4,25 @@ window.ITEMS = [
   "id": "dem-osc",
   "trimDb": -0.8,
   "title": "DEM-Osc",
-  "kind": "音源",
+  "kind": "音⁠源",
   "art": "assets/art/dem-osc.jpg",
   "gui": "assets/gui/dem-osc-mac.webp",
   "page": "https://clayandkelsy.com/ja/dem-osc/",
   "tint": "#dbdbdb",
   "story": "",
   "specs": [
-   "Mac（AU または VST3）",
-   "Mac・Windows（Kontakt Player 7.1.5 以降）"
+   "Mac（AU ま⁠た⁠は VST3）",
+   "Mac・Windows（Kontakt Player 7.1.5 以⁠降⁠）"
   ],
   "features": [
-   "ここで聴けるのは「Winter Pad」というプリセットです。Mac 用プラグインは、AU か VST3 に対応したソフトの中で動きます。",
-   "Mac でも Windows でも、無料の Kontakt Player か製品版の Kontakt で使えます（どちらも 7.1.5 以降）。",
-   "注文手続きのあと、Mac 版のダウンロードリンクか Kontakt 用のシリアル番号をメールでお送りします。"
+   "こ⁠こ⁠で聴⁠け⁠る⁠の⁠は「Winter Pad」⁠と⁠い⁠うプ⁠リ⁠セ⁠ッ⁠ト⁠で⁠す⁠。Mac 用プ⁠ラ⁠グイ⁠ン⁠は⁠、AU か VST3 に対⁠応⁠し⁠たソ⁠フ⁠ト⁠の中⁠で動⁠き⁠ま⁠す⁠。",
+   "Mac で⁠も Windows で⁠も⁠、無⁠料⁠の Kontakt Player か製⁠品版⁠の Kontakt で使⁠え⁠ま⁠す（ど⁠ち⁠ら⁠も 7.1.5 以⁠降⁠）⁠。",
+   "注⁠文手⁠続⁠き⁠の⁠あ⁠と⁠、Mac 版⁠のダ⁠ウ⁠ン⁠ロ⁠ー⁠ドリ⁠ン⁠ク⁠か Kontakt 用⁠のシ⁠リ⁠ア⁠ル番⁠号⁠をメ⁠ー⁠ル⁠でお⁠送⁠り⁠し⁠ま⁠す⁠。"
   ],
   "take": {
    "kind": "page",
    "href": "https://clayandkelsy.com/ja/dem-osc/",
-   "label": "DEM-Osc を入手"
+   "label": "DEM-Osc を入⁠手"
   },
   "links": [],
   "song": "https://clayburton.github.io/demosc/dem-osc-p06/assets/pad.mp3",
@@ -137,29 +137,29 @@ window.ITEMS = [
    3,
    1
   ],
-  "caption": "5⁠つ⁠のシンセからオシレーターを1⁠つ⁠ず⁠つ取⁠り⁠出⁠し⁠て⁠、DEM-⁠Osc を作⁠り⁠ま⁠し⁠た⁠。25のプリセットは、す⁠べ⁠てずっと使⁠え⁠ま⁠す⁠。",
+  "caption": "5⁠つ⁠のシ⁠ンセ⁠か⁠らオ⁠シ⁠レ⁠ー⁠タ⁠ー⁠を1⁠つ⁠ず⁠つ取⁠り⁠出⁠し⁠て⁠、DEM-⁠Osc を作⁠り⁠ま⁠し⁠た⁠。25のプ⁠リ⁠セ⁠ッ⁠ト⁠は⁠、す⁠べ⁠て⁠ず⁠っ⁠と使⁠え⁠ま⁠す⁠。",
   "requires": "player"
  },
  {
   "id": "gr808",
   "trimDb": -9.2,
   "title": "gr808 kick",
-  "kind": "Kontakt 音源",
+  "kind": "Kontakt 音⁠源",
   "art": "assets/art/gr808.jpg",
   "gui": "assets/gui/gr808.jpg",
   "tint": "#fef4ea",
   "song": "https://clayandkelsy.com/wp-content/uploads/2023/07/gr808.mp3",
-  "story": "ミッドとサイドを別々にミックスして、キックとパッドのバランスを決められます。",
+  "story": "ミッ⁠ド⁠とサ⁠イ⁠ド⁠を別⁠々⁠にミ⁠ッ⁠ク⁠ス⁠し⁠て⁠、キ⁠ッ⁠ク⁠とパ⁠ッ⁠ド⁠のバ⁠ラ⁠ン⁠ス⁠を決⁠め⁠ら⁠れ⁠ま⁠す⁠。",
   "specs": [
-   "Kontakt 6 以降の製品版が必要です",
-   "インストール後 127.1 MB"
+   "Kontakt 6 以⁠降⁠の製⁠品版⁠が必⁠要⁠で⁠す",
+   "イ⁠ン⁠ス⁠ト⁠ー⁠ル後 127.1 MB"
   ],
   "features": [
-   "808 サンプルを Little Labs の Voice of God に通して",
-   "ミッドとサイドを個別にコントロール",
-   "コンボリューション・リバーブ：「The 80’s」「Cloud Grains」「Spirits」",
-   "Bouncy FX：ピンポン・ディレイ",
-   "プリセット3つと、す⁠べ⁠てをランダムにする [?] ボタン"
+   "808 サ⁠ン⁠プ⁠ル⁠を Little Labs の Voice of God に通⁠し⁠て",
+   "ミッ⁠ド⁠とサ⁠イ⁠ド⁠を個⁠別⁠にコ⁠ン⁠ト⁠ロ⁠ー⁠ル",
+   "コ⁠ン⁠ボリュ⁠ーシ⁠ョ⁠ン⁠・リ⁠バ⁠ー⁠ブ⁠：「The 80’s」「Cloud Grains」「Spirits」",
+   "Bouncy FX：ピ⁠ン⁠ポ⁠ン⁠・デ⁠ィ⁠レ⁠イ",
+   "プ⁠リ⁠セ⁠ッ⁠ト3つ⁠と⁠、す⁠べ⁠て⁠をラ⁠ン⁠ダ⁠ム⁠に⁠す⁠る [?] ボ⁠タ⁠ン"
   ],
   "take": {
    "kind": "download",
@@ -167,29 +167,29 @@ window.ITEMS = [
    "size": "74 MB"
   },
   "links": [],
-  "caption": "いちばんよく使っている 808 キックを、Voice of God に通しました。高い音域で弾くと、パッドに変⁠わ⁠り⁠ま⁠す⁠。",
+  "caption": "い⁠ち⁠ば⁠ん⁠よ⁠く使⁠っ⁠て⁠い⁠る 808 キ⁠ッ⁠ク⁠を⁠、Voice of God に通⁠し⁠ま⁠し⁠た⁠。高⁠い音⁠域⁠で弾⁠く⁠と⁠、パ⁠ッ⁠ド⁠に変⁠わ⁠り⁠ま⁠す⁠。",
   "requires": "k6"
  },
  {
   "id": "agong",
   "trimDb": -0.1,
   "title": "aGong",
-  "kind": "Kontakt 音源",
+  "kind": "Kontakt 音⁠源",
   "art": "assets/art/agong.jpg",
   "gui": "assets/gui/agong.jpg",
   "tint": "#fef0fd",
   "song": "https://clayandkelsy.com/wp-content/uploads/2023/07/aGong.mp3",
-  "story": "穏やかな瞑想のゴングから、叩きつけるようなエレピまで変化します。",
+  "story": "穏⁠や⁠か⁠な瞑⁠想⁠のゴ⁠ン⁠グ⁠か⁠ら⁠、叩⁠き⁠つ⁠け⁠る⁠よ⁠う⁠なエ⁠レ⁠ピ⁠ま⁠で変⁠化⁠し⁠ま⁠す⁠。",
   "specs": [
-   "Kontakt 6 以降の製品版が必要です",
-   "インストール後 59.8 MB"
+   "Kontakt 6 以⁠降⁠の製⁠品版⁠が必⁠要⁠で⁠す",
+   "イ⁠ン⁠ス⁠ト⁠ー⁠ル後 59.8 MB"
   ],
   "features": [
-   "ステレオの AKG 460B から Millennia HV-35 へ",
-   "Flea 47 から BAE 1073 MPF へ",
+   "ス⁠テ⁠レ⁠オ⁠の AKG 460B か⁠ら Millennia HV-35 へ",
+   "Flea 47 か⁠ら BAE 1073 MPF へ",
    "OTO Machines BAM Space Generator",
-   "Bouncy FX：ピンポン・ディレイ",
-   "プリセット3つと、す⁠べ⁠てをランダムにする [?] ボタン"
+   "Bouncy FX：ピ⁠ン⁠ポ⁠ン⁠・デ⁠ィ⁠レ⁠イ",
+   "プ⁠リ⁠セ⁠ッ⁠ト3つ⁠と⁠、す⁠べ⁠て⁠をラ⁠ン⁠ダ⁠ム⁠に⁠す⁠る [?] ボ⁠タ⁠ン"
   ],
   "take": {
    "kind": "download",
@@ -197,29 +197,29 @@ window.ITEMS = [
    "size": "26 MB"
   },
   "links": [],
-  "caption": "Clay がデン・ハーグの市場で見つけた小⁠さ⁠な⁠ゴ⁠ン⁠グ⁠。私たちの最⁠初⁠の Kontakt 音源にな⁠り⁠ま⁠し⁠た⁠。",
+  "caption": "Clay がデン⁠・ハ⁠ー⁠グ⁠の市⁠場⁠で見⁠つ⁠け⁠た小⁠さ⁠な⁠ゴ⁠ン⁠グ⁠。私⁠た⁠ち⁠の最⁠初⁠の Kontakt 音⁠源⁠に⁠な⁠り⁠ま⁠し⁠た⁠。",
   "requires": "k6"
  },
  {
   "id": "diddley-ebow",
   "trimDb": -3.4,
   "title": "Diddley ebow",
-  "kind": "Kontakt 音源",
+  "kind": "Kontakt 音⁠源",
   "art": "assets/art/diddley-ebow.jpg",
   "gui": "assets/gui/diddley-ebow.jpg",
   "tint": "#f3fff5",
   "song": "https://clayandkelsy.com/wp-content/uploads/2023/07/Diddley-ebow.mp3",
-  "story": "一弦のディドリー・ボウは、ロサンゼルスの Chatsworth Guitars で Tom Burton が作⁠り⁠ま⁠し⁠た⁠。DARK MATTER のスライドで弾いています。",
+  "story": "一弦⁠のデ⁠ィ⁠ド⁠リ⁠ー⁠・ボ⁠ウ⁠は⁠、ロ⁠サ⁠ン⁠ゼ⁠ル⁠ス⁠の Chatsworth Guitars で Tom Burton が作⁠り⁠ま⁠し⁠た⁠。DARK MATTER のス⁠ラ⁠イ⁠ド⁠で弾⁠い⁠て⁠い⁠ま⁠す⁠。",
   "specs": [
-   "Kontakt 6 以降の製品版が必要です",
-   "インストール後 126.1 MB"
+   "Kontakt 6 以⁠降⁠の製⁠品版⁠が必⁠要⁠で⁠す",
+   "イ⁠ン⁠ス⁠ト⁠ー⁠ル後 126.1 MB"
   ],
   "features": [
-   "一弦のディドリー・ボウを BAE 1073 MPF に直接",
-   "Fairfield Circuitry の Shallow Waters ペダルを通して",
-   "コンボリューション・リバーブ：「Gewandhaus」「The 80’s」「Digital Hall」「Airports」",
-   "Bouncy FX：ピンポン・ディレイ",
-   "プリセット3つと、す⁠べ⁠てをランダムにする [?] ボタン"
+   "一弦⁠のデ⁠ィ⁠ド⁠リ⁠ー⁠・ボ⁠ウ⁠を BAE 1073 MPF に直⁠接",
+   "Fairfield Circuitry の Shallow Waters ペ⁠ダ⁠ルを⁠通⁠し⁠て",
+   "コ⁠ン⁠ボリュ⁠ーシ⁠ョ⁠ン⁠・リ⁠バ⁠ー⁠ブ⁠：「Gewandhaus」「The 80’s」「Digital Hall」「Airports」",
+   "Bouncy FX：ピ⁠ン⁠ポ⁠ン⁠・デ⁠ィ⁠レ⁠イ",
+   "プ⁠リ⁠セ⁠ッ⁠ト3つ⁠と⁠、す⁠べ⁠て⁠をラ⁠ン⁠ダ⁠ム⁠に⁠す⁠る [?] ボ⁠タ⁠ン"
   ],
   "take": {
    "kind": "download",
@@ -227,29 +227,29 @@ window.ITEMS = [
    "size": "100 MB"
   },
   "links": [],
-  "caption": "一弦のシ⁠ガ⁠ー⁠ボ⁠ッ⁠ク⁠ス⁠・⁠ギ⁠タ⁠ーを、Ebow とスライドで弾⁠き⁠ま⁠し⁠た⁠。出⁠て⁠き⁠た⁠の⁠は⁠、ムーディーなコーラス・パ⁠ッ⁠ド⁠で⁠す⁠。",
+  "caption": "一弦⁠のシ⁠ガ⁠ー⁠ボ⁠ッ⁠ク⁠ス⁠・⁠ギ⁠タ⁠ー⁠を⁠、Ebow とス⁠ラ⁠イ⁠ド⁠で弾⁠き⁠ま⁠し⁠た⁠。出⁠て⁠き⁠た⁠の⁠は⁠、ム⁠ー⁠デ⁠ィ⁠ー⁠なコ⁠ー⁠ラ⁠ス⁠・パ⁠ッ⁠ド⁠で⁠す⁠。",
   "requires": "k6"
  },
  {
   "id": "diddley-plucks",
   "trimDb": -0.8,
   "title": "Diddley plucks",
-  "kind": "Kontakt 音源",
+  "kind": "Kontakt 音⁠源",
   "art": "assets/art/diddley-plucks.jpg",
   "gui": "assets/gui/diddley-plucks.jpg",
   "tint": "#eff3ff",
   "song": "https://clayandkelsy.com/wp-content/uploads/2023/07/Diddley-Plucks.mp3",
-  "story": "Ebow 版の、人なつっこいきょうだいです。",
+  "story": "Ebow 版⁠の⁠、人⁠な⁠つ⁠っ⁠こ⁠い⁠き⁠ょ⁠う⁠だ⁠いで⁠す⁠。",
   "specs": [
-   "Kontakt 6 以降の製品版が必要です",
-   "インストール後 331.2 MB"
+   "Kontakt 6 以⁠降⁠の製⁠品版⁠が必⁠要⁠で⁠す",
+   "イ⁠ン⁠ス⁠ト⁠ー⁠ル後 331.2 MB"
   ],
   "features": [
-   "一弦のディドリー・ボウを BAE 1073 MPF に直接",
-   "Fairfield Circuitry の Shallow Waters ペダルを通して",
-   "コンボリューション・リバーブ：「Slap Back」「Musikverein」「Plate」「Bouncing Hall」",
-   "Bouncy FX：ピンポン・ディレイ",
-   "プリセット3つと、す⁠べ⁠てをランダムにする [?] ボタン"
+   "一弦⁠のデ⁠ィ⁠ド⁠リ⁠ー⁠・ボ⁠ウ⁠を BAE 1073 MPF に直⁠接",
+   "Fairfield Circuitry の Shallow Waters ペ⁠ダ⁠ルを⁠通⁠し⁠て",
+   "コ⁠ン⁠ボリュ⁠ーシ⁠ョ⁠ン⁠・リ⁠バ⁠ー⁠ブ⁠：「Slap Back」「Musikverein」「Plate」「Bouncing Hall」",
+   "Bouncy FX：ピ⁠ン⁠ポ⁠ン⁠・デ⁠ィ⁠レ⁠イ",
+   "プ⁠リ⁠セ⁠ッ⁠ト3つ⁠と⁠、す⁠べ⁠て⁠をラ⁠ン⁠ダ⁠ム⁠に⁠す⁠る [?] ボ⁠タ⁠ン"
   ],
   "take": {
    "kind": "download",
@@ -257,29 +257,29 @@ window.ITEMS = [
    "size": "225 MB"
   },
   "links": [],
-  "caption": "シ⁠ガ⁠ー⁠ボ⁠ッ⁠ク⁠ス⁠・⁠ギ⁠タ⁠ーをスライドでは⁠じ⁠き⁠ま⁠し⁠た⁠。か⁠わ⁠い⁠く⁠て⁠、フ⁠ォ⁠ー⁠キ⁠ー⁠。",
+  "caption": "シ⁠ガ⁠ー⁠ボ⁠ッ⁠ク⁠ス⁠・⁠ギ⁠タ⁠ー⁠をス⁠ラ⁠イ⁠ド⁠で⁠は⁠じ⁠き⁠ま⁠し⁠た⁠。か⁠わ⁠い⁠く⁠て⁠、フ⁠ォ⁠ー⁠キ⁠ー⁠。",
   "requires": "k6"
  },
  {
   "id": "wrenches",
   "trimDb": 0,
   "title": "Wrenches",
-  "kind": "Kontakt 音源",
+  "kind": "Kontakt 音⁠源",
   "art": "assets/art/wrenches.jpg",
   "gui": "assets/gui/wrenches.jpg",
   "tint": "#ffeae9",
   "song": "https://clayandkelsy.com/wp-content/uploads/2023/09/Evrial-ish-1_2.mp3",
-  "story": "ゴムのマレットと銅パイプ、それぞれに専用のプリセットがあります。",
+  "story": "ゴ⁠ム⁠のマ⁠レ⁠ッ⁠ト⁠と銅パ⁠イ⁠プ⁠、そ⁠れ⁠ぞ⁠れ⁠に専⁠用⁠のプ⁠リ⁠セ⁠ッ⁠ト⁠が⁠あ⁠り⁠ま⁠す⁠。",
   "specs": [
-   "Kontakt 7 以降の製品版が必要です",
-   "インストール後 520.4 MB"
+   "Kontakt 7 以⁠降⁠の製⁠品版⁠が必⁠要⁠で⁠す",
+   "イ⁠ン⁠ス⁠ト⁠ー⁠ル後 520.4 MB"
   ],
   "features": [
-   "1回のダウンロードで2つの音源：Mallet と Copper",
-   "ステレオの AKG 460B から Millennia HV-35 へ",
-   "Flea 47 から BAE 1073 MPF へ",
-   "硬いゴムのマレットと銅パイプ",
-   "Bouncy FX と、各音源にプリセット3つ"
+   "1回⁠のダ⁠ウ⁠ン⁠ロ⁠ー⁠ド⁠で2つ⁠の音⁠源⁠：Mallet と Copper",
+   "ス⁠テ⁠レ⁠オ⁠の AKG 460B か⁠ら Millennia HV-35 へ",
+   "Flea 47 か⁠ら BAE 1073 MPF へ",
+   "硬⁠いゴ⁠ム⁠のマ⁠レ⁠ッ⁠ト⁠と銅パ⁠イ⁠プ",
+   "Bouncy FX と⁠、各音⁠源⁠にプ⁠リ⁠セ⁠ッ⁠ト3つ"
   ],
   "take": {
    "kind": "download",
@@ -287,13 +287,13 @@ window.ITEMS = [
    "size": "342 MB"
   },
   "links": [],
-  "caption": "ガレージで見つけたレ⁠ン⁠チ⁠で⁠す⁠。マ⁠レ⁠ッ⁠ト⁠で叩くと、少し教会の鐘のように鳴⁠り⁠ま⁠す⁠。",
+  "caption": "ガ⁠レ⁠ー⁠ジ⁠で見⁠つ⁠け⁠たレ⁠ン⁠チ⁠で⁠す⁠。マ⁠レ⁠ッ⁠ト⁠で叩⁠く⁠と⁠、少⁠し教⁠会⁠の鐘⁠の⁠よ⁠う⁠に鳴⁠り⁠ま⁠す⁠。",
   "requires": "k7"
  },
  {
-  "divider": "近日追加",
+  "divider": "近⁠日追⁠加",
   "end": true,
-  "label": "登録して新しい無料のものを受け取る",
+  "label": "登⁠録⁠し⁠て新⁠し⁠い無⁠料⁠の⁠も⁠の⁠を受⁠け⁠取⁠る",
   "href": "https://clayandkelsy.com/ja/#mailpoet_form_1"
  }
 ];

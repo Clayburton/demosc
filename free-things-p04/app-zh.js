@@ -41,9 +41,9 @@ function wavePath(data){
  return wave+wave
 }
 function format(it){
- if(it.requires==='player')return 'Mac AU / VST3，或免费的 Kontakt\u00a0Player\u00a07.1.5 及以上（Mac 和 Windows）'
- if(it.requires==='k6')return 'Kontakt 6 及以上完整版'
- if(it.requires==='k7')return 'Kontakt 7 及以上完整版'
+ if(it.requires==='player')return 'Mac AU / VST3，或免⁠费的 Kontakt\u00a0Player\u00a07.1.5 及以⁠上（Mac 和 Windows）'
+ if(it.requires==='k6')return 'Kontakt 6 及以⁠上完⁠整版'
+ if(it.requires==='k7')return 'Kontakt 7 及以⁠上完⁠整版'
  return it.specs?.[0]||it.kind||''
 }
 function installation(it){
@@ -273,7 +273,7 @@ document.addEventListener('error',e=>{const img=e.target
 catalog.forEach(create)
 const signup=window.ITEMS.find(i=>i.end)
 if(signup?.href)$('#signup').href=signup.href
-const group=it=>it.requires==='player'?'免费 Kontakt Player':it.requires?.startsWith('k')?'仅限完整版 Kontakt':it.cat||'插件'
+const group=it=>it.requires==='player'?'免费 Kontakt Player':it.requires?.startsWith('k')?'仅限完⁠整版 Kontakt':it.cat||'插件'
 const choose=$('#choose')
 choose.onchange=()=>bar.children[choose.selectedIndex].click()
 const groups=['全部',...new Set(catalog.map(group))]
