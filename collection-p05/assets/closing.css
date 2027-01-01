@@ -11,11 +11,13 @@
 .tape button{width:100%;display:block;position:relative;transform:rotate(-4deg);transition:transform .44s cubic-bezier(.19,.78,.27,1)}
 .tape img{width:100%;height:auto}
 .tape button.active{transform:rotate(1.5deg)}
-/* Each hub is a native-scale window on the ink in tape.webp. The circle ends inside the ink on the rim.
-   Original is 850 x 638. Aperture 121 px. Centers at (263.5,294) and (551.5,277). */
-.hub{display:block;position:absolute;width:14.23529412%;height:18.965517%;border-radius:50%;background:var(--paper) var(--hub-image,none) 27.846365% 45.16441% / 702.479339% auto no-repeat;left:23.88235294%;top:36.598746%;pointer-events:none}
+/* Keep the same aspect ratio and the existing player events. */
+.tape button[data-sound="5"]{aspect-ratio:850/638;overflow:visible}
+.tape button[data-sound="5"] img[data-ink]{position:absolute;left:5.88235294%;top:-8.77742947%;width:88.23529412%;height:auto;pointer-events:none;clip-path:inset(7.46666% 0)}
+.tape button .hub{display:block;position:absolute;pointer-events:none;background:transparent center / 100% 100% no-repeat}
 .tape button:not(.ink-ready) .hub{visibility:hidden}
-.hub.b{left:57.764706%;top:33.934169%;background-position:67.35254% 41.876209%}
+.tape button .hub.a{width:15.1470588%;height:auto;aspect-ratio:1;left:22.1954830%;top:37.2102524%;transform-origin:51.088073% 48.668807%;background-image:url("ck-tape-hubleft.webp")}
+.tape button .hub.b{width:15.7352941%;height:auto;aspect-ratio:1;left:56.0129320%;top:34.3068794%;transform-origin:49.618750% 49.306250%;background-image:url("ck-tape-hubright.webp")}
 @media(prefers-reduced-motion:no-preference){
  .hub{animation:reel-turn 3.4s linear infinite paused}
  .hub.b{animation-duration:3.15s}

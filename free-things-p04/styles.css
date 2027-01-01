@@ -306,3 +306,6 @@ footer a{display:inline-block;margin-left:7px;color:var(--berry)}
 }
 @media(min-width:950px) and (max-width:1120px){.level{gap:8px;margin-left:0}.level input{width:66px}}
 @media(max-width:374px){.compact select{letter-spacing:-.055em}.transport #skip{width:29px}}
+/* DEM-Osc. Keep the existing motion and spin about the ink. */
+.tape .drawing img.hub.left{width:17.1666667%;height:auto;aspect-ratio:1;left:27.0715474%;top:47.7035214%;transform-origin:51.088073% 48.668807%;}
+.tape .drawing img.hub.right{width:17.8333333%;height:auto;aspect-ratio:1;left:65.7313229%;top:45.5670521%;transform-origin:49.618750% 49.306250%;}

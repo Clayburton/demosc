@@ -52,7 +52,7 @@ function paint(){
  scene.style.setProperty('--tint',synth.colors[0]);
  decks.forEach(el=>{el.style.setProperty('--shade',synth.colors[1]);el.style.setProperty('--tint',synth.colors[0])});
  const mark=$('.now-art');
- const src=active===5?'assets/tape.webp':'assets/drawing-'+synth.id+'.webp';
+ const src=active===5?'assets/ck-tape-mini.svg':'assets/drawing-'+synth.id+'.webp';
  if(mark.getAttribute('src')!==src)mark.src=src;
  if(active<5) paintFan(active);
  if(active===5&&!$('.show-dem img').src)$('.show-dem img').src=$('.show-dem img').dataset.src;
@@ -74,11 +74,10 @@ function previewButton(){
 }
 // Use the same real recording peaks as the player. No extra audio is loaded.
 const levels=$('.levels');
-// The still is already the correct ink until the reel crops are ready.
+// Reveal the separate hubs once the original body has loaded.
 const cassette=$('.tape button'), sheet=cassette.querySelector('img');
 function readyInk(){
  if(!sheet.naturalWidth)return;
- cassette.style.setProperty('--hub-image','url("'+(sheet.currentSrc||sheet.src)+'")');
  cassette.classList.add('ink-ready');
 }
 sheet.addEventListener('load',readyInk,{once:true});
