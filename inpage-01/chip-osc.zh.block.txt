@@ -1,0 +1,799 @@
+<!-- chip-osc (zh), built by Wordpress-ing/inpage/build.py from demosc/chip-osc-p03. Edit there, never here. -->
+
+<style>
+/* Inside our box the theme's own styles are switched off, so the page below looks as it was drawn. */
+#page#page #ckp,#page#page ck-body,#page#page ck-main{display:block}
+#page#page #ckp{position:relative;width:auto;max-width:none;margin:0;padding:0;text-align:start;text-transform:none;letter-spacing:normal;word-spacing:normal;font-style:normal;font-variant:normal;text-indent:0;text-shadow:none;white-space:normal}
+#page#page #ckp :where(:not(svg,svg *,img,video,source,track,ck-body,ck-main)){all:revert}
+#page#page #ckp :where(img,video){max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;filter:none;opacity:1;vertical-align:baseline;display:inline-block}
+#page#page #ckp :where(:not(svg,svg *))::before,#page#page #ckp :where(:not(svg,svg *))::after{all:revert}
+@font-face{font-family:'CKP Mono';src:url(https://clayburton.github.io/demosc/chip-osc-p03/assets/courier-prime-normal-400-latin.woff2)}
+@font-face{font-family:'CKP Mono';font-weight:700;src:url(https://clayburton.github.io/demosc/chip-osc-p03/assets/courier-prime-normal-700-latin.woff2)}
+@font-face{font-family:'CKP Serif';font-weight:500;src:url(https://clayburton.github.io/demosc/chip-osc-p03/assets/eb-garamond-normal-500-latin.woff2)}
+@font-face{font-family:'CKP Serif';font-style:italic;src:url(https://clayburton.github.io/demosc/chip-osc-p03/assets/eb-garamond-italic-400-latin.woff2)}
+@font-face{font-family:'CKP Sans';font-weight:400 500;src:url(https://clayburton.github.io/demosc/chip-osc-p03/assets/dm-6.woff)}
+@font-face{font-family:'CKP Sans';font-weight:600 700;src:url(https://clayburton.github.io/demosc/chip-osc-p03/assets/dm-4.woff)}
+#page#page #ckp:not(.ckn){--ink:#241e2b;--accent:#902852;--muted:#584f5b;--rule:#d8d2ce;--paper:#fffdf9;--mono:"CKP Mono",monospace;--sans:"CKP Sans",sans-serif;--serif:"CKP Serif",serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+#page#page #ckp *,
+#page#page #ckp *:before,
+#page#page #ckp *:after{box-sizing:border-box}
+#page#page #ckp ck-body,
+#page#page #ckp h1,
+#page#page #ckp h2,
+#page#page #ckp h3,
+#page#page #ckp p,
+#page#page #ckp figure,
+#page#page #ckp blockquote{margin:0}
+#page#page #ckp ck-body{font:17px/1.45 var(--sans)}
+#page#page #ckp ck-main{overflow:clip}
+#page#page #ckp [hidden]{display:none!important}
+#page#page #ckp a,
+#page#page #ckp button,
+#page#page #ckp input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#page#page #ckp button{border:0;padding:0;background:none}
+#page#page #ckp img{display:block;max-width:100%;height:auto}
+#page#page #ckp svg{display:block;width:21px;height:21px;flex:none}
+#page#page #ckp a{text-decoration-thickness:1px;text-decoration-color:#ae758a;text-underline-offset:4px}
+#page#page #ckp a:hover{color:var(--accent)}
+#page#page #ckp :focus-visible,
+#page#page #ckp .seek:focus-within{outline:3px solid var(--accent);outline-offset:4px}
+#page#page #ckp .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+#page#page #ckp .wrap{width:min(85%,1210px);margin:auto}
+#page#page #ckp h2,
+#page#page #ckp h3{font-family:var(--mono);letter-spacing:-.058em;line-height:1.04}
+#page#page #ckp h2{font-size:clamp(33px,3.05vw,48px)}
+#page#page #ckp .opening{position:relative;isolation:isolate}
+#page#page #ckp .hero{display:grid;position:relative;grid-template-columns:45% 50%;column-gap:5%;align-items:center;padding:clamp(46px,4.6vw,76px) 0 clamp(38px,3.45vw,56px)}
+#page#page #ckp .pitch{align-self:end;z-index:1;grid-area:1/1;pointer-events:none}
+#page#page #ckp h1{width:93%;max-width:465px}
+#page#page #ckp .intro{font:500 clamp(25px,2.27vw,35px)/1.12 var(--serif);max-width:28ch;letter-spacing:-.019em;margin:clamp(18px,1.65vw,28px) 0 0;text-wrap:pretty}
+#page#page #ckp .intro em{font-weight:400}
+#page#page #ckp .order{grid-area:2/1;align-self:start;z-index:1}
+#page#page #ckp .spec{display:flex;align-items:center;gap:clamp(8px,1vw,15px);font:500 clamp(14px,1.12vw,17px)/1.4 var(--sans);letter-spacing:-.012em;margin-top:22px}
+#page#page #ckp .spec a{text-decoration-style:dotted;text-decoration-color:#776170}
+#page#page #ckp .spec i{width:1px;height:1em;background:#846a8182}
+#page#page #ckp .row{display:flex;align-items:center;gap:clamp(20px,2.25vw,36px);margin-top:clamp(24px,2.2vw,34px)}
+#page#page #ckp .buy{background:var(--ink);box-shadow:5px 5px #ffd420;color:#fffdf9;font:700 clamp(16px,1.29vw,20px)/1.15 var(--mono);letter-spacing:-.04em;white-space:nowrap;padding:19px 21px 17px;transition:transform .22s,box-shadow .22s}
+#page#page #ckp .buy span{color:#ffda20}
+#page#page #ckp .buy:is(:focus-visible,:hover){box-shadow:8px 8px #ffda20;transform:translate(-2px,-2px)}
+#page#page #ckp .buy:active{box-shadow:2px 2px #ffd420;transform:translate(3px,3px)}
+#page#page #ckp .trial,
+#page#page #ckp .bundle{font-size:clamp(15px,1.18vw,18px);font-weight:600;letter-spacing:-.014em}
+#page#page #ckp .trial{color:var(--accent);padding-block:9px}
+#page#page #ckp .trial:hover{color:var(--ink)}
+#page#page #ckp .bundle{display:inline-block;margin-top:24px;font-size:clamp(14px,1.08vw,17px);font-weight:500;padding:3px 0}
+#page#page #ckp .stage{position:relative;grid-area:1/2/3/3;align-self:stretch;min-height:clamp(390px,30.25vw,464px)}
+#page#page #ckp .art{position:absolute;display:block;z-index:1;inset:0 0 24%;width:100%;height:76%}
+#page#page #ckp .art img{width:100%;position:absolute;left:0;top:50%;translate:0 -56%;pointer-events:none}
+#page#page #ckp .song{z-index:2;grid-area:1/2/3/3;align-self:end;justify-self:center;width:min(92%,545px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 17px}
+#page#page #ckp .song p{grid-column:2/-1;color:var(--muted);font-size:clamp(14px,1.09vw,17px);letter-spacing:-.014em}
+#page#page #ckp .round{height:48px;width:48px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fffdf9;background:var(--ink);transition:scale .23s,background .23s}
+#page#page #ckp .round svg{width:45%;height:45%}
+#page#page #ckp .round .i-pause,
+#page#page #ckp .active .i-play{display:none}
+#page#page #ckp .active .round .i-pause{display:block}
+#page#page #ckp button:is(:hover,:focus-visible,.active) .round{background:var(--accent);scale:1.05}
+#page#page #ckp button:active .round{scale:.96}
+#page#page #ckp .song-line{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:16px}
+#page#page #ckp .song-link,
+#page#page #ckp .song-line strong{font-family:var(--mono);font-size:clamp(17px,1.37vw,22px);font-weight:700;letter-spacing:-.05em}
+#page#page #ckp .time{font:400 14px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#page#page #ckp .seek,
+#page#page #ckp .bars{display:block;position:relative;height:33px}
+#page#page #ckp .bars{color:var(--wave,#756778)}
+#page#page #ckp .bars svg,
+#page#page #ckp .played,
+#page#page #ckp .seek input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#page#page #ckp .played{color:var(--accent);clip-path:inset(0 calc(100% - var(--progress,0%)) 0 0)}
+#page#page #ckp .seek input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+#page#page #ckp .volume{display:flex;align-items:center;gap:6px}
+#page#page #ckp .volume svg{width:19px}
+#page#page #ckp .volume input{accent-color:var(--ink);width:62px;margin:0;height:24px}
+#page#page #ckp .listen{padding:clamp(34px,3.15vw,60px) 0 clamp(40px,3.95vw,75px)}
+#page#page #ckp .line-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#page#page #ckp .line-head h2{font-size:clamp(26px,2.3vw,36px)}
+#page#page #ckp .sequence{white-space:nowrap;display:flex;align-items:center;gap:12px;min-height:42px;color:var(--accent);font:700 17px var(--mono);letter-spacing:-.04em}
+#page#page #ckp .sequence .round{background:var(--accent);width:25px;height:25px}
+#page#page #ckp .sequence:hover b{text-decoration:underline;text-underline-offset:5px}
+#page#page #ckp .clips{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px}
+#page#page #ckp .clip{display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;column-gap:14px;row-gap:14px;padding:5px clamp(21px,2.36vw,38px);border-left:1px solid var(--rule);min-width:0}
+#page#page #ckp .clip:first-child{padding-left:0;border:none}
+#page#page #ckp .clip:last-child{padding-right:0}
+#page#page #ckp .clip .round{width:37px;height:37px}
+#page#page #ckp .caption{display:grid;gap:1px}
+#page#page #ckp .clip strong{font:700 clamp(16px,1.35vw,22px)/1.2 var(--mono);letter-spacing:-.055em;white-space:nowrap}
+#page#page #ckp .clip small{font-size:15px;color:var(--muted)}
+#page#page #ckp .clip .bars{grid-column:1/-1;height:32px;--wave:#857786}
+#page#page #ckp .clip:is(:hover,:focus-visible,.active) strong{color:var(--accent)}
+#page#page #ckp .clip:is(:focus-visible,:hover) .bars{--wave:#805671}
+#page#page #ckp .tour{background:var(--wash);padding-block:clamp(52px,5.35vw,88px)}
+#page#page #ckp .guide{display:grid;align-items:center;grid-template-columns:52% 41%;column-gap:7%}
+#page#page #ckp .guide h2{grid-area:1/2;align-self:end;padding-bottom:24px}
+#page#page #ckp .screen{grid-area:1/1/3/2;text-align:center}
+#page#page #ckp .photo{position:relative;isolation:isolate}
+#page#page #ckp .big{display:block;position:relative;cursor:zoom-in;width:100%;border:1px solid #342c4924;border-radius:8px;box-shadow:0 8px 16px -10px #4f4a6840,0 26px 44px -20px #49395640;overflow:hidden;background:#ecfcff}
+#page#page #ckp .big img{width:100%;height:auto;aspect-ratio:1260 / 1042;object-fit:contain}
+#page#page #ckp .big span,
+#page#page #ckp .zoom button{display:grid;place-items:center;width:38px;height:38px;background:#fffdf9ef;border:1px solid #46434742;border-radius:50%;position:absolute;top:12px;right:12px;opacity:0;transition:opacity .2s}
+#page#page #ckp .big:hover span,
+#page#page #ckp .big:focus-visible span,
+#page#page #ckp .zoom button{opacity:1}
+#page#page #ckp .areas{position:absolute;display:grid;inset:55.7% 5% 36% 3.6%;grid-template-columns:18% 21% 21% 21% 19%}
+#page#page #ckp .areas button:hover{border-bottom:2px solid var(--accent)}
+#page#page #ckp .film{display:inline-flex;gap:9px;align-items:center;font:700 16px var(--mono);letter-spacing:-.044em;margin-top:26px;padding:9px 3px}
+#page#page #ckp .film svg{width:15px;color:var(--accent)}
+#page#page #ckp .parts{align-self:start;grid-area:2/2;min-width:0}
+#page#page #ckp .part{border-top:1px solid #64526f40}
+#page#page #ckp .part:last-child{border-bottom:1px solid #64526f40}
+#page#page #ckp .part button{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:16px 1px 14px;font:700 clamp(19px,1.68vw,27px)/1.2 var(--mono);letter-spacing:-.05em}
+#page#page #ckp .part button:after{content:'+';font-weight:400}
+#page#page #ckp .part button[aria-expanded=true]:after{content:'−'}
+#page#page #ckp .part button:is(:hover,[aria-expanded=true]){color:var(--accent)}
+#page#page #ckp .part p{font-size:clamp(16px,1.22vw,19px);line-height:1.48;letter-spacing:-.012em;max-width:48ch;text-wrap:pretty}
+#page#page #ckp .part .hint{font:italic 400 clamp(20px,1.64vw,26px)/1.15 var(--serif);margin:12px 0 23px;color:var(--accent)}
+#page#page #ckp .quotes{background:var(--quote);padding-block:42px}
+#page#page #ckp .quote-inner{position:relative;display:grid;place-items:center}
+#page#page #ckp .say{display:grid;width:80%;text-align:center;align-items:center}
+#page#page #ckp .say figure{grid-area:1/1}
+#page#page #ckp .say figure[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+#page#page #ckp blockquote{font:500 clamp(25px,2.23vw,35px)/1.11 var(--serif);max-width:48ch;text-wrap:balance;margin:auto;letter-spacing:-.015em}
+#page#page #ckp figcaption{font:700 15px/1.4 var(--mono);letter-spacing:-.04em;margin-top:14px}
+#page#page #ckp figcaption :is(span,a){color:var(--accent);font-weight:400;margin-left:7px}
+#page#page #ckp .browse{display:flex;align-items:center;justify-content:space-between;position:absolute;width:100%;pointer-events:none}
+#page#page #ckp .browse button,
+#page#page #ckp .stop{pointer-events:auto;width:46px;height:46px;border-radius:50%;border:1px solid #947e9375;display:grid;place-items:center;transition:background .2s}
+#page#page #ckp .browse button:hover,
+#page#page #ckp .stop:hover{background:#fff9}
+#page#page #ckp .closing,
+#page#page #ckp .family-inner{display:grid;grid-template-columns:47% 47%;gap:6%;align-items:start;padding-block:clamp(54px,5vw,84px)}
+#page#page #ckp .decision p,
+#page#page #ckp .family-inner p{font:500 clamp(22px,1.82vw,29px)/1.2 var(--serif);margin:14px 0 0;letter-spacing:-.02em}
+#page#page #ckp .people{margin-top:37px;display:flex;align-items:center;gap:22px}
+#page#page #ckp .people div{display:flex}
+#page#page #ckp .people img{width:74px;box-shadow:0 0 0 4px #fff,0 3px 14px #2d163524;rotate:-5deg}
+#page#page #ckp .people img+img{rotate:5deg}
+#page#page #ckp .people p{font:500 15px/1.45 var(--sans);margin:0}
+#page#page #ckp .people a{font:700 18px var(--mono);letter-spacing:-.04em}
+#page#page #ckp .answers h2{font-size:29px}
+#page#page #ckp .answers p{font-size:16px;line-height:1.54;margin:12px 0 20px;text-wrap:pretty}
+#page#page #ckp .answers summary{font-weight:600;min-height:52px;list-style:none;padding:15px 0;display:flex;justify-content:space-between}
+#page#page #ckp summary::-webkit-details-marker{display:none}
+#page#page #ckp summary:after{content:'+';font:400 20px var(--mono)}
+#page#page #ckp details[open] summary:after{content:'−'}
+#page#page #ckp summary:hover,
+#page#page #ckp details[open] summary{color:var(--accent)}
+#page#page #ckp details{border-top:1px solid var(--rule)}
+#page#page #ckp details:last-child{border-bottom:1px solid var(--rule)}
+#page#page #ckp details p{margin-top:0}
+#page#page #ckp .family{background:#f8f4ec}
+#page#page #ckp .family-inner{padding-block:36px;grid-template-columns:40% 57%;gap:3%;align-items:center}
+#page#page #ckp .family h2{font-size:clamp(28px,2.43vw,39px)}
+#page#page #ckp .family h2 a{text-underline-offset:7px}
+#page#page #ckp .family nav{display:flex;gap:12px;justify-content:space-between}
+#page#page #ckp .family nav a{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;min-width:0;font:700 15px var(--mono);letter-spacing:-.05em;text-decoration:none;white-space:nowrap}
+#page#page #ckp .family nav img{width:100%;height:80px;object-fit:contain;transition:transform .26s}
+#page#page #ckp .family a:hover img{transform:translateY(-5px) rotate(-4deg)}
+#page#page #ckp .dock{position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:12px 15px;background:#fffbf7;border:1px solid var(--rule);box-shadow:0 7px 28px #3215272b;border-radius:10px;width:min(96%,685px)}
+#page#page #ckp .dock .song-body{flex:1;min-width:0}
+#page#page #ckp .dock .round{width:43px;height:43px}
+#page#page #ckp .dock .bars,
+#page#page #ckp .dock .seek{height:25px}
+#page#page #ckp .dock strong{font-size:17px}
+#page#page #ckp .stop{width:40px;height:40px;border:0}
+#page#page #ckp .stop:hover{background:#eee5df}
+#page#page #ckp dialog{background:var(--paper);color:var(--ink);max-width:min(92vw,450px);border:none;padding:28px}
+#page#page #ckp dialog::backdrop{background:#211728ad;backdrop-filter:blur(5px)}
+#page#page #ckp dialog p{margin:14px 0 27px}
+#page#page #ckp dialog button{padding:10px 20px;background:var(--ink);color:white}
+#page#page #ckp dialog h2{font-size:28px}
+#page#page #ckp .zoom{max-width:none;width:fit-content;overflow:hidden;padding:0;background:transparent}
+#page#page #ckp .zoom div{max-width:96vw;max-height:91dvh;overflow:auto}
+#page#page #ckp .zoom img{width:min(1220px,94vw,105dvh);max-width:none;height:auto}
+#page#page #ckp .zoom button{position:fixed;top:12px;right:14px;z-index:2;color:var(--ink);padding:0}
+html:has(#ckp dialog[open]){overflow:hidden}
+@media(max-width:1120px){
+#page#page #ckp .wrap{width:90%}
+#page#page #ckp .spec{gap:9px;font-size:14px}
+#page#page #ckp .song{width:96%;gap:9px 12px}
+#page#page #ckp .volume input{width:45px}
+#page#page #ckp .buy{padding-inline:14px}
+#page#page #ckp .clip{padding-inline:16px;column-gap:10px}
+#page#page #ckp .clip .round{width:32px;height:32px}
+#page#page #ckp .part button{padding-block:13px}
+#page#page #ckp .guide{grid-template-columns:50% 45%;column-gap:5%}
+#page#page #ckp .family nav{gap:6px}
+#page#page #ckp .family nav a{font-size:14px}
+}
+@media(max-width:960px){
+#page#page #ckp .hero{grid-template-columns:48% 49%;column-gap:3%}
+#page#page #ckp .spec{font-size:13px;gap:7px}
+#page#page #ckp .intro{font-size:23px}
+#page#page #ckp .row{gap:14px}
+#page#page #ckp .trial{font-size:14px}
+#page#page #ckp .buy{font-size:14px;padding:16px 10px}
+#page#page #ckp .clip{padding-inline:11px;column-gap:8px}
+#page#page #ckp .clip .round{width:30px;height:30px}
+#page#page #ckp .clip strong{font-size:15px}
+#page#page #ckp .clip small{font-size:14px}
+#page#page #ckp .song p{grid-column:1/-1}
+#page#page #ckp .song .volume{display:none}
+#page#page #ckp .stage{min-height:358px}
+#page#page #ckp .song .round{width:42px;height:42px}
+#page#page #ckp .song .song-body{grid-column:2/-1}
+#page#page #ckp .time{font-size:13px}
+#page#page #ckp .guide h2{font-size:30px}
+#page#page #ckp .part button{font-size:18px}
+#page#page #ckp .decision h2{font-size:29px}
+#page#page #ckp .family h2{font-size:26px}
+#page#page #ckp .family nav img{height:62px}
+#page#page #ckp .family nav a{font-size:13px}
+#page#page #ckp .people{gap:16px}
+#page#page #ckp .people img{width:58px}
+#page#page #ckp .people p{font-size:14px}
+}
+@media(max-width:760px){
+#page#page #ckp .wrap{width:min(calc(100% - 40px),562px)}
+#page#page #ckp .hero{display:flex;flex-direction:column;padding:34px 0 29px;text-align:center}
+#page#page #ckp .pitch,
+#page#page #ckp .order,
+#page#page #ckp .stage,
+#page#page #ckp .song{width:100%;align-self:center}
+#page#page #ckp h1{width:74%;max-width:320px;margin:auto}
+#page#page #ckp .intro{font-size:clamp(21px,5.55vw,25px);line-height:1.1;max-width:33ch;margin:14px auto 0;text-wrap:balance}
+#page#page #ckp .stage{min-height:0;height:clamp(150px,45vw,215px);margin-block:10px 8px}
+#page#page #ckp .art{inset:0;height:100%;width:100%}
+#page#page #ckp .art img{left:50%;max-width:392px;width:87%;translate:-50% -56%}
+#page#page #ckp .song{order:3;gap:4px 12px;max-width:392px}
+#page#page #ckp .song .song-body{grid-column:2/3}
+#page#page #ckp .song .volume{display:flex;gap:4px}
+#page#page #ckp .song .volume input{width:42px}
+#page#page #ckp .volume svg{width:16px}
+#page#page #ckp .song p{grid-column:1/-1;font-size:14px;margin-top:3px}
+#page#page #ckp .song-line{line-height:1.2}
+#page#page #ckp .song-link{font-size:17px}
+#page#page #ckp .bars,
+#page#page #ckp .seek{height:27px}
+#page#page #ckp .order{order:4}
+#page#page #ckp .spec{justify-content:center;gap:10px;font-size:clamp(12px,3.35vw,15px);margin-top:18px}
+#page#page #ckp .row{justify-content:center;gap:22px;margin-top:17px}
+#page#page #ckp .buy{font-size:16px;padding:17px 14px 15px;min-height:50px}
+#page#page #ckp .trial{font-size:15px}
+#page#page #ckp .bundle{margin-top:13px;font-size:14px;line-height:1.45;padding:8px 0}
+#page#page #ckp .listen{padding-block:24px 30px}
+#page#page #ckp .line-head{gap:7px}
+#page#page #ckp .line-head h2{font-size:clamp(18px,5.2vw,26px)}
+#page#page #ckp .sequence{gap:6px;font-size:14px}
+#page#page #ckp .sequence .round{width:20px;height:20px}
+#page#page #ckp .clips{grid-template-columns:1fr 1fr;row-gap:24px;margin-top:17px}
+#page#page #ckp .clip,
+#page#page #ckp .clip:first-child{padding:1px 0 0 14px;column-gap:7px;row-gap:9px}
+#page#page #ckp .clip:nth-child(odd){border:none;padding-left:0;padding-right:14px}
+#page#page #ckp .clip strong{font-size:clamp(14px,3.95vw,18px)}
+#page#page #ckp .clip small{font-size:13px}
+#page#page #ckp .clip .bars{height:24px}
+#page#page #ckp .tour{padding:36px 0 40px}
+#page#page #ckp .guide{display:flex;flex-direction:column;gap:0}
+#page#page #ckp .guide h2{align-self:start;padding-bottom:18px}
+#page#page #ckp .screen{display:contents}
+#page#page #ckp .photo,
+#page#page #ckp .parts{width:100%}
+#page#page #ckp .big span{opacity:1;inset:-7px -6px auto auto;width:33px;height:33px;border-radius:0 0 0 9px}
+#page#page #ckp .film{order:4;margin-top:16px}
+#page#page #ckp .parts{margin-top:19px}
+#page#page #ckp .part button{font-size:19px;padding-block:15px}
+#page#page #ckp .part p{font-size:16px;line-height:1.4}
+#page#page #ckp .part .hint{margin-bottom:20px;font-size:20px}
+#page#page #ckp .quotes{padding:29px 0 19px}
+#page#page #ckp .say{width:100%}
+#page#page #ckp blockquote{font-size:23px}
+#page#page #ckp figcaption{font-size:14px}
+#page#page #ckp figcaption :is(span,a){display:block;margin:4px 0 0}
+#page#page #ckp .browse{position:static;width:auto;gap:32px;margin-top:18px}
+#page#page #ckp .browse button{height:42px;width:42px}
+#page#page #ckp .closing,
+#page#page #ckp .family-inner{display:flex;flex-direction:column;gap:35px;padding-block:36px}
+#page#page #ckp .decision,
+#page#page #ckp .answers{width:100%}
+#page#page #ckp .decision h2{font-size:32px}
+#page#page #ckp .decision .row{justify-content:flex-start;margin-top:22px}
+#page#page #ckp .decision p{font-size:22px}
+#page#page #ckp .people{margin-top:28px;gap:20px}
+#page#page #ckp .people img{width:57px}
+#page#page #ckp .people p{font-size:14px}
+#page#page #ckp .answers h2{font-size:24px}
+#page#page #ckp .family-inner{gap:20px;text-align:center}
+#page#page #ckp .family nav{width:100%}
+#page#page #ckp .family h2{font-size:27px}
+#page#page #ckp .family p{font-size:20px;margin-top:12px}
+#page#page #ckp .family nav img{height:clamp(42px,13vw,66px)}
+#page#page #ckp .family nav a{font-size:clamp(10px,3.2vw,15px)}
+#page#page #ckp .dock{padding:10px;gap:9px;bottom:max(6px,env(safe-area-inset-bottom))}
+#page#page #ckp .dock .volume{display:none}
+#page#page #ckp .dock .round{width:39px;height:39px}
+#page#page #ckp .dock .time{font-size:12px}
+#page#page #ckp .dock strong{font-size:16px}
+#page#page #ckp .zoom img{width:max(95vw,640px)}
+}
+@media(max-width:405px){
+#page#page #ckp .song .volume{display:none}
+#page#page #ckp .song .song-body{grid-column:2/-1}
+#page#page #ckp .song{max-width:326px}
+#page#page #ckp .time{font-size:13px}
+#page#page #ckp .song .round{width:44px;height:44px}
+#page#page #ckp .row{gap:16px}
+#page#page #ckp .buy{font-size:15px;padding-inline:8px;letter-spacing:-.055em}
+#page#page #ckp .trial{font-size:14px}
+#page#page #ckp .spec{gap:8px}
+#page#page #ckp .sequence{font-size:13px}
+}
+@media(max-width:372px){
+#page#page #ckp .wrap{width:calc(100% - 30px)}
+#page#page #ckp .spec{font-size:11.5px;gap:6px}
+#page#page #ckp .buy{font-size:13px;padding-inline:6px}
+#page#page #ckp .row{gap:12px}
+#page#page #ckp .trial{font-size:13px}
+#page#page #ckp .sequence{font-size:12px}
+#page#page #ckp .sequence .round{display:none}
+#page#page #ckp .clip,
+#page#page #ckp .clip:first-child{padding-inline:8px 0;column-gap:5px}
+#page#page #ckp .clip:nth-child(odd){padding-inline:0 8px}
+#page#page #ckp .clip .round{width:26px;height:26px}
+#page#page #ckp .clip strong{font-size:13px}
+#page#page #ckp .line-head h2{font-size:17px}
+#page#page #ckp .intro{font-size:20px}
+#page#page #ckp .bundle{font-size:13px}
+#page#page #ckp .song p{font-size:13px}
+#page#page #ckp .dock{gap:6px}
+#page#page #ckp .dock strong{font-size:14px}
+#page#page #ckp .dock .time{font-size:11px}
+#page#page #ckp .dock .stop{width:28px}
+#page#page #ckp .people p{font-size:13px}
+#page#page #ckp .people{gap:12px}
+#page#page #ckp .people img{width:49px}
+#page#page #ckp .decision h2{font-size:27px}
+}
+@media(max-width:340px){
+#page#page #ckp .row{gap:8px}
+#page#page #ckp .trial{font-size:12.5px}
+#page#page #ckp .spec{font-size:11px;gap:4px}
+#page#page #ckp .buy{letter-spacing:-.065em}
+#page#page #ckp .family nav{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){
+#page#page #ckp *,
+#page#page #ckp *:before,
+#page#page #ckp *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+#page#page #ckp .sr.problem{position:fixed;inset:auto 4% 24px;clip-path:none;width:auto;height:auto;padding:12px;background:var(--ink);color:white;z-index:100}
+#page#page #ckp:not(.ckn){--accent:#852950;--wave:#564f6a}
+#page#page #ckp .opening{background:radial-gradient(ellipse 42% 80% at 76% 35%,#fffafbce,transparent),linear-gradient(160deg,#f3fcff 1%,#e1f7ff 43%,#edeeff 72%,#fff1f2 100%)}
+#page#page #ckp .ribbons{mask-image:linear-gradient(90deg,transparent 45%,#000 51%,#0002 60%,#0003 83%,#000 92%)}
+#page#page #ckp .hero{padding-block:clamp(37px,3.65vw,65px) clamp(33px,2.9vw,58px)}
+#page#page #ckp h1{margin-left:-.24em}
+#page#page #ckp .intro{max-width:29ch;text-wrap:pretty}
+#page#page #ckp .spec{margin-top:20px}
+#page#page #ckp .order .row{margin-top:clamp(22px,2vw,33px);gap:clamp(16px,2vw,30px)}
+#page#page #ckp .order .buy,
+#page#page #ckp .closing .buy{padding-inline:clamp(15px,1.25vw,21px)}
+#page#page #ckp .peek{display:inline-flex;align-items:center;gap:11px;font-size:16px;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
+#page#page #ckp .peek img{width:64px;border:1px solid #8daabb80;border-radius:3px;box-shadow:0 4px 7px #24304414;rotate:4deg;transition:transform .23s,box-shadow .23s}
+#page#page #ckp .peek:is(:hover,:focus-visible) img{transform:rotate(-4deg) translateY(-2px) scale(1.12);box-shadow:0 6px 14px #24304423}
+#page#page #ckp .offers{display:flex;gap:16px;align-items:center;margin-top:19px}
+#page#page #ckp .offers i{width:1px;height:14px;background:#9989a19e}
+#page#page #ckp .offers a{margin:0;padding-block:6px;font:500 clamp(14px,1.08vw,17px)/1.4 var(--sans);letter-spacing:-.012em}
+#page#page #ckp .offers .bundle{color:var(--muted);text-decoration-color:#b5a9b1}
+#page#page #ckp .offers .bundle:hover{color:var(--accent)}
+#page#page #ckp .art{inset:0 0 26%;height:74%}
+#page#page #ckp .stage{min-height:clamp(380px,31vw,485px)}
+#page#page #ckp .song{row-gap:4px}
+#page#page #ckp .song .byline{grid-column:2/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--muted);text-align:left}
+#page#page #ckp .song p{font-size:clamp(14px,1.1vw,16px);margin:0}
+#page#page #ckp .cue{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ae758a;font-weight:600;color:var(--accent);font-size:14px;white-space:nowrap;padding-block:6px}
+#page#page #ckp .cue:hover{color:var(--ink)}
+#page#page #ckp .time{font-weight:700;letter-spacing:-.035em}
+#page#page #ckp .seek{isolation:isolate}
+#page#page #ckp .song .bars{--wave:#575172}
+#page#page #ckp .seek input:focus-visible{outline:none}
+#page#page #ckp .volume input{cursor:pointer}
+#page#page #ckp .main-play .round{width:51px;height:51px}
+#page#page #ckp .main-play .round:after{content:'';position:absolute;border:1px solid currentColor;border-radius:50%;inset:5px;opacity:.25;pointer-events:none}
+#page#page #ckp .main-play .round{position:relative}
+#page#page #ckp .listen{padding-block:clamp(24px,2.3vw,46px) clamp(32px,3.15vw,60px)}
+#page#page #ckp .line-head h2{font-size:clamp(25px,2.35vw,37px)}
+#page#page #ckp .clips{margin-top:18px}
+#page#page #ckp .clip{row-gap:10px}
+#page#page #ckp .clip .bars{--wave:#746578;height:29px}
+#page#page #ckp .clip .caption{gap:2px}
+#page#page #ckp .clip .caption strong{font-size:clamp(19px,1.65vw,25px);letter-spacing:-.055em}
+#page#page #ckp .clip small{font-size:clamp(14px,1.08vw,16.5px);line-height:1.2;letter-spacing:-.012em;white-space:nowrap}
+#page#page #ckp .clip:hover .bars{transform:scaleY(1.09)}
+#page#page #ckp .clip .bars{transition:transform .25s}
+#page#page #ckp .clip .round{width:39px;height:39px}
+#page#page #ckp .played{color:var(--accent)}
+#page#page #ckp .tour{padding-block:clamp(45px,4.5vw,80px);background:linear-gradient(#edf8fb,#f5fbfb)}
+#page#page #ckp .tools{display:none}
+#page#page #ckp .screen-links{display:flex;align-items:center;justify-content:center;column-gap:clamp(18px,2.2vw,35px);margin-top:20px}
+#page#page #ckp .expand,
+#page#page #ckp .film{display:inline-flex;gap:9px;align-items:center;padding:10px 0;margin:0;font:700 16px/1.25 var(--mono);letter-spacing:-.05em;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ae758a}
+#page#page #ckp .expand svg,
+#page#page #ckp .film svg{width:16px;height:16px;color:var(--accent)}
+#page#page #ckp .expand:hover{color:var(--accent)}
+#page#page #ckp .areas{inset:55.7% 5% 36% 3.6%}
+#page#page #ckp .big{border-radius:5px;box-shadow:0 2px 7px #28395811,0 18px 38px -18px #3c57763a}
+#page#page #ckp .zoom img{aspect-ratio:1260/1042}
+#page#page #ckp .zoom div{scrollbar-width:thin}
+#page#page #ckp .zoom button{top:10px;right:12px;width:44px;height:44px}
+#page#page #ckp .quotes{background:linear-gradient(111deg,#dfedf9,#f1effb 50%,#fbe9ef);padding-block:37px}
+#page#page #ckp blockquote{font-size:clamp(25px,2.18vw,34px);line-height:1.17}
+#page#page #ckp figcaption{font-size:16px}
+#page#page #ckp .closing{padding-block:clamp(46px,4.2vw,70px);align-items:center}
+#page#page #ckp .recall{display:inline-flex;gap:11px;align-items:center;font:700 17px/1.15 var(--mono);color:var(--accent);letter-spacing:-.04em;min-height:40px;margin-top:12px}
+#page#page #ckp .recall:hover span:last-child{text-decoration:underline;text-underline-offset:4px}
+#page#page #ckp .recall .round{width:27px;height:27px;background:var(--accent)}
+#page#page #ckp .decision .row{margin-top:21px}
+#page#page #ckp .people{margin-top:34px}
+#page#page #ckp .people img{width:62px}
+#page#page #ckp .answers summary{padding-block:14px}
+#page#page #ckp .answers a{color:var(--accent)}
+#page#page #ckp .family nav a{min-height:68px}
+@media(max-width:1170px){
+#page#page #ckp .order .row,
+#page#page #ckp .decision .row{gap:18px}
+#page#page #ckp .peek{font-size:15px;gap:9px}
+#page#page #ckp .peek img{width:48px}
+#page#page #ckp .order .buy,
+#page#page #ckp .decision .buy{padding-inline:12px;letter-spacing:-.05em}
+#page#page #ckp .clip .round{width:34px;height:34px}
+#page#page #ckp .song .byline{grid-column:1/-1}
+#page#page #ckp .song .cue{font-size:14px}
+#page#page #ckp .song p{font-size:14px}
+}
+@media(min-width:761px) and (max-width:960px){
+#page#page #ckp .peek img{width:38px}
+#page#page #ckp .peek{font-size:13px;gap:6px}
+#page#page #ckp .order .row,
+#page#page #ckp .decision .row{gap:14px}
+#page#page #ckp .intro{font-size:22px}
+#page#page #ckp .order .buy,
+#page#page #ckp .decision .buy{padding-inline:9px;font-size:14px}
+#page#page #ckp .stage{min-height:348px}
+#page#page #ckp .clip .round{width:28px;height:28px}
+#page#page #ckp .clip small{font-size:13px}
+#page#page #ckp .clip .caption strong{font-size:18px}
+#page#page #ckp .art{height:67%}
+#page#page #ckp .song .byline{justify-content:flex-start;flex-wrap:wrap;gap:1px 12px}
+#page#page #ckp .song .cue{font-size:13px;padding-block:4px}
+#page#page #ckp .song p{font-size:13px}
+#page#page #ckp .ribbons{mask-image:linear-gradient(90deg,transparent 48%,#000 52%,#0003 59%,#0003 85%,#000 93%)}
+#page#page #ckp .film,
+#page#page #ckp .expand{font-size:14px}
+#page#page #ckp .family-inner{grid-template-columns:38% 60%;gap:2%}
+#page#page #ckp .family-inner p{font-size:19px}
+}
+@media(max-width:760px){
+#page#page #ckp .hero{padding-block:28px 21px}
+#page#page #ckp h1{margin:auto}
+#page#page #ckp .intro{margin-top:11px;font-size:clamp(20px,5.5vw,24px);max-width:33ch;text-wrap:balance}
+#page#page #ckp .stage{min-height:0;height:clamp(144px,42vw,210px);margin-block:10px 7px}
+#page#page #ckp .art{inset:0;height:100%}
+#page#page #ckp .art img{width:83%}
+#page#page #ckp .song{gap:3px 11px;max-width:390px}
+#page#page #ckp .song .byline{grid-column:1/-1;align-items:center;gap:7px;justify-content:center;flex-wrap:wrap}
+#page#page #ckp .song p,
+#page#page #ckp .song .cue{font-size:clamp(13px,3.55vw,15px)}
+#page#page #ckp .song .cue{padding-block:7px}
+#page#page #ckp .song p{letter-spacing:-.03em}
+#page#page #ckp .song .round{width:44px;height:44px}
+#page#page #ckp .spec{margin-top:13px;font-size:clamp(12px,3.32vw,15px)}
+#page#page #ckp .order .row{margin-top:16px}
+#page#page #ckp .peek{font-size:14px;gap:8px}
+#page#page #ckp .peek img{width:44px}
+#page#page #ckp .order .buy,
+#page#page #ckp .decision .buy{padding-inline:11px;font-size:15px}
+#page#page #ckp .offers{margin-top:14px;justify-content:center}
+#page#page #ckp .offers a{font-size:14px}
+#page#page #ckp .ribbons{mask-image:linear-gradient(90deg,#000 0%,#0004 26%,#0002 58%,#0005 74%,#000 100%)}
+#page#page #ckp .listen{padding-block:17px 28px}
+#page#page #ckp .line-head h2{font-size:clamp(19px,5.4vw,27px)}
+#page#page #ckp .clips{margin-top:13px;row-gap:21px}
+#page#page #ckp .clip,
+#page#page #ckp .clip:first-child{row-gap:7px}
+#page#page #ckp .clip .caption strong{font-size:18px}
+#page#page #ckp .clip small{font-size:14px}
+#page#page #ckp .clip .round{width:32px;height:32px}
+#page#page #ckp .clip .bars{height:22px}
+#page#page #ckp .tour{padding:29px 0}
+#page#page #ckp .guide h2{font-size:clamp(26px,7.2vw,32px);padding-bottom:13px}
+#page#page #ckp .screen-links{order:5;margin-top:9px;column-gap:29px}
+#page#page #ckp .screen-links .film,
+#page#page #ckp .expand{font-size:15px;gap:8px;min-height:44px}
+#page#page #ckp .tools{display:flex;width:100%;justify-content:space-between;border-bottom:1px solid #b8c9cf;margin-top:9px}
+#page#page #ckp .tools button{flex:1;min-height:46px;font:700 16px/1.1 var(--mono);letter-spacing:-.04em;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--muted)}
+#page#page #ckp .tools [aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#page#page #ckp .parts{display:grid;margin-top:18px}
+#page#page #ckp .part{grid-area:1/1;border:0;visibility:hidden}
+#page#page #ckp .part:last-child{border:0}
+#page#page #ckp .part:has(button[aria-expanded=true]){visibility:visible}
+#page#page #ckp .part div[hidden]{display:block!important;visibility:hidden}
+#page#page #ckp .part button{font:700 19px/1.1 var(--mono);padding:0;pointer-events:none;color:var(--ink)!important}
+#page#page #ckp .part button:after{display:none}
+#page#page #ckp .part p{font-size:16px;line-height:1.38;margin-top:7px}
+#page#page #ckp .part .hint{font-size:19px;margin:10px 0 0;line-height:1.15}
+#page#page #ckp .quotes{padding-block:26px 18px}
+#page#page #ckp blockquote{font-size:23px}
+#page#page #ckp .browse{margin-top:10px}
+#page#page #ckp figcaption{font-size:15px}
+#page#page #ckp .closing{padding-block:35px;gap:30px}
+#page#page #ckp .people img{width:54px}
+#page#page #ckp .decision p{margin-top:10px}
+#page#page #ckp .decision .row{margin-top:15px}
+#page#page #ckp .people{margin-top:28px}
+#page#page #ckp .recall{font-size:16px;min-height:44px;margin-top:7px}
+#page#page #ckp .family nav img{height:clamp(38px,13vw,68px)}
+}
+@media(max-width:412px){
+#page#page #ckp .song .volume{display:none}
+#page#page #ckp .song .song-body{grid-column:2/-1}
+#page#page #ckp .order .buy,
+#page#page #ckp .decision .buy{font-size:14.5px;padding-inline:9px}
+#page#page #ckp .order .row,
+#page#page #ckp .decision .row{gap:17px}
+#page#page #ckp .peek img{width:40px}
+#page#page #ckp .peek{font-size:13.5px;gap:6px}
+#page#page #ckp .song{max-width:353px}
+}
+@media(max-width:374px){
+#page#page #ckp .song .byline{gap:4px}
+#page#page #ckp .song p,
+#page#page #ckp .song .cue{font-size:12.5px}
+#page#page #ckp .spec{font-size:12px;gap:6px}
+#page#page #ckp .order .buy,
+#page#page #ckp .decision .buy{font-size:13.5px;padding-inline:7px}
+#page#page #ckp .order .row,
+#page#page #ckp .decision .row{gap:13px}
+#page#page #ckp .peek{font-size:13px}
+#page#page #ckp .peek img{width:33px}
+#page#page #ckp .decision .trial{font-size:13px}
+#page#page #ckp .clip .round{width:27px;height:27px}
+#page#page #ckp .clip small{font-size:13px}
+#page#page #ckp .clip .caption strong{font-size:17px}
+#page#page #ckp .line-head h2{font-size:18px}
+}
+@media(max-width:344px){
+#page#page #ckp .spec{font-size:11.5px;gap:5px}
+#page#page #ckp .song .byline{gap:1px;flex-direction:column}
+#page#page #ckp .order .row,
+#page#page #ckp .decision .row{gap:13px}
+#page#page #ckp .order .buy,
+#page#page #ckp .decision .buy{font-size:13px;padding-inline:6px}
+#page#page #ckp .peek{white-space:normal;text-align:left;line-height:1.15}
+#page#page #ckp .peek img{width:41px}
+#page#page #ckp .peek span{max-width:60px}
+#page#page #ckp .offers a{font-size:13.5px}
+#page#page #ckp .tools button{font-size:14px}
+#page#page #ckp .screen-links{column-gap:16px}
+#page#page #ckp .intro{font-size:19px}
+}
+@media(min-width:761px) and (max-width:825px){
+#page#page #ckp .order .row,
+#page#page #ckp .decision .row{gap:11px}
+#page#page #ckp .order .buy,
+#page#page #ckp .decision .buy{font-size:13.5px;padding-inline:7px}
+#page#page #ckp .order .peek img{width:34px}
+#page#page #ckp .order .peek{gap:5px}
+}
+@media(max-width:760px){
+#page#page #ckp .part button:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}
+#page#page #ckp .song .byline{justify-content:space-between}
+#page#page #ckp .song p{font-size:clamp(12.5px,3.4vw,15px)}
+#page#page #ckp .song .cue{font-size:clamp(12.5px,3.4vw,14px)}
+}
+@media(max-width:365px){
+#page#page #ckp .song .byline{flex-direction:column;gap:0}
+}
+@media(max-width:405px){
+#page#page #ckp .song .byline{padding-inline:2px}
+}
+@media(prefers-reduced-motion:reduce){
+#page#page #ckp .art img,
+#page#page #ckp .clip:hover .bars,
+#page#page #ckp .peek:hover img,
+#page#page #ckp .family nav a:hover img{transform:none}
+}
+@media(min-width:961px) and (max-width:1010px){
+#page#page #ckp .order .buy{font-size:15px;padding-inline:10px}
+#page#page #ckp .order .row{gap:16px}
+}
+@media(min-width:345px) and (max-width:358px){
+#page#page #ckp .order .row{gap:12px}
+#page#page #ckp .order .buy{font-size:13px;padding-inline:6px}
+#page#page #ckp .peek{gap:4px}
+}
+@media(min-width:375px) and (max-width:396px){
+#page#page #ckp .order .buy{font-size:14px;padding-inline:8px}
+#page#page #ckp .order .row{gap:15px}
+#page#page #ckp .order .peek{font-size:13px;gap:6px}
+#page#page #ckp .order .peek img{width:37px}
+}
+@media(max-width:760px){
+#page#page #ckp .cue{min-height:36px}
+#page#page #ckp .spec a{padding-block:6px}
+#page#page #ckp .spec{margin-top:6px}
+#page#page #ckp .order .row{margin-top:11px}
+}
+@media(min-width:761px){
+#page#page #ckp .byline .cue{min-height:36px}
+}
+#page#page #ckp .clip:focus-visible .round,
+#page#page #ckp .clip.active .round{box-shadow:0 0 0 4px #eedfea}
+#page#page #ckp .seek:focus-within{border-radius:2px}
+#page#page #ckp .dock .song-body strong{overflow-wrap:anywhere}
+#page#page #ckp .song .seek::before{position:absolute;content:"";z-index:1;pointer-events:none;left:var(--cue);width:2px;top:0;bottom:0;opacity:.88;background:var(--accent);box-shadow:0 0 0 1px #fff9;transition:opacity .18s}
+#page#page #ckp .song .seek::after{content:"";position:absolute;pointer-events:none;background:var(--accent);left:calc(var(--cue) - 2px);top:-2px;width:6px;height:6px;transform:rotate(45deg);transition:transform .15s}
+#page#page #ckp .song:has(.cue:hover) .seek::after{transform:rotate(45deg) scale(1.5)}
+#page#page #ckp .song.intro-cue .seek::before,
+#page#page #ckp .song.intro-cue .seek::after{opacity:0}
+@media(max-width:760px){
+#page#page #ckp .song .byline{flex-wrap:nowrap}
+#page#page #ckp .hero .intro{min-height:2.2em}
+#page#page #ckp .order .spec{white-space:nowrap}
+}
+@media(min-width:761px) and (max-width:940px){
+#page#page #ckp .song .byline{flex-wrap:nowrap;gap:6px}
+}
+@media(min-width:761px) and (max-width:810px){
+#page#page #ckp .song .byline{flex-direction:column;gap:0}
+#page#page #ckp .song .cue{min-height:29px}
+}
+#page#page #ckp .chip{--ink:#251f29;--accent:#852950;--rule:#d8d6cb;--wash:#f1faef;--wave:#5b7261;--quote:#fbeff2}
+#page#page #ckp .opening{background:radial-gradient(ellipse 49% 83% at 76% 32%,#ffffdebd,transparent),linear-gradient(141deg,#f4fbed 3%,#dbf6de 50%,#e1f6ec 74%,#e2f2f9 100%)}
+#page#page #ckp .stage{min-height:clamp(405px,32vw,482px)}
+#page#page #ckp .art{height:72%;inset:0 0 auto;outline-offset:7px}
+#page#page #ckp .art img{width:auto;height:99%;max-width:none;top:50%;left:50%;translate:-50% -50%;filter:drop-shadow(1px 6px 3px #473c4a12)}
+#page#page #ckp .stage>.circuit{position:absolute;pointer-events:none;inset:-5% -10% auto;width:120%;height:84%}
+#page#page #ckp h1{margin-left:0}
+#page#page #ckp .intro{max-width:29ch;text-wrap:pretty}
+#page#page #ckp .peek{min-height:44px}
+#page#page #ckp .peek img{rotate:3deg;border-color:#4c805b45}
+#page#page #ckp .hero .peek span{text-underline-offset:4px}
+#page#page #ckp .clip,
+#page#page #ckp .clip:first-child{grid-template-columns:minmax(0,1fr);row-gap:4px}
+#page#page #ckp .listen-clip{display:flex;width:100%;gap:clamp(8px,1.1vw,18px);align-items:center;text-align:left;min-height:44px}
+#page#page #ckp .listen-clip.active strong{color:var(--accent)}
+#page#page #ckp .scrub{grid-column:1/-1;display:grid;align-items:center;position:relative;min-height:38px}
+#page#page #ckp .scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y;opacity:0}
+#page#page #ckp .seek input,
+#page#page #ckp .scrub input{appearance:none;border:none}
+#page#page #ckp .scrub input::-webkit-slider-thumb,
+#page#page #ckp .seek input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+#page#page #ckp .scrub input::-moz-range-thumb,
+#page#page #ckp .seek input::-moz-range-thumb{border:0;width:1px}
+#page#page #ckp .scrub:has(input:focus-visible),
+#page#page #ckp .seek:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+#page#page #ckp .seek:focus-within:not(:has(input:focus-visible)){outline:none}
+#page#page #ckp .bars.is-tracking::after{content:"";position:absolute;pointer-events:none;left:clamp(1px,var(--osc-head),calc(100% - 1px));top:-2px;bottom:-2px;width:2px;transform:translateX(-50%);background:var(--accent);border-radius:2px;box-shadow:0 0 0 1px #fffdf7de}
+#page#page #ckp .song .bars,
+#page#page #ckp .clip .bars{--wave:#536a60}
+#page#page #ckp .song .seek::before{display:none}
+#page#page #ckp .song .seek::after{top:-5px;width:5px;height:5px}
+#page#page #ckp .tour{background:radial-gradient(ellipse at 30% 65%,#daf1d9,transparent 60%),linear-gradient(115deg,#ecf8ed,#f5fcf2 75%,#faf8eb)}
+#page#page #ckp .big{border:0;background:transparent;box-shadow:0 16px 35px -13px #32593436,0 1px 2px #31593517}
+#page#page #ckp .big img{aspect-ratio:1100/904}
+#page#page #ckp .areas{inset:55% 5% 35.9% 4%}
+#page#page #ckp .areas button:hover{border:0}
+#page#page #ckp .quotes{background:linear-gradient(112deg,#fff4dd,#feeef0 55%,#faedf8)}
+#page#page #ckp .tools{border-color:#bbc9be}
+#page#page #ckp .tools [aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+#page#page #ckp .zoom img{width:min(1100px,94vw,105dvh)}
+@media(min-width:761px) and (max-width:1010px){
+#page#page #ckp .art{height:64%}
+#page#page #ckp .stage{min-height:365px}
+#page#page #ckp .order .row{gap:13px}
+#page#page #ckp .order .buy{padding-inline:11px}
+#page#page #ckp .clip small{font-size:13px}
+#page#page #ckp .art img{max-width:none}
+}
+@media(max-width:760px){
+#page#page #ckp .intro{margin-inline:auto;text-wrap:balance}
+#page#page #ckp h1{margin:auto}
+#page#page #ckp .stage{min-height:0;height:clamp(153px,47vw,228px);margin:13px 0 10px}
+#page#page #ckp .art{height:100%}
+#page#page #ckp .stage>.circuit{height:110%;left:0;width:100%}
+#page#page #ckp .art img{max-width:none;width:auto;height:100%}
+#page#page #ckp .song .byline{flex-direction:row;gap:9px;flex-wrap:wrap;margin-top:2px;justify-content:space-between}
+#page#page #ckp .song .byline p{margin:0}
+#page#page #ckp .scrub{min-height:32px}
+#page#page #ckp .clips{row-gap:14px}
+#page#page #ckp .clip,
+#page#page #ckp .clip:first-child{row-gap:0}
+#page#page #ckp .listen-clip{gap:8px}
+#page#page #ckp .clip small{font-size:clamp(12px,3.44vw,15px)}
+#page#page #ckp .zoom img{width:max(95vw,720px)}
+}
+@media(max-width:365px){
+#page#page #ckp .song .byline{gap:2px;justify-content:center;flex-direction:column}
+#page#page #ckp .song .byline p{font-size:13px}
+#page#page #ckp .intro{font-size:19px}
+#page#page #ckp .line-head{gap:3px}
+#page#page #ckp .line-head h2{font-size:17px}
+#page#page #ckp .order .row{gap:14px}
+#page#page #ckp .sequence{gap:5px}
+}
+@media(max-width:960px){
+#page#page #ckp .song .volume{display:flex;gap:4px}
+#page#page #ckp .song .volume input{width:clamp(42px,11vw,56px);height:35px}
+#page#page #ckp .song .song-body{grid-column:2/3}
+#page#page #ckp .song{column-gap:9px}
+#page#page #ckp .song .time{font-size:12px}
+#page#page #ckp .song .song-link{font-size:16px}
+}
+@media(max-width:360px){
+#page#page #ckp .peek img,
+#page#page #ckp .song .volume svg{display:none}
+#page#page #ckp .song .time{font-size:11px}
+}
+@media(min-width:761px) and (max-width:1160px){
+#page#page #ckp .song .byline{flex-flow:row nowrap;align-items:baseline;justify-content:space-between;gap:6px}
+#page#page #ckp .song .byline p,
+#page#page #ckp .song .cue{font-size:clamp(12px,1.59vw,14px);letter-spacing:-.02em}
+}
+@media(max-width:365px){
+#page#page #ckp .order .peek img{display:none}
+#page#page #ckp .order .peek span{white-space:nowrap;max-width:none}
+}
+#page#page #ckp .system-volume .song .song-body{grid-column:2/-1}
+#page#page #ckp .system-volume .volume{display:none!important}
+#page#page #ckp a.buy,
+#page#page #ckp a.buy:hover{display:inline-block;align-content:center;color:#fffdf9;text-decoration:none;text-align:center}
+#page#page #ckp em,
+#page#page #ckp .hint,
+#page#page #ckp[lang] i{font-style:normal!important}
+#page#page #ckp .intro em{font-weight:inherit}
+#page#page #ckp p,
+#page#page #ckp blockquote,
+#page#page #ckp h1,
+#page#page #ckp h2,
+#page#page #ckp h3,
+#page#page #ckp summary{line-break:strict;overflow-wrap:anywhere;word-break:normal;text-wrap:pretty}
+#page#page #ckp .big img[src$="/tab-reverb-fx.webp"]{object-fit:cover;object-position:right center;aspect-ratio:1096/904}
+#page#page #ckp .zoom img[src$="/tab-reverb-fx.webp"]{aspect-ratio:1096/904;object-fit:cover;object-position:right center}
+/* Where the page sits in our site: below the menu, as the frame did. */
+#page#page #ckp{padding-top:calc(var(--ck-hh,97px) - 16px)}
+/* While the page's player is showing, leave room under our footer so it never covers the last line. */
+#page:has(#ckp ck-body:is(.docked,.has-dock)) #colophon,#page:has(#ckp .dock:not([hidden]):not([inert])) #colophon{padding-bottom:104px!important}
+</style>
+<ck-page id="ckp" lang="zh-CN"><ck-body class="chip"><ck-main id="top">
+<section class="opening" aria-labelledby="title">
+<div class="wrap hero">
+<div class="pitch"><h1 id="title"><img alt="Chip-Osc" src="https://clayburton.github.io/demosc/chip-osc-p03/assets/name-940.webp" srcset="https://clayburton.github.io/demosc/chip-osc-p03/assets/name-550.webp 550w, https://clayburton.github.io/demosc/chip-osc-p03/assets/name-940.webp 940w" sizes="(max-width:760px) min(68vw,320px), min(37vw,465px)" width="940" height="166"></h1><p class="intro">数字混合合成器，内含 20 种⁠波⁠形，<em>从 8-bit 到诡异。</em></p></div>
+<div class="stage"><canvas aria-hidden="true" class="circuit"></canvas><button type="button" class="art" aria-label="播放 Chip Girl" data-take="0" title="播放 Chip Girl"><img src="https://clayburton.github.io/demosc/chip-osc-p03/assets/chip-960.webp" srcset="https://clayburton.github.io/demosc/chip-osc-p03/assets/chip-400.webp 400w, https://clayburton.github.io/demosc/chip-osc-p03/assets/chip-640.webp 640w, https://clayburton.github.io/demosc/chip-osc-p03/assets/chip-960.webp 960w" sizes="(max-width:760px) min(50vw,240px), (max-width:1010px) 245px, clamp(305px,24vw,365px)" alt="" width="960" height="918" fetchpriority="high" draggable="false"></button></div>
+<div class="order"><p class="spec">81 个预置 <i></i> <a href="#details">免费的 Kontakt Player</a> <i></i> Mac 和 Windows</p><div class="row"><a class="buy no-prefetch" href="https://clayandkelsy.com/checkout/?add-to-cart=1817"><span>[</span> 以 29 美元购买 Chip-Osc <span>]</span></a><a class="peek" href="#inside"><img src="https://clayburton.github.io/demosc/chip-osc-p03/assets/tab-stepped-sequencer.webp" width="1100" height="904" alt=""><span>看看内部</span></a></div><div class="offers"><a class="trial" href="https://clayandkelsy.com/zh/dem-osc/">免费体验 DEM-Osc</a><i></i><a class="bundle" href="#bundle">五款全收 99 美元</a></div></div>
+<div class="song" style="--cue:27.02%"><button type="button" class="main-play" data-take="0" aria-label="播放 Chip Girl"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span></button>
+<div class="song-body"><div class="song-line"><button type="button" class="song-link" data-take="0">Chip Girl</button><span class="time">0:00 / 1:02</span></div>
+<label class="seek"><span class="bars"><svg viewBox="0 0 824 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-0"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-0)" d="M2 11.24v13.52M6 13.96v8.08M10 14.76v6.48M14 14.60v6.80M18 14.12v7.76M22 14.12v7.76M26 9.64v16.72M30 12.68v10.64M34 13.64v8.72M38 11.88v12.24M42 12.04v11.92M46 14.44v7.12M50 15.08v5.84M54 10.60v14.80M58 13.80v8.40M62 15.08v5.84M66 15.24v5.52M70 16.20v3.60M74 16.36v3.28M78 16.36v3.28M82 10.60v14.80M86 13.48v9.04M90 14.92v6.16M94 13.32v9.36M98 13.32v9.36M102 14.76v6.48M106 15.08v5.84M110 11.88v12.24M114 12.84v10.32M118 14.44v7.12M122 14.76v6.48M126 14.28v7.44M130 15.08v5.84M134 14.92v6.16M138 10.12v15.76M142 13.48v9.04M146 13.96v8.08M150 12.68v10.64M154 12.84v10.32M158 14.44v7.12M162 15.72v4.56M166 11.08v13.84M170 13.16v9.68M174 14.44v7.12M178 15.24v5.52M182 15.24v5.52M186 14.60v6.80M190 14.12v7.76M194 14.28v7.44M198 9.96v16.08M202 13.48v9.04M206 14.92v6.16M210 15.88v4.24M214 16.04v3.92M218 16.52v2.96M222 9.16v17.68M226 1.00v34.00M230 2.76v30.48M234 2.60v30.80M238 4.84v26.32M242 5.00v26.00M246 5.16v25.68M250 6.92v22.16M254 8.52v18.96M258 9.96v16.08M262 10.76v14.48M266 10.76v14.48M270 10.76v14.48M274 10.76v14.48M278 9.32v17.36M282 4.36v27.28M286 2.92v30.16M290 6.12v23.76M294 5.80v24.40M298 7.08v21.84M302 5.00v26.00M306 5.80v24.40M310 6.60v22.80M314 9.00v18.00M318 9.32v17.36M322 9.32v17.36M326 9.16v17.68M330 9.32v17.36M334 9.16v17.68M338 9.16v17.68M342 13.80v8.40M346 14.44v7.12M350 8.68v18.64M354 7.56v20.88M358 7.88v20.24M362 8.20v19.60M366 6.60v22.80M370 6.12v23.76M374 10.60v14.80M378 9.32v17.36M382 10.44v15.12M386 7.40v21.20M390 5.00v26.00M394 6.44v23.12M398 6.44v23.12M402 9.00v18.00M406 6.92v22.16M410 9.64v16.72M414 6.60v22.80M418 6.92v22.16M422 6.60v22.80M426 5.96v24.08M430 10.28v15.44M434 9.00v18.00M438 10.28v15.44M442 6.76v22.48M446 7.40v21.20M450 5.64v24.72M454 8.20v19.60M458 8.84v18.32M462 8.20v19.60M466 9.16v17.68M470 9.16v17.68M474 7.72v20.56M478 7.88v20.24M482 6.12v23.76M486 9.00v18.00M490 8.84v18.32M494 9.32v17.36M498 5.96v24.08M502 5.48v25.04M506 7.24v21.52M510 6.12v23.76M514 11.08v13.84M518 8.68v18.64M522 9.96v16.08M526 6.28v23.44M530 6.60v22.80M534 6.60v22.80M538 6.44v23.12M542 7.56v20.88M546 7.56v20.88M550 8.36v19.28M554 6.44v23.12M558 6.44v23.12M562 5.32v25.36M566 9.00v18.00M570 11.40v13.20M574 7.24v21.52M578 9.48v17.04M582 9.64v16.72M586 6.44v23.12M590 6.92v22.16M594 8.52v18.96M598 10.12v15.76M602 7.72v20.56M606 8.68v18.64M610 6.44v23.12M614 6.28v23.44M618 5.48v25.04M622 6.92v22.16M626 8.68v18.64M630 7.40v21.20M634 9.32v17.36M638 5.96v24.08M642 7.56v20.88M646 5.32v25.36M650 7.40v21.20M654 10.60v14.80M658 7.40v21.20M662 9.00v18.00M666 6.12v23.76M670 6.60v22.80M674 6.12v23.76M678 7.24v21.52M682 9.48v17.04M686 8.20v19.60M690 8.84v18.32M694 10.28v15.44M698 6.76v22.48M702 6.28v23.44M706 8.36v19.28M710 10.44v15.12M714 7.40v21.20M718 8.20v19.60M722 6.44v23.12M726 5.96v24.08M730 5.64v24.72M734 8.52v18.96M738 10.60v14.80M742 7.88v20.24M746 8.52v18.96M750 6.44v23.12M754 6.28v23.44M758 5.96v24.08M762 7.08v21.84M766 9.00v18.00M770 7.08v21.84M774 7.40v21.20M778 6.28v23.44M782 5.00v26.00M786 6.92v22.16M790 9.32v17.36M794 10.12v15.76M798 11.24v13.52M802 12.36v11.28M806 12.04v11.92M810 14.12v7.76M814 16.84v2.32M818 17.00v2.00M822 17.00v2.00"/></svg></span><input aria-label="调整 Chip Girl 的播放位置" type="range" min="0" max="1000" value="0"></label></div>
+<label class="volume"><svg class="i-sound" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4zM16 9a5 5 0 0 1 0 6M19 6a9.5 9.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><input type="range" min="0" max="100" value="35" aria-label="音量"></label><div class="byline"><p>键盘、贝斯和主音都来自 Chip-Osc。</p><button type="button" class="cue" data-time="16.65">跳过前奏</button></div></div>
+</div></section>
+<section id="hear" class="wrap listen" aria-label="录音示例">
+<div class="line-head"><h2>单独听听 Chip-Osc</h2><button type="button" class="sequence" aria-pressed="false"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><b>四段连播</b></button></div>
+<div class="clips"><div class="clip"><button type="button" class="listen-clip" data-take="1"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span class="caption"><strong>拨弦</strong> <small>Chip-Monk</small></span></button><label class="scrub"><span class="bars"><svg viewBox="0 0 300 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-1"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-1)" d="M2 17.00v2.00M6 17.00v2.00M10 9.16v17.68M14 9.32v17.36M18 11.56v12.88M22 1.00v34.00M26 10.44v15.12M30 1.48v33.04M34 8.52v18.96M38 6.12v23.76M42 6.60v22.80M46 10.44v15.12M50 2.60v30.80M54 11.24v13.52M58 13.16v9.68M62 14.28v7.44M66 15.40v5.20M70 15.72v4.56M74 16.20v3.60M78 16.52v2.96M82 16.68v2.64M86 16.84v2.32M90 16.84v2.32M94 17.00v2.00M98 17.00v2.00M102 17.00v2.00M106 17.00v2.00M110 17.00v2.00M114 17.00v2.00M118 17.00v2.00M122 17.00v2.00M126 17.00v2.00M130 17.00v2.00M134 17.00v2.00M138 17.00v2.00M142 17.00v2.00M146 17.00v2.00M150 17.00v2.00M154 17.00v2.00M158 17.00v2.00M162 17.00v2.00M166 17.00v2.00M170 17.00v2.00M174 17.00v2.00M178 17.00v2.00M182 17.00v2.00M186 17.00v2.00M190 17.00v2.00M194 17.00v2.00M198 17.00v2.00M202 17.00v2.00M206 17.00v2.00M210 17.00v2.00M214 17.00v2.00M218 17.00v2.00M222 17.00v2.00M226 17.00v2.00M230 17.00v2.00M234 17.00v2.00M238 17.00v2.00M242 17.00v2.00M246 17.00v2.00M250 17.00v2.00M254 17.00v2.00M258 17.00v2.00M262 17.00v2.00M266 17.00v2.00M270 17.00v2.00M274 17.00v2.00M278 17.00v2.00M282 17.00v2.00M286 17.00v2.00M290 17.00v2.00M294 17.00v2.00M298 17.00v2.00"/></svg></span><input type="range" min="0" max="1000" value="0" aria-label="调整 Chip-Monk 的播放位置"></label></div><div class="clip"><button type="button" class="listen-clip" data-take="2"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span class="caption"><strong>主音</strong> <small>Game Over</small></span></button><label class="scrub"><span class="bars"><svg viewBox="0 0 300 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-2"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-2)" d="M2 17.00v2.00M6 17.00v2.00M10 4.04v27.92M14 1.00v34.00M18 4.20v27.60M22 5.00v26.00M26 5.48v25.04M30 5.96v24.08M34 5.96v24.08M38 5.96v24.08M42 5.96v24.08M46 5.96v24.08M50 5.96v24.08M54 6.12v23.76M58 6.12v23.76M62 5.96v24.08M66 5.96v24.08M70 6.12v23.76M74 5.96v24.08M78 5.96v24.08M82 6.28v23.44M86 5.96v24.08M90 7.88v20.24M94 8.20v19.60M98 8.84v18.32M102 9.00v18.00M106 1.16v33.68M110 4.04v27.92M114 4.36v27.28M118 5.16v25.68M122 5.80v24.40M126 7.24v21.52M130 14.92v6.16M134 16.84v2.32M138 13.00v10.00M142 1.96v32.08M146 1.64v32.72M150 4.68v26.64M154 4.84v26.32M158 9.80v16.40M162 15.08v5.84M166 16.84v2.32M170 16.68v2.64M174 16.84v2.32M178 4.20v27.60M182 1.48v33.04M186 5.32v25.36M190 4.36v27.28M194 7.40v21.20M198 15.40v5.20M202 16.52v2.96M206 16.68v2.64M210 16.68v2.64M214 16.84v2.32M218 16.84v2.32M222 16.84v2.32M226 16.84v2.32M230 17.00v2.00M234 17.00v2.00M238 16.84v2.32M242 17.00v2.00M246 16.84v2.32M250 17.00v2.00M254 17.00v2.00M258 17.00v2.00M262 17.00v2.00M266 17.00v2.00M270 17.00v2.00M274 17.00v2.00M278 17.00v2.00M282 17.00v2.00M286 17.00v2.00M290 17.00v2.00M294 17.00v2.00M298 17.00v2.00"/></svg></span><input type="range" min="0" max="1000" value="0" aria-label="调整 Game Over 的播放位置"></label></div><div class="clip"><button type="button" class="listen-clip" data-take="3"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span class="caption"><strong>贝斯</strong> <small>Hot Sub</small></span></button><label class="scrub"><span class="bars"><svg viewBox="0 0 300 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-3"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-3)" d="M2 17.00v2.00M6 9.80v16.40M10 3.40v29.20M14 7.40v21.20M18 10.12v15.76M22 12.84v10.32M26 13.96v8.08M30 15.40v5.20M34 16.52v2.96M38 16.68v2.64M42 13.00v10.00M46 2.76v30.48M50 7.56v20.88M54 8.36v19.28M58 10.76v14.48M62 13.32v9.36M66 14.92v6.16M70 4.52v26.96M74 3.24v29.52M78 9.16v17.68M82 1.64v32.72M86 3.72v28.56M90 7.88v20.24M94 11.88v12.24M98 12.68v10.64M102 15.08v5.84M106 15.88v4.24M110 16.20v3.60M114 16.52v2.96M118 9.32v17.36M122 3.24v29.52M126 7.56v20.88M130 10.12v15.76M134 12.52v10.96M138 14.28v7.44M142 15.40v5.20M146 16.04v3.92M150 16.52v2.96M154 16.04v3.92M158 1.00v34.00M162 5.32v25.36M166 8.84v18.32M170 11.24v13.52M174 13.00v10.00M178 14.28v7.44M182 15.72v4.56M186 16.36v3.28M190 16.68v2.64M194 3.56v28.88M198 3.40v29.20M202 7.88v20.24M206 9.96v16.08M210 12.36v11.28M214 13.80v8.40M218 15.08v5.84M222 16.20v3.60M226 16.52v2.96M230 16.52v2.96M234 16.52v2.96M238 16.52v2.96M242 16.52v2.96M246 16.52v2.96M250 16.84v2.32M254 16.84v2.32M258 16.84v2.32M262 16.84v2.32M266 16.84v2.32M270 16.84v2.32M274 16.84v2.32M278 16.84v2.32M282 16.84v2.32M286 17.00v2.00M290 17.00v2.00M294 17.00v2.00M298 17.00v2.00"/></svg></span><input type="range" min="0" max="1000" value="0" aria-label="调整 Hot Sub 的播放位置"></label></div><div class="clip"><button type="button" class="listen-clip" data-take="4"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span class="caption"><strong>铺底</strong> <small>Photosynthesis</small></span></button><label class="scrub"><span class="bars"><svg viewBox="0 0 300 36" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="ink-4"><stop stop-color="var(--accent)"/><stop stop-color="currentColor"/></linearGradient></defs><path stroke-width="2" stroke-linecap="round" stroke="url(#ink-4)" d="M2 17.00v2.00M6 12.68v10.64M10 2.92v30.16M14 5.00v26.00M18 6.28v23.44M22 5.80v24.40M26 10.12v15.76M30 10.76v14.48M34 8.36v19.28M38 4.68v26.64M42 1.00v34.00M46 1.48v33.04M50 3.72v28.56M54 5.64v24.72M58 3.24v29.52M62 1.48v33.04M66 1.64v32.72M70 4.52v26.96M74 6.60v22.80M78 7.88v20.24M82 9.32v17.36M86 10.44v15.12M90 10.12v15.76M94 9.48v17.04M98 8.52v18.96M102 9.32v17.36M106 9.80v16.40M110 10.92v14.16M114 12.52v10.96M118 12.36v11.28M122 12.84v10.32M126 13.64v8.72M130 13.80v8.40M134 14.12v7.76M138 14.28v7.44M142 14.44v7.12M146 14.76v6.48M150 15.40v5.20M154 15.56v4.88M158 15.24v5.52M162 15.24v5.52M166 15.24v5.52M170 15.56v4.88M174 15.88v4.24M178 16.04v3.92M182 16.04v3.92M186 15.88v4.24M190 16.04v3.92M194 16.20v3.60M198 16.36v3.28M202 16.36v3.28M206 16.36v3.28M210 16.36v3.28M214 16.36v3.28M218 16.36v3.28M222 16.52v2.96M226 16.52v2.96M230 16.36v3.28M234 16.36v3.28M238 16.36v3.28M242 16.52v2.96M246 16.52v2.96M250 16.52v2.96M254 16.68v2.64M258 16.36v3.28M262 16.36v3.28M266 16.52v2.96M270 16.68v2.64M274 16.68v2.64M278 16.68v2.64M282 16.84v2.32M286 16.84v2.32M290 16.68v2.64M294 16.84v2.32M298 16.84v2.32"/></svg></span><input type="range" min="0" max="1000" value="0" aria-label="调整 Photosynthesis 的播放位置"></label></div></div>
+</section>
+<section class="tour" id="inside"><div class="wrap guide">
+<h2>走进 Chip-Osc</h2>
+<div class="screen"><div class="photo"><button type="button" class="big" aria-label="放大 Chip-Osc"><img alt="Chip-Osc，步进音序器" width="1100" height="904" src="https://clayburton.github.io/demosc/chip-osc-p03/assets/tab-stepped-sequencer.webp" loading="lazy" decoding="async"></button>
+<div class="areas"><button type="button" tabindex="-1" data-area="0" title="三个振荡器" aria-label="三个振荡器"></button><button type="button" tabindex="-1" data-area="1" title="混响和效果" aria-label="混响和效果"></button><button type="button" tabindex="-1" data-area="2" title="滤波器和调制轮" aria-label="滤波器和调制轮"></button><button type="button" tabindex="-1" data-area="3" title="步进音序器" aria-label="步进音序器"></button><button type="button" tabindex="-1" data-area="4" title="颤音和滑音" aria-label="颤音和滑音"></button></div></div>
+<div class="screen-links"><button type="button" class="expand"><svg class="i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7M3 14v7h7m11-18-7 7M3 21l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 放大</button><a target="_blank" rel="noopener" class="film" href="https://www.youtube.com/watch?v=RGn8CFdfMDE"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg> 在 YouTube 上观看</a></div></div>
+<div class="tools" role="group" aria-label="界面视图"><button type="button" data-view="0" aria-pressed="false">Osc</button><button type="button" data-view="1" aria-pressed="false">FX</button><button type="button" data-view="2" aria-pressed="false">滤波器</button><button type="button" data-view="3" aria-pressed="true">步进</button><button type="button" data-view="4" aria-pressed="false">滑音</button></div>
+<div class="parts"><div class="part"><h3><button type="button" data-part="0" data-screen="tab-env-cut.webp" aria-controls="info-0" aria-expanded="false">三个振荡器</button></h3><div id="info-0" hidden><p>从 20 种数字波形中最多叠加三种，每一种都能单独调整音高和声像。</p><p class="hint">试着把其中一侧的音高稍微调偏，再用立体声听一听。</p></div></div><div class="part"><h3><button type="button" data-part="1" data-screen="tab-reverb-fx.webp" aria-controls="info-1" aria-expanded="false">混响和效果</button></h3><div id="info-1" hidden><p>我们录制了 15 个混响和 15 个 Eurorack 效果，可以各选一个同时使用。</p><p class="hint">试着调高 Pre-Del，在混响进来之前留一点空间。</p></div></div><div class="part"><h3><button type="button" data-part="2" data-screen="tab-c-lfo.webp" aria-controls="info-2" aria-expanded="false">滤波器和调制轮</button></h3><div id="info-2" hidden><p>设定滤波器 LFO 的速度和形状。把多个控件分配给调制轮，就能一起推动。</p><p class="hint">试着让滤波器和混响一起动起来。</p></div></div><div class="part"><h3><button type="button" data-part="3" data-screen="tab-stepped-sequencer.webp" aria-controls="info-3" aria-expanded="true">步进音序器</button></h3><div id="info-3" ><p>每弹一个音，音序器就前进一步。每一步都可以选不同的波形。</p><p class="hint">把 Reset 设为 Never，然后把同一个音弹六次。</p></div></div><div class="part"><h3><button type="button" data-part="4" data-screen="tab-vib-misc.webp" aria-controls="info-4" aria-expanded="false">颤音和滑音</button></h3><div id="info-4" hidden><p>设定颤音淡入需要多长时间。滑音可以用在单条旋律上，也可以用在整个和弦上。</p><p class="hint">加一点 Pitch Slop，让三个振荡器的音高慢慢错开。</p></div></div></div>
+</div></section>
+<section class="quotes" id="reviews" aria-label="评测"><div class="wrap quote-inner"><div aria-live="polite" class="say"><figure ><blockquote>“CKI 的合成器绝对是我这十年里淘到的宝贝。”</blockquote><figcaption>Sean Tobin <span>已验证买家，Chip-Osc</span></figcaption></figure><figure hidden><blockquote>“图形和设计都是顶级的。预置音色作为探索声音的起点，真的很有用。”</blockquote><figcaption>CarloAlberto Villani Rigo <span>已验证买家，Osc Collection</span></figcaption></figure><figure hidden><blockquote>“这些大概是我现在在 Kontakt 里最喜欢的合成器了。”</blockquote><figcaption>AreDoubleYou <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=WSYkeU5QOYc">Osc Collection 评测</a></figcaption></figure></div><div class="browse"><button type="button" data-review="-1" aria-label="上一条评价"><svg class="i-prev" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-review="1" aria-label="下一条评价"><svg class="i-next" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></section>
+<section class="wrap closing" id="buy"><div class="decision"><h2>获取 Chip-Osc</h2><p>20 种波形、30 个卷⁠积⁠空⁠间、81 个预⁠置⁠音⁠色。</p><button type="button" class="recall" data-take="0"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span><span>播放 Chip Girl</span></button><div class="row"><a class="buy no-prefetch" href="https://clayandkelsy.com/checkout/?add-to-cart=1817"><span>[</span> 以 29 美元购买 Chip-Osc <span>]</span></a><a class="trial" href="https://clayandkelsy.com/zh/dem-osc/">免⁠费⁠体⁠验 DEM-⁠Osc</a></div>
+<div class="people"><div><img src="https://clayburton.github.io/demosc/chip-osc-p03/assets/clay.webp" alt="Clay Burton" width="520" height="520" loading="lazy"><img src="https://clayburton.github.io/demosc/chip-osc-p03/assets/kelsy.webp" alt="Kelsy Burton" width="520" height="520" loading="lazy"></div><p><a href="https://clayandkelsy.com/zh/aboutus/">Clay & Kelsy</a> <br>从 2021 年开始制作乐器。</p></div></div>
+<div class="answers" id="details"><h2>你需要什么</h2><p>有了<a target="_blank" rel="noopener" href="https://www.native-instruments.com/products/kontakt-player">免费的 Kontakt Player</a>，Chip-⁠Osc 就能在 Mac 和 Windows 上运行，不需要付⁠费⁠版 Kontakt。</p><details><summary>如何安装和更新</summary><p>我们会通过邮件把序列号发给你。在 Native Access 中添加后，就能下载 Chip-⁠Osc 并获取更新。<a href="https://clayandkelsy.com/zh/install-guide-faq/">安装指南</a></p></details><details><summary>Chip-Osc 的兼容性</summary><p>Chip-⁠Osc 支持 NKS，可用于 Maschine 和 Komplete Kontrol，也可以在 Kontakt Player 7 或更高版本中使用。</p></details><details><summary>免费版包含什么</summary><p>我们从五款合成器里各取一个振荡器，做成了 DEM-⁠Osc。25 个预置音色全部永久归你。<a href="https://clayandkelsy.com/zh/dem-osc/">获取 DEM-⁠Osc</a></p></details><details><summary>帮助和退款</summary><p>收到序列号后无法退款。请查看<a href="https://clayandkelsy.com/refund_returns/">退款政策</a>，或<a href="https://clayandkelsy.com/zh/contact-us/">联系我们</a>。</p></details></div></section>
+<section class="family" id="bundle"><div class="wrap family-inner"><div><h2><a href="https://clayandkelsy.com/zh/osc-collection/">Osc Collection</a></h2><p>五款全收 99 美元，省 46 美元。</p></div><nav aria-label="五款乐器"><a href="https://clayandkelsy.com/zh/pro-osc/"><img alt="" width="100" height="74" src="https://clayburton.github.io/demosc/chip-osc-p03/assets/family-pro.webp" loading="lazy">Pro-Osc</a><a href="#top"><img alt="" width="100" height="74" src="https://clayburton.github.io/demosc/chip-osc-p03/assets/family-chip.webp" loading="lazy">Chip-Osc</a><a href="https://clayandkelsy.com/zh/jx-osc/"><img alt="" width="100" height="74" src="https://clayburton.github.io/demosc/chip-osc-p03/assets/family-jx.webp" loading="lazy">JX-Osc</a><a href="https://clayandkelsy.com/zh/digi-osc/"><img alt="" width="100" height="74" src="https://clayburton.github.io/demosc/chip-osc-p03/assets/family-digi.webp" loading="lazy">Digi-Osc</a><a href="https://clayandkelsy.com/zh/moo-osc/"><img alt="" width="100" height="74" src="https://clayburton.github.io/demosc/chip-osc-p03/assets/family-moo.webp" loading="lazy">Moo-Osc</a></nav></div></section>
+</ck-main>
+<audio preload="none"></audio><div class="sr" role="status"></div>
+<aside class="dock" aria-label="音频播放器" hidden><button type="button" class="toggle" aria-label="暂停"><span class="round"><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.3q0-1.2 1.1-.6l15 8.6q1 .7 0 1.4l-15 8.6q-1.1.6-1.1-.6z" fill="currentColor"/></svg><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor"/></svg></span></button><div class="song-body"><div class="song-line"><strong></strong><span class="time"></span></div><label class="seek"><input aria-label="调整播放位置" type="range" min="0" max="1000" value="0"></label></div><label class="volume"><svg class="i-sound" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4zM16 9a5 5 0 0 1 0 6M19 6a9.5 9.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><input type="range" min="0" max="100" value="35" aria-label="音量"></label><button type="button" class="stop" aria-label="停止并关闭播放器"><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></aside>
+
+<dialog class="zoom" aria-label="放大的界面"><button type="button" aria-label="关闭"><svg class="i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div tabindex="0" role="region" aria-label="界面特写"><img alt=""></div></dialog></ck-body></ck-page>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Product","SoftwareApplication"],"name":"Chip-Osc","applicationCategory":"MultimediaApplication","operatingSystem":"macOS, Windows","description":"Kontakt 数字混合合成器：从 8-bit 芯片音乐到黑暗的电影音色。81 个手工制作的预置音色，20 种波形，30 个卷积空间，完整支持 NKS。","url":"https://clayandkelsy.com/zh/chip-osc/","image":"https://clayandkelsy.com/wp-content/uploads/2023/07/ChipButton-1_0.jpg","softwareRequirements":"Runs in the free Kontakt Player, version 7 or newer (install via Native Access)","offers":{"@type":"Offer","price":"29.00","priceCurrency":"USD","url":"https://clayandkelsy.com/zh/chip-osc/","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"USD"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":0,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":0,"unitCode":"DAY"}}}},"publisher":{"@type":"Organization","name":"Clay and Kelsy Instruments","url":"https://clayandkelsy.com/zh/"},"sku":"1817","brand":{"@type":"Brand","name":"Clay and Kelsy Instruments"}}</script>
+<script src="https://clayburton.github.io/demosc/inpage-01/chip-osc-zh.js?v=b49cbd08" defer></script>

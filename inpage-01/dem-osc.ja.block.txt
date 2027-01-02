@@ -1,0 +1,766 @@
+<!-- dem-osc (ja), built by Wordpress-ing/inpage/build.py from demosc/dem-osc-p06. Edit there, never here. -->
+<link rel="preload" as="image" fetchpriority="high" href="https://clayburton.github.io/demosc/dem-osc-p06/assets/tape-small.webp" media="(max-width: 760px)"><link rel="preload" as="image" fetchpriority="high" href="https://clayburton.github.io/demosc/dem-osc-p06/assets/ck-tape-body.webp" media="(min-width: 761px)"><link rel="preload" as="font" type="font/woff2" href="https://clayburton.github.io/demosc/dem-osc-p06/assets/courier-prime-normal-700-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="https://clayburton.github.io/demosc/dem-osc-p06/assets/eb-garamond-normal-500-latin.woff2" crossorigin>
+<style>
+/* Inside our box the theme's own styles are switched off, so the page below looks as it was drawn. */
+#page#page #ckp,#page#page ck-body,#page#page ck-main{display:block}
+#page#page #ckp{position:relative;width:auto;max-width:none;margin:0;padding:0;text-align:start;text-transform:none;letter-spacing:normal;word-spacing:normal;font-style:normal;font-variant:normal;text-indent:0;text-shadow:none;white-space:normal}
+#page#page #ckp :where(:not(svg,svg *,img,video,source,track,ck-body,ck-main)){all:revert}
+#page#page #ckp :where(img,video){max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;filter:none;opacity:1;vertical-align:baseline;display:inline-block}
+#page#page #ckp :where(:not(svg,svg *))::before,#page#page #ckp :where(:not(svg,svg *))::after{all:revert}
+@font-face{font-family:'CKP Mono';font-display:swap;src:url(https://clayburton.github.io/demosc/dem-osc-p06/assets/courier-prime-normal-400-latin.woff2)}
+@font-face{font-family:'CKP Mono';font-weight:700;font-display:swap;src:url(https://clayburton.github.io/demosc/dem-osc-p06/assets/courier-prime-normal-700-latin.woff2)}
+@font-face{font-family:'CKP Serif';font-weight:500;font-display:swap;src:url(https://clayburton.github.io/demosc/dem-osc-p06/assets/eb-garamond-normal-500-latin.woff2)}
+@font-face{font-family:'CKP Serif';font-style:italic;font-display:swap;src:url(https://clayburton.github.io/demosc/dem-osc-p06/assets/eb-garamond-italic-400-latin.woff2)}
+@font-face{font-family:'CKP Sans';font-weight:400 500;font-display:swap;src:url(https://clayburton.github.io/demosc/dem-osc-p06/assets/dm-6.woff)}
+@font-face{font-family:'CKP Sans';font-weight:600 700;font-display:swap;src:url(https://clayburton.github.io/demosc/dem-osc-p06/assets/dm-4.woff)}
+#page#page #ckp:not(.ckn){--ink:#271d2c;--wine:#922451;--dark:#413744;--cream:#fffdf8;--line:#dacfd2;--sun:#ffda1b;--mono:'CKP Mono','Courier New',monospace;--sans:'CKP Sans',system-ui,sans-serif;--serif:'CKP Serif',Georgia,serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+#page#page #ckp *,
+#page#page #ckp *::before,
+#page#page #ckp *::after{box-sizing:border-box}
+#page#page #ckp ck-body,
+#page#page #ckp p,
+#page#page #ckp h1,
+#page#page #ckp h2,
+#page#page #ckp h3,
+#page#page #ckp figure,
+#page#page #ckp button,
+#page#page #ckp dialog{margin:0}
+#page#page #ckp ck-body{font:16px/1.45 var(--sans)}
+#page#page #ckp input,
+#page#page #ckp button,
+#page#page #ckp a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#page#page #ckp button{appearance:none;border:0;padding:0;background:none}
+#page#page #ckp a,
+#page#page #ckp .plain{text-underline-offset:.19em;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#955575}
+#page#page #ckp .plain{font-weight:600;min-height:29px}
+#page#page #ckp a:hover,
+#page#page #ckp .plain:hover{color:var(--wine);text-decoration-color:currentColor}
+#page#page #ckp img,
+#page#page #ckp svg{display:block;max-width:100%;height:auto}
+#page#page #ckp .ico{width:22px;height:22px;fill:currentColor;flex-shrink:0}
+#page#page #ckp :focus-visible{outline:3px solid #852654;outline-offset:4px}
+#page#page #ckp [hidden],
+#page#page #ckp .pause,
+#page#page #ckp .stop,
+#page#page #ckp .muted,
+#page#page #ckp .on .play,
+#page#page #ckp .silent .volume,
+#page#page #ckp .sequencing .play{display:none!important}
+#page#page #ckp .on .pause,
+#page#page #ckp .silent .muted,
+#page#page #ckp .sequencing .stop{display:block!important}
+#page#page #ckp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#page#page #ckp .space{flex:1}
+#page#page #ckp .wrap{width:min(85%,1210px);margin-inline:auto}
+#page#page #ckp h2{font:700 clamp(33px,3.03vw,47px)/1.07 var(--mono);letter-spacing:-.057em;text-wrap:balance}
+#page#page #ckp .serif{font:500 clamp(23px,1.92vw,30px)/1.19 var(--serif);letter-spacing:-.012em;text-wrap:pretty}
+#page#page #ckp ck-main{overflow:clip}
+#page#page #ckp .cover{position:relative;isolation:isolate;overflow:clip;background:radial-gradient(ellipse 50% 110% at 16% 0%,#fff8cfaa,transparent),radial-gradient(ellipse 53% 83% at 78% 68%,#ffd4c5a8,transparent),linear-gradient(116deg,#fff1d0 4%,#ffe3d4 37%,#ffd6e6 67%,#e8dafa 100%)}
+#page#page #ckp .ribbon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#page#page #ckp .hero{display:grid;position:relative;grid-template-columns:46% 54%;grid-template-rows:1fr auto;align-items:center;min-height:clamp(466px,36vw,551px);padding-block:clamp(41px,4.1vw,68px) clamp(35px,3.2vw,54px)}
+#page#page #ckp .title{grid-area:1/1;align-self:end;pointer-events:none}
+#page#page #ckp .title h1{width:min(92%,505px);margin:-1.4% 0 0 -3.4%}
+#page#page #ckp .title p{font:500 clamp(28px,2.44vw,38px)/1.1 var(--serif);letter-spacing:-.023em;max-width:27ch;margin-top:clamp(16px,1.45vw,23px);text-wrap:pretty}
+#page#page #ckp .title em{font-weight:400;white-space:nowrap}
+#page#page #ckp .order{grid-area:2/1;align-self:start;margin-top:clamp(25px,2.2vw,35px);position:relative;z-index:1}
+#page#page #ckp .chooser,
+#page#page #ckp .options,
+#page#page #ckp .cta-line,
+#page#page #ckp .strip,
+#page#page #ckp .subline p,
+#page#page #ckp .dock .wrap,
+#page#page #ckp .miniplay,
+#page#page #ckp .again,
+#page#page #ckp .authors,
+#page#page #ckp .home{display:flex;align-items:center}
+#page#page #ckp .chooser{gap:21px;font:600 16px/1.25 var(--sans);letter-spacing:-.02em}
+#page#page #ckp .options{gap:0;position:relative;isolation:isolate;border:1.5px solid #61455393;background:#fffdf975;border-radius:5px;min-height:43px;padding:3px}
+#page#page #ckp .options:before{content:'';position:absolute;z-index:-1;left:3px;top:3px;bottom:3px;width:calc(50% - 3px);background:var(--ink);border-radius:3px;opacity:0;transition:transform .25s ease,opacity .18s}
+#page#page #ckp [data-platform="win"] .options:before{transform:translateX(100%);opacity:1}
+#page#page #ckp [data-platform="mac"] .options:before{opacity:1}
+#page#page #ckp .options button{position:relative;min-height:36px;width:clamp(88px,6.85vw,105px);font:700 16px/1 var(--mono);padding:3px 3px 1px;letter-spacing:-.035em;transition:color .22s}
+#page#page #ckp .options button:before{content:'';position:absolute;inset:-4px 0}
+#page#page #ckp .options button[aria-pressed=true]{color:#fffdfa}
+#page#page #ckp .options button:hover:not([aria-pressed=true]){color:var(--wine)}
+#page#page #ckp .cta-line{gap:16px;margin-top:21px}
+#page#page #ckp .action{flex-shrink:0;background:var(--ink);color:white;box-shadow:5px 5px var(--sun);font:700 clamp(17px,1.36vw,21px)/1.15 var(--mono);letter-spacing:-.037em;padding:20px 22px 17px;text-align:center;transition:box-shadow .19s,transform .19s}
+#page#page #ckp .action span{color:#ffde24}
+#page#page #ckp .action b{font:inherit}
+@media(hover:hover){
+#page#page #ckp .action:hover{transform:translate(-2px,-2px);box-shadow:7px 7px var(--sun)}
+}
+#page#page #ckp .action:active{transform:translate(3px,3px);box-shadow:2px 2px var(--sun)}
+#page#page #ckp .subline{margin-top:14px;min-height:30px}
+#page#page #ckp .subline p{gap:11px;color:var(--dark);font-weight:500;font-size:clamp(15px,1.12vw,17px);min-height:30px}
+#page#page #ckp .subline span{opacity:.46}
+#page#page #ckp .subline .plain{color:#7e244e}
+#page#page #ckp .subline p.mail{display:none}
+#page#page #ckp .stage{grid-area:1/2/3/3;position:relative;align-self:stretch}
+#page#page #ckp .cassette{position:absolute;top:48%;left:51%;width:min(62%,404px);aspect-ratio:1;transform:translate(-50%,-50%);touch-action:pan-y;outline-offset:-8px}
+#page#page #ckp .deck{position:absolute;inset:0;transform:rotate(-6deg);display:block;pointer-events:none;isolation:isolate}
+#page#page #ckp .deck:before{content:'';position:absolute;inset:0;clip-path:polygon(1.8% 19%,4% 16%,81% 10.4%,85% 11%,93% 18%,96% 79%,92% 83%,15% 90%,10% 89%,6% 85%);background:#fffcf5bb;z-index:-1}
+#page#page #ckp .deck:after{content:'';position:absolute;z-index:-1;inset:0;clip-path:polygon(22% 14.7%,61% 12.6%,64% 14%,66% 19%,63% 23%,65% 25%,35% 30%,21% 30%,23% 26%,21% 24%,24% 19%);background:#fffdf8}
+#page#page #ckp .shell,
+#page#page #ckp .hub{position:absolute;display:block;user-select:none}
+#page#page #ckp .shell{width:100%;inset:0}
+#page#page #ckp .hub{transform:translate(-50%,-50%)}
+#page#page #ckp .hub.left{width:18.1666667%;left:24.83%;top:47.08%}
+#page#page #ckp .hub.right{width:18.6666667%;left:66.345%;top:44.155%}
+#page#page #ckp .switch{display:grid;place-items:center;position:absolute;top:53.5%;left:45.8%;width:14%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-4deg);color:var(--ink);transition:transform .24s,color .24s}
+#page#page #ckp .switch svg{width:76%;height:auto}
+#page#page #ckp .on .switch,
+#page#page #ckp .cassette:hover .switch{color:var(--wine);transform:translate(-50%,-50%) rotate(-4deg) scale(1.12)}
+#page#page #ckp .note{position:absolute;right:-1%;top:9%;transform:rotate(8deg);font:700 clamp(21px,1.8vw,29px)/1.1 'Bradley Hand','Segoe Print','CKP Mono',cursive;letter-spacing:-.043em;white-space:nowrap;min-height:44px;color:#69243f}
+#page#page #ckp .note svg{position:absolute;width:47%;right:40%;top:88%;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-13deg);transition:transform .3s}
+#page#page #ckp .note:hover svg{transform:translate(-5px,3px) rotate(-15deg)}
+@media(min-width:761px){
+#page#page #ckp .cover:has(.note:focus-visible) .switch{color:var(--wine)}
+}
+#page#page #ckp .audition{background:#fffdf9;position:relative;padding:clamp(26px,2.45vw,38px) 0 clamp(34px,3vw,48px)}
+#page#page #ckp .strip{gap:clamp(14px,2.1vw,31px);margin-bottom:23px}
+#page#page #ckp .strip h2{font-size:clamp(26px,2.28vw,35px)}
+#page#page #ckp .continuous{font:700 17px/1.16 var(--mono);letter-spacing:-.04em;color:var(--wine);min-height:44px;display:flex;align-items:center;gap:9px}
+#page#page #ckp .continuous .ico{border-radius:50%;width:25px;height:25px;padding:6px;background:var(--wine);color:white}
+#page#page #ckp .continuous:hover{text-decoration:underline;text-underline-offset:4px}
+#page#page #ckp div.volume{display:flex;gap:4px;align-items:center;--level:35%}
+#page#page #ckp div.volume button,
+#page#page #ckp .skip{display:grid;place-items:center;width:40px;height:44px}
+#page#page #ckp div.volume input{appearance:none;margin:0;height:40px;width:90px;background:linear-gradient(90deg,var(--ink) var(--level),#d4ced1 var(--level)) center/100% 3px no-repeat}
+#page#page #ckp input[type=range]{accent-color:var(--ink)}
+#page#page #ckp div.volume input::-webkit-slider-thumb{appearance:none;background:var(--ink);width:13px;height:13px;border-radius:50%;border:none}
+#page#page #ckp .playlist{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-inline:-1.74%}
+#page#page #ckp .cut{position:relative;min-width:0;display:grid;gap:9px;padding-inline:10.5%}
+#page#page #ckp .cut+.cut:before{content:'';position:absolute;width:1px;top:0;bottom:5px;left:0;background:#e2d8d2}
+#page#page #ckp .listen{display:flex;align-items:center;gap:clamp(10px,1vw,16px);text-align:left}
+#page#page #ckp .round{position:relative;flex-shrink:0;width:clamp(34px,2.7vw,43px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;transition:transform .2s,background .23s}
+#page#page #ckp .round svg{width:45%;height:auto}
+#page#page #ckp .play{margin-left:3%}
+#page#page #ckp .names{display:flex;flex-direction:column;gap:0}
+#page#page #ckp .names strong{font:700 clamp(17px,1.39vw,22px)/1.15 var(--mono);letter-spacing:-.046em}
+#page#page #ckp .names>span{font:400 clamp(13px,1.03vw,16px)/1.5 var(--sans);color:#534953;letter-spacing:-.01em;white-space:nowrap}
+#page#page #ckp .listen:hover .round,
+#page#page #ckp .listen.on .round,
+#page#page #ckp .miniplay:hover .round,
+#page#page #ckp .miniplay.on .round{background:var(--wine);transform:scale(1.08)}
+#page#page #ckp .listen.on .names strong{color:var(--wine)}
+#page#page #ckp .listen:active .round{transform:scale(.95)}
+#page#page #ckp .signal{position:relative;height:40px;--seek:0%;color:#8b7e8c}
+#page#page #ckp .signal>svg,
+#page#page #ckp .signal .ink,
+#page#page #ckp .signal input{position:absolute;inset:0;width:100%;height:100%;margin:0;touch-action:pan-y}
+#page#page #ckp .signal svg{height:85%;top:7%;width:100%}
+#page#page #ckp .signal .ink{color:var(--wine);clip-path:inset(0 calc(100% - var(--seek)) 0 0)}
+#page#page #ckp .signal .ink svg{position:absolute}
+#page#page #ckp .signal:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+#page#page #ckp .signal input{opacity:0}
+#page#page #ckp [data-take].selected .signal:after{content:'';width:2px;position:absolute;left:clamp(1px,var(--seek),calc(100% - 1px));transform:translateX(-50%);height:96%;top:2%;box-shadow:0 0 0 1px #fffdf7dd;background:var(--wine);pointer-events:none}
+#page#page #ckp #failed{color:var(--wine);margin-top:14px}
+#page#page #ckp .busy .round:after,
+#page#page #ckp .cassette.busy .switch:after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px dotted var(--wine)}
+#page#page #ckp .inside{background:linear-gradient(118deg,#f7eef8 1%,#ffeef2 60%,#fff1dd);padding:clamp(48px,5vw,85px) 0}
+#page#page #ckp .tour,
+#page#page #ckp .setup{display:grid;grid-template-columns:44% 49%;justify-content:space-between;align-items:center}
+#page#page #ckp .tour .serif{margin:20px 0 29px;max-width:34ch}
+#page#page #ckp .magnify,
+#page#page #ckp .dismiss{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fffdf8f5;color:var(--ink);position:absolute;top:17px;right:17px}
+#page#page #ckp .magnify{top:auto;bottom:14px;right:14px}
+#page#page #ckp details{border-top:1px solid #45334835}
+#page#page #ckp details:last-child{border-bottom:1px solid #45334835}
+#page#page #ckp summary{display:flex;align-items:center;justify-content:space-between;min-height:59px;cursor:pointer;font:700 clamp(18px,1.54vw,24px)/1.16 var(--mono);letter-spacing:-.04em;padding:14px 0 12px;list-style:none;gap:13px}
+#page#page #ckp summary::-webkit-details-marker{display:none}
+#page#page #ckp summary:after{content:'+';font-size:1.18em;line-height:1}
+#page#page #ckp details[open] summary:after{content:'−'}
+#page#page #ckp summary:hover,
+#page#page #ckp details[open] summary{color:var(--wine)}
+#page#page #ckp details p,
+#page#page #ckp .summary{font-size:clamp(16px,1.23vw,19px);line-height:1.47;color:#483e49;max-width:49ch;padding:0 22px 20px 0}
+#page#page #ckp details a{display:inline-block;min-height:24px}
+#page#page #ckp .setup{padding-block:clamp(52px,5.4vw,90px);align-items:start}
+#page#page #ckp .setup h2{font-size:clamp(31px,2.72vw,43px)}
+#page#page #ckp .setup .serif{margin:15px 0 25px}
+#page#page #ckp .summary{margin:22px 0 4px;padding:0}
+#page#page #ckp .download>.plain{color:var(--wine)}
+#page#page #ckp .answers h2{margin-bottom:22px}
+#page#page #ckp .answers summary{font:600 clamp(17px,1.32vw,21px)/1.25 var(--sans);letter-spacing:-.012em}
+#page#page #ckp .family{padding-block:38px 35px;background:linear-gradient(115deg,#fff3d3,#ffe6e7 64%,#f4e4fa)}
+#page#page #ckp .home{justify-content:space-between}
+#page#page #ckp .home h2{font-size:clamp(28px,2.4vw,37px)}
+#page#page #ckp .home a,
+#page#page #ckp .again{font-weight:600;min-height:32px;line-height:2}
+#page#page #ckp .family nav{display:flex;justify-content:space-between;margin-top:23px}
+#page#page #ckp .family nav a{width:18%;text-align:center;text-decoration:none;font:700 clamp(18px,1.48vw,24px)/1.2 var(--mono);letter-spacing:-.03em}
+#page#page #ckp .family nav img{width:100%;height:clamp(94px,9vw,132px);object-fit:contain;margin:0 auto 11px;transition:transform .33s cubic-bezier(.2,.8,.3,1)}
+#page#page #ckp .family nav a:hover img{transform:translateY(-7px) rotate(-4deg)}
+#page#page #ckp .family nav a:nth-child(2n):hover img{transform:translateY(-7px) rotate(4deg)}
+#page#page #ckp .authors{gap:21px;padding:35px 0 calc(110px + env(safe-area-inset-bottom))}
+#page#page #ckp .pair{display:flex}
+#page#page #ckp .pair img{border-radius:50%;width:54px;height:54px;border:2px solid var(--cream);object-fit:cover}
+#page#page #ckp .pair img+img{margin-left:-11px}
+#page#page #ckp .authors p{font-size:15px;color:var(--dark)}
+#page#page #ckp .authors p a{font-weight:600;display:inline-block;min-height:24px}
+#page#page #ckp .again{margin-left:auto;gap:8px}
+#page#page #ckp .again svg{transform:rotate(90deg);width:15px}
+#page#page #ckp .dock{position:fixed;z-index:8;bottom:0;left:0;right:0;transform:translateY(calc(100% + 25px));background:var(--cream);box-shadow:0 -6px 35px #54233814;border-top:1px solid var(--line);padding:9px 0 calc(10px + env(safe-area-inset-bottom));transition:transform .27s}
+#page#page #ckp .dock.up{transform:none}
+#page#page #ckp .dock .wrap{gap:14px}
+#page#page #ckp .dock .action{font-size:16px;padding:13px 17px 11px;min-height:44px;box-shadow:3px 3px var(--sun)}
+#page#page #ckp .miniplay{gap:12px;font:700 19px/1.15 var(--mono);letter-spacing:-.04em;min-height:45px}
+#page#page #ckp .change{min-height:44px;font-size:15px}
+#page#page #ckp dialog{position:fixed;border:0;width:min(535px,92vw);max-width:94vw;max-height:92dvh;margin:auto;background:var(--cream);border-radius:9px;color:inherit;padding:35px;box-shadow:0 21px 92px #25132e29;overscroll-behavior:contain}
+#page#page #ckp dialog::backdrop{background:#2516297a;backdrop-filter:blur(4px)}
+#page#page #ckp ck-body:has(dialog[open]){overflow:hidden}
+#page#page #ckp dialog h2{font-size:clamp(25px,3.8vw,32px);padding-right:42px}
+#page#page #ckp dialog .serif{margin:14px 0 20px;font-size:23px}
+#page#page #ckp .dismiss{z-index:2;right:12px;top:12px}
+#page#page #ckp .route{width:100%;display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;gap:7px 10px;padding-block:18px;border-top:1px solid var(--line)}
+#page#page #ckp .route strong{font:700 21px/1.15 var(--mono);letter-spacing:-.04em}
+#page#page #ckp .route b{font-size:15px}
+#page#page #ckp .route span,
+#page#page #ckp .route u{grid-column:1/-1;color:var(--dark)}
+#page#page #ckp .route u{font-weight:700;color:var(--wine);text-underline-offset:3px}
+#page#page #ckp .route:hover u{color:var(--ink)}
+#page#page #ckp .zoom{width:max-content;max-width:96vw;max-height:98dvh;padding:0;background:white}
+#page#page #ckp .zoom>div{max-width:96vw;max-height:87dvh;overflow:auto;overscroll-behavior:contain}
+#page#page #ckp .zoom img{width:auto;max-height:87dvh;max-width:96vw}
+#page#page #ckp .zoom.actual img{max-height:none;max-width:none;width:1899px}
+#page#page #ckp .zoom .scale{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:12px 16px;background:var(--ink);color:white;font-weight:600;min-width:166px}
+@media(min-width:1580px){
+#page#page #ckp .hero{padding-block:69px 60px}
+#page#page #ckp .cassette{width:427px}
+#page#page #ckp .note{right:-6%}
+}
+@media(max-width:1230px){
+#page#page #ckp .wrap{width:89%}
+#page#page #ckp .hero{min-height:455px}
+#page#page #ckp .playlist{margin-inline:-1.35%}
+#page#page #ckp .cut{padding-inline:8%}
+#page#page #ckp .listen{gap:9px}
+#page#page #ckp .note{right:-2%;top:10%}
+#page#page #ckp .title p{font-size:clamp(25px,2.5vw,30px)}
+#page#page #ckp .order{margin-top:22px}
+#page#page #ckp .authors{padding-top:25px}
+#page#page #ckp .tour,
+#page#page #ckp .setup{grid-template-columns:46% 49%}
+}
+@media(min-width:761px) and (max-width:1100px){
+#page#page #ckp .wrap{width:91%}
+#page#page #ckp .hero{grid-template-columns:47% 53%;min-height:420px;padding:36px 0 31px}
+#page#page #ckp .cassette{width:65%;left:52%}
+#page#page #ckp .title p{max-width:25ch}
+#page#page #ckp .note{top:3%;right:0;font-size:20px}
+#page#page #ckp .note svg{width:37%;right:39%;top:80%}
+#page#page #ckp .chooser{gap:13px;font-size:15px}
+#page#page #ckp .cta-line{margin-top:18px}
+#page#page #ckp .subline{margin-top:11px}
+#page#page #ckp .action{font-size:16px;padding-inline:16px}
+#page#page #ckp .options button{width:79px;font-size:15px}
+#page#page #ckp .names>span{font-size:13px}
+#page#page #ckp .playlist{grid-template-columns:repeat(3,1fr);row-gap:22px;margin-inline:-2%}
+#page#page #ckp .cut{display:flex;gap:15px;align-items:center;padding-inline:6.5%}
+#page#page #ckp .cut:nth-child(4):before{display:none}
+#page#page #ckp .signal{flex:1}
+#page#page #ckp .strip h2{font-size:28px}
+#page#page #ckp .strip{margin-bottom:14px}
+#page#page #ckp .audition{padding:21px 0 32px}
+#page#page #ckp .serif{font-size:22px}
+#page#page #ckp .tour .serif{margin:14px 0 21px}
+#page#page #ckp .inside,
+#page#page #ckp .setup{padding-block:42px}
+#page#page #ckp .screen{transform:rotate(.7deg)}
+#page#page #ckp .setup h2{font-size:29px}
+#page#page #ckp .family nav img{height:87px}
+}
+@media(max-width:900px) and (min-width:761px){
+#page#page #ckp .hero{min-height:390px}
+#page#page #ckp .title p{font-size:24px}
+#page#page #ckp .order{margin-top:17px}
+#page#page #ckp .cassette{width:70%;left:51%;top:50%}
+#page#page #ckp .note{top:-5%;right:0}
+#page#page #ckp h2{font-size:30px}
+#page#page #ckp .action{font-size:15.5px;padding-inline:12px}
+#page#page #ckp .options button{width:75px}
+#page#page #ckp .cut{padding-inline:5%;gap:10px}
+#page#page #ckp .playlist{margin-inline:-1.6%}
+#page#page #ckp .dock .wrap{gap:9px}
+#page#page #ckp .dock .action{padding-inline:11px;font-size:15px}
+#page#page #ckp .miniplay{gap:7px;font-size:16px}
+#page#page #ckp .tour .serif{font-size:21px}
+#page#page #ckp .answers h2{margin-bottom:13px}
+}
+@media(max-width:760px){
+#page#page #ckp .wrap{width:min(90%,520px)}
+#page#page #ckp .hero{display:flex;flex-direction:column;min-height:0;padding-block:clamp(22px,5.5vw,31px) 24px}
+#page#page #ckp .cover{background:radial-gradient(ellipse 95% 68% at 6% 4%,#fff6cbcc,transparent),linear-gradient(145deg,#ffe6cd,#ffd9dd 53%,#f0def9)}
+#page#page #ckp .title,
+#page#page #ckp .order{align-self:center;text-align:center}
+#page#page #ckp .title h1{width:min(73vw,329px);margin:-1% auto 0}
+#page#page #ckp .title p{font-size:clamp(21px,5.4vw,25px);margin:8px auto 0;max-width:27ch;line-height:1.1;text-wrap:balance}
+#page#page #ckp .stage{height:clamp(186px,52vw,247px);margin:9px 0 6px}
+#page#page #ckp .cassette{width:auto;height:100%;top:48%;left:48%}
+#page#page #ckp .note{font-size:clamp(16px,4.1vw,20px);top:-2%;right:-.4%;transform:rotate(9deg);line-height:1;width:19%;white-space:normal}
+#page#page #ckp .note svg{top:91%;width:51%;right:41%}
+#page#page #ckp .order{margin-top:5px;width:100%;min-height:0}
+#page#page #ckp .chooser,
+#page#page #ckp .cta-line,
+#page#page #ckp .subline p{justify-content:center}
+#page#page #ckp .chooser{font-size:15px;gap:15px}
+#page#page #ckp .options button{width:84px;font-size:15px}
+#page#page #ckp .cta-line{margin-top:13px}
+#page#page #ckp .action{padding:16px 15px 14px;font-size:clamp(15.5px,4.1vw,18px)}
+#page#page #ckp .order .action,
+#page#page #ckp .download .action{width:min(100%,332px)}
+#page#page #ckp .subline{margin-top:10px;min-height:27px}
+#page#page #ckp .subline p{font-size:14px;min-height:26px;gap:9px}
+#page#page #ckp .subline .mail{display:block;font-size:13px;min-height:0;line-height:1.3}
+#page#page #ckp .audition{padding:17px 0 23px}
+#page#page #ckp .strip{margin:0 0 11px;gap:0;justify-content:space-between}
+#page#page #ckp .strip .space{display:none}
+#page#page #ckp .strip h2{font-size:clamp(19px,5.35vw,26px);letter-spacing:-.065em}
+#page#page #ckp .continuous{font-size:15px;gap:6px}
+#page#page #ckp .continuous .ico{width:21px;height:21px;padding:5px}
+#page#page #ckp div.volume{gap:0}
+#page#page #ckp div.volume input{width:clamp(38px,11vw,74px)}
+#page#page #ckp div.volume button{width:33px}
+#page#page #ckp div.volume .ico{width:19px}
+#page#page #ckp .playlist{grid-template-columns:1fr 1fr;row-gap:0;margin-inline:0;column-gap:6%}
+#page#page #ckp .cut{display:flex;align-items:center;padding:10px 0;gap:8px;border-top:1px solid #e0d5cf}
+#page#page #ckp .cut+.cut:before{display:none}
+#page#page #ckp .signal{flex:1;height:38px}
+#page#page #ckp .signal svg{top:18%;height:64%}
+#page#page #ckp .listen{gap:8px;min-height:44px}
+#page#page #ckp .round{width:32px}
+#page#page #ckp .names strong{font-size:17px}
+#page#page #ckp .names>span{font-size:12.5px;line-height:1.32}
+#page#page #ckp .inside,
+#page#page #ckp .setup{padding-block:36px}
+#page#page #ckp .tour{grid-template-columns:1fr;row-gap:24px}
+#page#page #ckp .words{display:contents}
+#page#page #ckp .words h2{grid-row:1}
+#page#page #ckp .words .serif{grid-row:2;margin:-12px 0 0}
+#page#page #ckp .screen{grid-row:3;transform:none}
+#page#page #ckp .lesson p{padding-right:0}
+#page#page #ckp .serif{font-size:22px}
+#page#page #ckp h2,
+#page#page #ckp .setup h2{font-size:clamp(27px,7.9vw,36px)}
+#page#page #ckp .setup{display:block}
+#page#page #ckp .download{text-align:center}
+#page#page #ckp .setup .serif{margin:12px 0 20px;text-wrap:balance}
+#page#page #ckp .summary{font-size:15px;margin:22px auto 4px;max-width:36ch}
+#page#page #ckp .answers{margin-top:37px}
+#page#page #ckp .answers h2{margin-bottom:15px}
+#page#page #ckp .family{padding:28px 0 22px}
+#page#page #ckp .home{display:block;text-align:center}
+#page#page #ckp .home a{display:inline-block;margin-top:6px}
+#page#page #ckp .family nav{justify-content:center;flex-wrap:wrap;margin-top:13px;row-gap:16px}
+#page#page #ckp .family nav a{width:33.3%;font-size:16px}
+#page#page #ckp .family nav img{height:clamp(65px,17vw,84px);margin-bottom:6px}
+#page#page #ckp .authors{flex-wrap:wrap;justify-content:center;text-align:left;gap:13px;padding:23px 0 calc(97px + env(safe-area-inset-bottom))}
+#page#page #ckp .authors p{font-size:14px}
+#page#page #ckp .again{margin:auto 0}
+#page#page #ckp .dock .wrap{width:94%;gap:5px}
+#page#page #ckp .dock .now,
+#page#page #ckp .dock .skip{display:none}
+#page#page #ckp .miniplay{width:38px;justify-content:center}
+#page#page #ckp .dock .action{font-size:14px;padding:10px 9px 8px}
+#page#page #ckp .dock .change{font-size:14px;margin-right:4px}
+#page#page #ckp .dock .wrap{justify-content:space-between}
+#page#page #ckp .dock .space{display:none}
+#page#page #ckp .dock{padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
+#page#page #ckp ck-body:has(.dock.up) ck-main{scroll-padding-bottom:76px}
+#page#page #ckp dialog{padding:27px 21px 12px}
+#page#page #ckp dialog h2{font-size:26px}
+#page#page #ckp .route strong{font-size:18px}
+#page#page #ckp .route b{font-size:14px}
+#page#page #ckp .route{padding:15px 0}
+#page#page #ckp .route span{font-size:15px}
+}
+@media(max-width:395px){
+#page#page #ckp .strip h2{font-size:19px}
+#page#page #ckp .continuous{font-size:14px}
+#page#page #ckp .playlist{column-gap:5%}
+#page#page #ckp .names>span{font-size:12px}
+#page#page #ckp .signal{min-width:24px}
+#page#page #ckp .names strong{font-size:16.5px}
+#page#page #ckp .listen{gap:7px}
+#page#page #ckp .dock .action{letter-spacing:-.055em}
+#page#page #ckp .dock .change{font-size:13px}
+}
+@media(max-width:365px){
+#page#page #ckp .title p{font-size:20px}
+#page#page #ckp .stage{height:170px}
+#page#page #ckp .chooser{gap:9px;font-size:14px}
+#page#page #ckp .note{right:-2%}
+#page#page #ckp .options button{width:74px;font-size:14px}
+#page#page #ckp .action{font-size:14px;padding-inline:11px}
+#page#page #ckp .order .action,
+#page#page #ckp .download .action{width:98%}
+#page#page #ckp .subline .mail{font-size:12.5px}
+#page#page #ckp .subline p{font-size:13px}
+#page#page #ckp .strip{flex-wrap:wrap}
+#page#page #ckp .strip h2{font-size:18px}
+#page#page #ckp .continuous{font-size:13px;gap:4px}
+#page#page #ckp div.volume input{width:30px}
+#page#page #ckp div.volume button{width:27px}
+#page#page #ckp .playlist{column-gap:6%}
+#page#page #ckp .cut{display:grid;gap:2px}
+#page#page #ckp .names>span{font-size:13px}
+#page#page #ckp .names strong{font-size:17px}
+#page#page #ckp .signal{height:30px}
+#page#page #ckp .signal svg{height:87%;top:7%}
+#page#page #ckp .dock .action{font-size:13px;padding-inline:6px}
+#page#page #ckp .dock .change{font-size:12px;margin-right:2px}
+#page#page #ckp .dock .wrap{gap:2px}
+#page#page #ckp .route{grid-template-columns:1fr}
+#page#page #ckp .route strong{font-size:19px}
+#page#page #ckp .route b{font-weight:500}
+}
+@media(max-height:740px) and (max-width:760px){
+#page#page #ckp .hero{padding-top:13px;padding-bottom:15px}
+#page#page #ckp .stage{height:clamp(145px,27vh,184px);margin-block:3px}
+#page#page #ckp .title h1{width:min(66vw,272px)}
+#page#page #ckp .title p{font-size:20px;margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){
+#page#page #ckp *,
+#page#page #ckp *::before,
+#page#page #ckp *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+#page#page #ckp .family nav a:hover img,
+#page#page #ckp .screen:hover,
+#page#page #ckp .screen{transform:none}
+}
+html{scroll-padding-block:18px 86px;}
+#page#page #ckp .continuous,
+#page#page #ckp .continuous span{white-space:nowrap;flex-shrink:0}
+#page#page #ckp .continuous{width:max-content}
+#page#page #ckp .playlist{align-items:stretch}
+#page#page #ckp .switch{left:46.9%;top:55.7%;width:12.4%}
+#page#page #ckp .title p{max-width:none;font-size:clamp(23px,2.28vw,34px);line-height:1.16}
+#page#page #ckp .title p em{color:#7a2749}
+#page#page #ckp .note{font-family:'Bradley Hand','Segoe Print','CKP Serif',serif}
+#page#page #ckp .hero{padding-top:clamp(45px,4.7vw,70px);padding-bottom:clamp(40px,4.1vw,62px)}
+#page#page #ckp .stage{isolation:isolate}
+#page#page #ckp .versions .chooser{margin-bottom:16px}
+#page#page #ckp .versions .route{padding-bottom:10px;margin-bottom:6px}
+#page#page #ckp [data-platform="win"] .options:before{transform:translateX(100%)}
+#page#page #ckp [data-platform="choose"] .options:after{content:"";position:absolute;left:50%;height:21px;width:1px;pointer-events:none;background:#aa8587}
+#page#page #ckp [data-platform="choose"] .subline p{font-size:14px}
+#page#page #ckp .lesson{scroll-margin-top:8px}
+@media(min-width:1101px) and (max-width:1280px){
+#page#page #ckp .title p{font-size:2.38vw}
+}
+@media(min-width:761px) and (max-width:1100px){
+#page#page #ckp .hero{padding:35px 0 31px}
+#page#page #ckp .title p{font-size:2.44vw}
+#page#page #ckp .hero{grid-template-rows:auto auto}
+}
+@media(min-width:761px) and (max-width:900px){
+#page#page #ckp .title p{font-size:clamp(21px,2.61vw,23px)}
+#page#page #ckp .note{font-size:18px}
+}
+@media(max-width:760px){
+#page#page #ckp .title{width:100%}
+#page#page #ckp .title p{font-size:clamp(19.4px,5.33vw,25px);line-height:1.12;margin-top:8px}
+#page#page #ckp .hero{padding:22px 0 21px}
+#page#page #ckp .stage{margin-block:11px 8px}
+#page#page #ckp .cassette{top:47.5%}
+#page#page #ckp .strip{gap:4px}
+#page#page #ckp .note{font-size:clamp(16px,4.1vw,20px);width:22%;right:-2%;line-height:1.03}
+#page#page #ckp .note svg{top:90%;width:47%;right:40%}
+#page#page #ckp .subline p.mail:not([hidden]){display:block;font-size:13px;line-height:1.25;min-height:0}
+#page#page #ckp [data-platform="choose"] .subline p{font-size:13px}
+#page#page #ckp .options button{min-height:36px}
+#page#page #ckp .titles{width:100%}
+#page#page #ckp .setup .serif{font-size:20px}
+#page#page #ckp .answers p,
+#page#page #ckp .lesson p{font-size:16px}
+#page#page #ckp .mail{margin:0}
+#page#page #ckp .versions .chooser{flex-wrap:wrap;gap:9px;margin-top:0}
+#page#page #ckp .versions .options button{width:78px}
+}
+@media(max-width:365px){
+#page#page #ckp .title p{font-size:clamp(17.7px,5.55vw,20px)}
+#page#page #ckp .continuous .ico{width:18px;height:18px}
+#page#page #ckp .strip h2{font-size:17px}
+#page#page #ckp .strip .volume input{width:31px}
+#page#page #ckp .subline p.mail:not([hidden]),
+#page#page #ckp [data-platform="choose"] .subline p{font-size:12px}
+}
+@media(max-height:740px) and (max-width:760px){
+#page#page #ckp .hero{padding:14px 0}
+#page#page #ckp .stage{margin:3px 0 4px}
+}
+#page#page #ckp .continuous .play{margin-left:0}
+@media (min-width:1101px){
+#page#page #ckp .title p{font-size:clamp(26px,2.36vw,35px)}
+#page#page #ckp .hero{grid-template-rows:auto auto}
+#page#page #ckp .title,
+#page#page #ckp .order{position:relative;top:-4px}
+}
+@media (max-width:760px){
+#page#page #ckp .subline{min-height:43px}
+#page#page #ckp .order .subline p[data-help="choose"]{min-height:36px}
+#page#page #ckp .strip{flex-wrap:nowrap}
+}
+@media (min-width:761px) and (max-width:880px){
+#page#page #ckp .order .action,
+#page#page #ckp .download .action{padding-inline:10px;font-size:15px}
+}
+#page#page #ckp .subline .text{opacity:1}
+@media(min-width:761px){
+#page#page #ckp .note.on{right:-2%;max-width:23%;white-space:normal;line-height:1.03}
+#page#page #ckp .note.on svg{top:98%}
+}
+@media(max-width:760px){
+#page#page #ckp .subline{min-height:46px}
+#page#page #ckp .subline p[data-help="choose"]{line-height:1.3;text-wrap:balance}
+}
+@media(max-width:380px){
+#page#page #ckp .dock .wrap{gap:3px}
+#page#page #ckp .dock .change{font-size:12px}
+}
+@media(max-height:610px) and (max-width:760px){
+#page#page #ckp .subline{min-height:43px}
+#page#page #ckp .subline p.mail:not([hidden]){font-size:12px}
+}
+@media(min-width:1101px) and (max-width:1260px){
+#page#page #ckp .note.on{font-size:20px}
+}
+#page#page #ckp .order .subline p.mail:not([hidden]){display:block;font-size:clamp(14px,1vw,16px);line-height:1.45;min-height:0;margin-top:2px}
+#page#page #ckp .order .subline{margin-top:13px}
+#page#page #ckp .cassette{top:44%}
+#page#page #ckp .stage .note{top:6%}
+#page#page #ckp .signal{color:#79707e}
+@media(min-width:761px){
+#page#page #ckp .hero{padding-block:clamp(33px,3.8vw,58px) clamp(26px,3.15vw,51px)}
+#page#page #ckp .order{margin-top:clamp(19px,1.95vw,27px)}
+#page#page #ckp .stage .cassette{width:min(59%,398px)}
+#page#page #ckp .title,
+#page#page #ckp .order{top:0}
+#page#page #ckp .subline{min-height:55px}
+#page#page #ckp .audition{padding:clamp(19px,1.68vw,30px) 0 clamp(26px,2.25vw,38px)}
+#page#page #ckp .strip{margin-bottom:16px}
+}
+@media(min-width:761px) and (max-width:1100px){
+#page#page #ckp .stage .note{top:-3%;right:0}
+#page#page #ckp .stage .cassette{width:min(62%,320px);top:43%}
+#page#page #ckp .order .subline p.mail:not([hidden]){font-size:13.5px}
+}
+@media(min-width:761px) and (max-width:900px){
+#page#page #ckp .stage .note{top:-5%}
+#page#page #ckp .stage .cassette{width:68%}
+#page#page #ckp .hero{padding-top:32px;padding-bottom:24px}
+#page#page #ckp .order .subline p.mail:not([hidden]){font-size:13px}
+}
+@media(max-width:760px){
+#page#page #ckp .stage{height:clamp(177px,51vw,245px);margin:9px 0 44px}
+#page#page #ckp .stage .note{top:-2%}
+#page#page #ckp .cassette{top:46%}
+#page#page #ckp .order .subline{margin-top:10px;min-height:46px}
+#page#page #ckp .order .subline p.mail:not([hidden]){font-size:13px;margin-top:0}
+#page#page #ckp .hero{padding-block:19px 11px}
+#page#page #ckp .strip h2{font-size:clamp(18px,5.1vw,23px)}
+#page#page #ckp .continuous{font-size:14px;gap:5px}
+#page#page #ckp .strip{margin-bottom:6px}
+#page#page #ckp .audition{padding-top:12px}
+}
+@media(max-width:369px){
+#page#page #ckp .strip h2{font-size:16.5px}
+#page#page #ckp .continuous{font-size:13px}
+#page#page #ckp .order .subline p.mail:not([hidden]){font-size:12px}
+}
+@media(max-height:740px) and (max-width:760px){
+#page#page #ckp .stage{height:clamp(147px,27dvh,181px);margin-block:5px 35px}
+#page#page #ckp .hero{padding-block:12px 6px}
+#page#page #ckp .order{margin-top:3px}
+}
+#page#page #ckp .tape-key{position:absolute;top:44%;display:grid;place-items:center;width:clamp(44px,3.45vw,52px);aspect-ratio:1;border:1px solid #48253c42;border-radius:50%;transform:translateY(-50%);background:var(--cream);box-shadow:0 3px 7px #52283709;transition:background .16s,color .16s,box-shadow .16s}
+#page#page #ckp .tape-key.back{left:6%}
+#page#page #ckp .tape-key.forward{right:4%}
+#page#page #ckp .tape-key .ico{width:45%}
+#page#page #ckp .tape-key:active{box-shadow:inset 0 3px 7px #48253c24}
+@media(hover:hover){
+#page#page #ckp .tape-key:hover{background:var(--ink);color:var(--cream)}
+}
+#page#page #ckp .song-row{position:absolute;left:51%;transform:translateX(-50%);bottom:0;max-width:98%;width:max-content;display:flex;align-items:center;gap:12px;white-space:nowrap}
+#page#page #ckp .song-row .listen{font:italic 400 clamp(20px,1.7vw,27px)/1.1 var(--serif);gap:10px;min-height:44px}
+#page#page #ckp .song-row .round{width:30px}
+#page#page #ckp .song-row .signal{flex:0 0 auto;width:clamp(85px,8.3vw,142px);height:44px}
+#page#page #ckp .song-row .signal svg{height:64%;top:18%}
+#page#page #ckp .song-row .runtime{font:400 15px var(--mono);letter-spacing:-.03em;color:var(--dark)}
+#page#page #ckp .signal input{appearance:none;border:0;background:none;cursor:ew-resize;z-index:1}
+#page#page #ckp .signal input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+#page#page #ckp .signal input::-moz-range-thumb{width:1px;border:0}
+#page#page #ckp .signal .ink{pointer-events:none}
+#page#page #ckp [data-take].selected .signal:after{border-radius:2px}
+#page#page #ckp [data-take].selected .signal{color:#aa91a1}
+#page#page #ckp .photo{position:relative;background:white;border-radius:8px;box-shadow:0 20px 48px -20px #57264238,0 2px 8px #3322330d}
+#page#page #ckp .photo .screen{width:100%;position:static;display:block;transform:none;cursor:zoom-in}
+#page#page #ckp .screen img{width:100%;border-radius:8px}
+#page#page #ckp .screen img,
+#page#page #ckp .zoom img{clip-path:polygon(0 0,100% 0,100% 54.4%,90.5% 54.4%,90.5% 60.6%,100% 60.6%,100% 100%,0 100%)}
+#page#page #ckp .screen .magnify{right:-11px;bottom:-12px;box-shadow:0 3px 6px #49293808}
+#page#page #ckp .areas{position:absolute;left:1%;right:10%;top:53.5%;height:8%;display:grid;grid-template-columns:17% 19% 24% 23% 17%}
+#page#page #ckp .areas button:focus-visible{outline-offset:-2px;outline:2px solid var(--ink)}
+#page#page #ckp .lesson summary:after{content:'';width:8px;height:8px;border-top:1.6px solid;border-right:1.6px solid;transform:rotate(45deg);margin-right:6px}
+#page#page #ckp .lesson[open] summary:after{content:"";transform:rotate(135deg)}
+#page#page #ckp .lesson[open] summary{color:var(--ink)}
+#page#page #ckp .lesson p{max-width:47ch}
+@media(min-width:761px) and (max-width:1100px){
+#page#page #ckp .tape-key.back{left:1%}
+#page#page #ckp .tape-key.forward{right:0}
+#page#page #ckp .song-row{gap:8px}
+#page#page #ckp .song-row .signal{width:77px}
+#page#page #ckp .lesson summary{min-height:50px;padding:13px 0}
+#page#page #ckp .photo{align-self:start;margin-top:clamp(40px,8vw,85px)}
+}
+@media(max-width:760px){
+#page#page #ckp .photo{grid-row:3}
+#page#page #ckp .screen .magnify{width:39px;height:39px;bottom:-13px}
+#page#page #ckp .tape-key.back{left:5%}
+#page#page #ckp .tape-key.forward{right:5%}
+#page#page #ckp .tape-key{top:48%}
+#page#page #ckp .song-row{bottom:-35px;left:50%;gap:9px}
+#page#page #ckp .song-row .signal{width:clamp(68px,21vw,108px)}
+#page#page #ckp .song-row .listen{font-size:20px;gap:7px}
+#page#page #ckp .song-row .round{width:27px}
+#page#page #ckp .song-row .runtime{font-size:14px}
+#page#page #ckp .stage{margin-bottom:49px}
+#page#page #ckp .lesson summary{min-height:51px;padding-block:14px 12px}
+}
+@media(max-width:369px){
+#page#page #ckp .tape-key.back{left:1%}
+#page#page #ckp .tape-key.forward{right:1%}
+#page#page #ckp .song-row .listen{font-size:18px}
+#page#page #ckp .song-row{gap:6px}
+}
+#page#page #ckp .tools{display:none}
+@media(max-width:760px){
+#page#page #ckp .tools{display:flex;border-bottom:1px solid #6e536250;margin-top:-6px;margin-bottom:16px}
+#page#page #ckp .tools button{flex:1;font:700 clamp(15px,4.3vw,19px)/1.1 var(--mono);min-height:45px;border-bottom:2px solid transparent;margin-bottom:-1px;color:#564656;letter-spacing:-.04em}
+#page#page #ckp .tools [aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+#page#page #ckp .lesson:not([open]){display:none}
+#page#page #ckp details.lesson{border:0}
+#page#page #ckp .lesson summary{pointer-events:none;min-height:auto;padding:3px 0 7px}
+#page#page #ckp .lesson summary:after{display:none}
+#page#page #ckp .lesson p{padding-bottom:0;max-width:none;text-wrap:pretty}
+#page#page #ckp .lessons{min-height:188px}
+}
+#page#page #ckp a.action,
+#page#page #ckp a.action:hover{display:inline-block;color:white;text-decoration:none;min-height:0;align-content:center}
+#page#page #ckp a.route{color:inherit;text-decoration:none}
+#page#page #ckp .dock a.action{min-height:44px}
+#page#page #ckp em,
+#page#page #ckp[lang] i{font-style:normal!important}
+#page#page #ckp .song-row .listen{font-style:normal!important}
+#page#page #ckp p,
+#page#page #ckp h1,
+#page#page #ckp h2,
+#page#page #ckp h3,
+#page#page #ckp summary{line-break:strict;overflow-wrap:anywhere;word-break:auto-phrase;text-wrap:pretty}
+#page#page #ckp .names strong{white-space:nowrap;letter-spacing:-.06em}
+@media(max-width:760px){
+#page#page #ckp .tools button{white-space:nowrap;letter-spacing:-.05em;padding-inline:0!important;font-size:clamp(11px,3.55vw,15px)!important}
+}
+#page#page #ckp .cassette .deck img.hub.left{width:17.1666667%;height:auto;aspect-ratio:1;left:27.0715474%;top:47.7035214%;transform-origin:51.088073% 48.668807%;}
+#page#page #ckp .cassette .deck img.hub.right{width:17.8333333%;height:auto;aspect-ratio:1;left:65.7313229%;top:45.5670521%;transform-origin:49.618750% 49.306250%;}
+/* Where the page sits in our site: below the menu, as the frame did. */
+#page#page #ckp{padding-top:calc(var(--ck-hh,97px) - 16px)}
+/* While the page's player is showing, leave room under our footer so it never covers the last line. */
+#page:has(#ckp ck-body:is(.docked,.has-dock)) #colophon,#page:has(#ckp .dock:not([hidden]):not([inert])) #colophon{padding-bottom:104px!important}
+</style>
+<ck-page id="ckp" lang="ja"><ck-body class=""><ck-main id="top">
+<section class="cover" aria-labelledby="title">
+<canvas class="ribbon" aria-hidden="true"></canvas>
+<div class="wrap hero">
+<div class="title">
+<h1 id="title"><img alt="DEM-Osc" src="https://clayburton.github.io/demosc/dem-osc-p06/assets/dem-osc.svg" width="867" height="171"></h1>
+<p>5⁠つ⁠の​ヴ⁠ィ⁠ン⁠テ⁠ー⁠ジ​オ⁠シ⁠レ⁠ー⁠タ⁠ー⁠を​<em>1⁠つ⁠の⁠無⁠料⁠シ⁠ン⁠セ⁠に⁠。</em><br> ⁠2⁠5⁠の⁠プ⁠リ⁠セ⁠ッ⁠ト⁠は​ず⁠っ⁠と⁠使⁠え⁠ま⁠す⁠。</p>
+</div>
+<div class="stage"><span class="sr" id="tape-help">6つのプリセットと1曲を、重複なしでシャッフル再生します。テープの上をドラッグすると、巻き戻しや早送りができます。下の波形でも再生位置を移動できます。</span>
+<button type="button" class="cassette" aria-describedby="tape-help" aria-label="テープを再生" title="テープを再生">
+<span class="deck">
+<picture><source media="(max-width:760px)" srcset="https://clayburton.github.io/demosc/dem-osc-p06/assets/tape-small.webp"><img class="shell" alt="" src="https://clayburton.github.io/demosc/dem-osc-p06/assets/ck-tape-body.webp" width="600" height="600" fetchpriority="high" draggable="false"></picture>
+<img class="hub left" alt="" src="https://clayburton.github.io/demosc/dem-osc-p06/assets/ck-tape-hubleft.webp" width="109" height="109" draggable="false">
+<img class="hub right" alt="" src="https://clayburton.github.io/demosc/dem-osc-p06/assets/ck-tape-hubright.webp" width="112" height="112" draggable="false">
+<span class="switch"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span>
+</span></button>
+<button type="button" class="note"><span>テ⁠ー⁠プ⁠を​タ⁠ッ⁠プ</span><svg aria-hidden="true" viewBox="0 0 67 43"><path d="M64 4C58 16 46 25 30 29C20 32 14 32 5 31 M16 21Q10 25 4 31Q7 34 17 40"/></svg></button>
+<button type="button" class="tape-key back" aria-label="前の音" data-prev><svg class="ico previous" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v16L8 12zM7 4H4v16h3z"/></svg></button>
+<button type="button" class="tape-key forward" aria-label="次の音" data-next><svg class="ico next" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16l12-8zM17 4h3v16h-3z"/></svg></button>
+<div class="song-row" data-take="6"><button type="button" class="listen"><span class="sr verb">再生 </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><i>Tapes and Honey</i></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-6" d="M1.5 11.6v8.7M4.5 11.6v8.7M7.5 10.6v10.8M10.5 10.6v10.8M13.5 9.7v12.7M16.5 9.1v13.8M19.5 8.6v14.8M22.5 7.5v16.9M25.5 8.0v15.9M28.5 7.7v16.7M31.5 6.8v18.5M34.5 6.3v19.5M37.5 5.7v20.5M40.5 6.8v18.5M43.5 5.3v21.5M46.5 6.5v19.0M49.5 6.3v19.5M52.5 5.7v20.5M55.5 7.1v17.7M58.5 4.6v22.7M61.5 5.0v22.0M64.5 4.1v23.7M67.5 3.2v25.6M70.5 5.1v21.7M73.5 4.1v23.7M76.5 5.0v22.0M79.5 3.4v25.1M82.5 5.3v21.5M85.5 4.3v23.5M88.5 3.1v25.9M91.5 3.5v24.9M94.5 2.9v26.1M97.5 3.5v24.9M100.5 2.7v26.6M103.5 2.7v26.6M106.5 3.9v24.2M109.5 2.0v28.0M112.5 5.6v20.8M115.5 4.0v23.9M118.5 4.4v23.2M121.5 5.7v20.5M124.5 3.2v25.6M127.5 4.5v23.0M130.5 4.4v23.2M133.5 4.5v23.0M136.5 5.1v21.7M139.5 4.1v23.7M142.5 4.9v22.2M145.5 4.5v23.0M148.5 4.9v22.2M151.5 5.5v21.0M154.5 5.9v20.3M157.5 13.6v4.7M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 11.6v8.7M4.5 11.6v8.7M7.5 10.6v10.8M10.5 10.6v10.8M13.5 9.7v12.7M16.5 9.1v13.8M19.5 8.6v14.8M22.5 7.5v16.9M25.5 8.0v15.9M28.5 7.7v16.7M31.5 6.8v18.5M34.5 6.3v19.5M37.5 5.7v20.5M40.5 6.8v18.5M43.5 5.3v21.5M46.5 6.5v19.0M49.5 6.3v19.5M52.5 5.7v20.5M55.5 7.1v17.7M58.5 4.6v22.7M61.5 5.0v22.0M64.5 4.1v23.7M67.5 3.2v25.6M70.5 5.1v21.7M73.5 4.1v23.7M76.5 5.0v22.0M79.5 3.4v25.1M82.5 5.3v21.5M85.5 4.3v23.5M88.5 3.1v25.9M91.5 3.5v24.9M94.5 2.9v26.1M97.5 3.5v24.9M100.5 2.7v26.6M103.5 2.7v26.6M106.5 3.9v24.2M109.5 2.0v28.0M112.5 5.6v20.8M115.5 4.0v23.9M118.5 4.4v23.2M121.5 5.7v20.5M124.5 3.2v25.6M127.5 4.5v23.0M130.5 4.4v23.2M133.5 4.5v23.0M136.5 5.1v21.7M139.5 4.1v23.7M142.5 4.9v22.2M145.5 4.5v23.0M148.5 4.9v22.2M151.5 5.5v21.0M154.5 5.9v20.3M157.5 13.6v4.7M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="Tapes and Honey の再生位置を移動" type="range" min="0" max="85.58141666666667" step=".01" value="0"></div><span class="runtime">1:26</span></div>
+</div>
+<div class="order" id="get">
+<div class="chooser" role="group" aria-label="お使いのパソコンを選ぶ"><span>お使いのパソコン</span><div class="options"><button type="button" data-os="mac" aria-pressed="false">Mac</button><button type="button" data-os="win" aria-pressed="false">Windows</button></div></div>
+<div class="cta-line"><a class="action no-prefetch" href="#versions" data-get><span aria-hidden="true">[</span> <b data-label>DEM-Osc を無料で入手</b> <span aria-hidden="true">]</span></a></div>
+<div class="subline">
+<p data-help="mac" hidden>VST3 と AU <span>/</span> <button type="button" class="plain" data-kontakt>Kontakt で使う場合</button></p>
+<p data-help="kontakt" hidden><span class="text">使うのは、無料の</span> <button type="button" class="plain" data-format>Kontakt Player</button></p>
+<p data-help="choose">Mac か Windows を選んでください。​注⁠文⁠手⁠続⁠きのあと、メールでお送りします。</p>
+<p class="mail">無料で注文すると、リンクをメールでお送りします。</p>
+</div>
+</div>
+</div>
+</section>
+<section class="audition" id="hear" aria-label="25のプリセットのうち6つを聴く">
+<div class="wrap">
+<div class="strip"><h2>プリセットの試聴</h2>
+<button type="button" class="continuous"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><span>6つすべて再生</span></button>
+<div class="space"></div>
+<div class="volume"><button type="button" aria-label="ミュート"><svg class="ico volume" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l5-5v16l-5-5H2Z"/><path d="M14 8q4 4 0 8M17 5q7 7 0 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg><svg class="ico muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l5-5v16l-5-5H2Z"/><path d="m15 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg></button><input type="range" min="0" max="100" value="35" aria-label="音量"></div>
+</div>
+<div class="playlist"><div class="cut" data-take="0"><button type="button" class="listen"><span class="sr verb">再生 </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="names"><strong>パッド</strong> <span>Winter Pad</span></span></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-0" d="M1.5 10.5v11.0M4.5 8.8v14.3M7.5 5.9v20.3M10.5 4.1v23.7M13.5 3.9v24.2M16.5 4.0v23.9M19.5 4.9v22.2M22.5 5.1v21.7M25.5 6.0v20.0M28.5 4.9v22.2M31.5 3.8v24.4M34.5 3.2v25.6M37.5 3.4v25.1M40.5 3.9v24.2M43.5 6.0v20.0M46.5 5.5v21.0M49.5 5.0v22.0M52.5 4.5v23.0M55.5 3.4v25.1M58.5 3.1v25.9M61.5 2.5v27.1M64.5 3.3v25.4M67.5 4.1v23.7M70.5 5.4v21.2M73.5 5.5v21.0M76.5 3.1v25.9M79.5 4.4v23.2M82.5 3.7v24.7M85.5 2.8v26.3M88.5 3.9v24.2M91.5 4.6v22.7M94.5 3.8v24.4M97.5 3.8v24.4M100.5 6.6v18.7M103.5 5.6v20.8M106.5 5.1v21.7M109.5 8.0v15.9M112.5 5.9v20.3M115.5 5.1v21.7M118.5 6.1v19.8M121.5 5.9v20.3M124.5 5.5v21.0M127.5 6.6v18.7M130.5 7.9v16.2M133.5 7.8v16.4M136.5 8.4v15.1M139.5 9.2v13.5M142.5 10.9v10.2M145.5 10.8v10.5M148.5 11.9v8.1M151.5 13.0v6.0M154.5 13.5v5.0M157.5 14.5v3.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 10.5v11.0M4.5 8.8v14.3M7.5 5.9v20.3M10.5 4.1v23.7M13.5 3.9v24.2M16.5 4.0v23.9M19.5 4.9v22.2M22.5 5.1v21.7M25.5 6.0v20.0M28.5 4.9v22.2M31.5 3.8v24.4M34.5 3.2v25.6M37.5 3.4v25.1M40.5 3.9v24.2M43.5 6.0v20.0M46.5 5.5v21.0M49.5 5.0v22.0M52.5 4.5v23.0M55.5 3.4v25.1M58.5 3.1v25.9M61.5 2.5v27.1M64.5 3.3v25.4M67.5 4.1v23.7M70.5 5.4v21.2M73.5 5.5v21.0M76.5 3.1v25.9M79.5 4.4v23.2M82.5 3.7v24.7M85.5 2.8v26.3M88.5 3.9v24.2M91.5 4.6v22.7M94.5 3.8v24.4M97.5 3.8v24.4M100.5 6.6v18.7M103.5 5.6v20.8M106.5 5.1v21.7M109.5 8.0v15.9M112.5 5.9v20.3M115.5 5.1v21.7M118.5 6.1v19.8M121.5 5.9v20.3M124.5 5.5v21.0M127.5 6.6v18.7M130.5 7.9v16.2M133.5 7.8v16.4M136.5 8.4v15.1M139.5 9.2v13.5M142.5 10.9v10.2M145.5 10.8v10.5M148.5 11.9v8.1M151.5 13.0v6.0M154.5 13.5v5.0M157.5 14.5v3.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="Winter Pad の再生位置を移動" type="range" min="0" max="8" step=".01" value="0"></div></div><div class="cut" data-take="1"><button type="button" class="listen"><span class="sr verb">再生 </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="names"><strong>キーボード</strong> <span>Dem EP</span></span></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-1" d="M1.5 3.8v24.4M4.5 2.6v26.8M7.5 3.8v24.4M10.5 7.3v17.5M13.5 8.2v15.6M16.5 7.9v16.2M19.5 9.7v12.7M22.5 10.5v11.0M25.5 11.1v9.9M28.5 11.2v9.6M31.5 10.8v10.5M34.5 9.9v12.1M37.5 11.2v9.6M40.5 12.4v7.2M43.5 12.2v7.5M46.5 13.2v5.7M49.5 13.2v5.7M52.5 13.8v4.4M55.5 14.7v2.6M58.5 14.9v2.3M61.5 14.9v2.3M64.5 14.7v2.6M67.5 14.7v2.6M70.5 14.7v2.6M73.5 15.0v2.0M76.5 15.0v2.0M79.5 15.0v2.0M82.5 15.0v2.0M85.5 15.0v2.0M88.5 15.0v2.0M91.5 15.0v2.0M94.5 15.0v2.0M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 3.8v24.4M4.5 2.6v26.8M7.5 3.8v24.4M10.5 7.3v17.5M13.5 8.2v15.6M16.5 7.9v16.2M19.5 9.7v12.7M22.5 10.5v11.0M25.5 11.1v9.9M28.5 11.2v9.6M31.5 10.8v10.5M34.5 9.9v12.1M37.5 11.2v9.6M40.5 12.4v7.2M43.5 12.2v7.5M46.5 13.2v5.7M49.5 13.2v5.7M52.5 13.8v4.4M55.5 14.7v2.6M58.5 14.9v2.3M61.5 14.9v2.3M64.5 14.7v2.6M67.5 14.7v2.6M70.5 14.7v2.6M73.5 15.0v2.0M76.5 15.0v2.0M79.5 15.0v2.0M82.5 15.0v2.0M85.5 15.0v2.0M88.5 15.0v2.0M91.5 15.0v2.0M94.5 15.0v2.0M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="Dem EP の再生位置を移動" type="range" min="0" max="6" step=".01" value="0"></div></div><div class="cut" data-take="2"><button type="button" class="listen"><span class="sr verb">再生 </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="names"><strong>ベース</strong> <span>Big Stack</span></span></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-2" d="M1.5 5.5v21.0M4.5 2.0v28.0M7.5 2.2v27.5M10.5 2.6v26.8M13.5 3.1v25.9M16.5 3.2v25.6M19.5 3.4v25.1M22.5 3.4v25.1M25.5 3.7v24.7M28.5 3.5v24.9M31.5 3.7v24.7M34.5 3.5v24.9M37.5 3.5v24.9M40.5 3.4v25.1M43.5 3.4v25.1M46.5 3.4v25.1M49.5 3.2v25.6M52.5 3.1v25.9M55.5 2.8v26.3M58.5 2.8v26.3M61.5 2.7v26.6M64.5 2.9v26.1M67.5 2.9v26.1M70.5 3.2v25.6M73.5 2.9v26.1M76.5 3.1v25.9M79.5 9.1v13.8M82.5 15.0v2.0M85.5 15.0v2.0M88.5 15.0v2.0M91.5 15.0v2.0M94.5 15.0v2.0M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 5.5v21.0M4.5 2.0v28.0M7.5 2.2v27.5M10.5 2.6v26.8M13.5 3.1v25.9M16.5 3.2v25.6M19.5 3.4v25.1M22.5 3.4v25.1M25.5 3.7v24.7M28.5 3.5v24.9M31.5 3.7v24.7M34.5 3.5v24.9M37.5 3.5v24.9M40.5 3.4v25.1M43.5 3.4v25.1M46.5 3.4v25.1M49.5 3.2v25.6M52.5 3.1v25.9M55.5 2.8v26.3M58.5 2.8v26.3M61.5 2.7v26.6M64.5 2.9v26.1M67.5 2.9v26.1M70.5 3.2v25.6M73.5 2.9v26.1M76.5 3.1v25.9M79.5 9.1v13.8M82.5 15.0v2.0M85.5 15.0v2.0M88.5 15.0v2.0M91.5 15.0v2.0M94.5 15.0v2.0M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="Big Stack の再生位置を移動" type="range" min="0" max="5" step=".01" value="0"></div></div><div class="cut" data-take="3"><button type="button" class="listen"><span class="sr verb">再生 </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="names"><strong>リード</strong> <span>Tube Army</span></span></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-3" d="M1.5 8.8v14.3M4.5 6.0v20.0M7.5 4.9v22.2M10.5 5.1v21.7M13.5 3.5v24.9M16.5 3.4v25.1M19.5 3.1v25.9M22.5 3.1v25.9M25.5 3.2v25.6M28.5 3.1v25.9M31.5 2.7v26.6M34.5 2.9v26.1M37.5 2.8v26.3M40.5 2.5v27.1M43.5 2.5v27.1M46.5 2.6v26.8M49.5 2.1v27.8M52.5 2.1v27.8M55.5 2.4v27.3M58.5 2.0v28.0M61.5 2.2v27.5M64.5 2.4v27.3M67.5 2.0v28.0M70.5 2.4v27.3M73.5 2.7v26.6M76.5 2.1v27.8M79.5 2.5v27.1M82.5 2.9v26.1M85.5 7.9v16.2M88.5 11.5v9.0M91.5 11.5v9.0M94.5 11.5v9.0M97.5 14.5v3.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 8.8v14.3M4.5 6.0v20.0M7.5 4.9v22.2M10.5 5.1v21.7M13.5 3.5v24.9M16.5 3.4v25.1M19.5 3.1v25.9M22.5 3.1v25.9M25.5 3.2v25.6M28.5 3.1v25.9M31.5 2.7v26.6M34.5 2.9v26.1M37.5 2.8v26.3M40.5 2.5v27.1M43.5 2.5v27.1M46.5 2.6v26.8M49.5 2.1v27.8M52.5 2.1v27.8M55.5 2.4v27.3M58.5 2.0v28.0M61.5 2.2v27.5M64.5 2.4v27.3M67.5 2.0v28.0M70.5 2.4v27.3M73.5 2.7v26.6M76.5 2.1v27.8M79.5 2.5v27.1M82.5 2.9v26.1M85.5 7.9v16.2M88.5 11.5v9.0M91.5 11.5v9.0M94.5 11.5v9.0M97.5 14.5v3.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="Tube Army の再生位置を移動" type="range" min="0" max="5" step=".01" value="0"></div></div><div class="cut" data-take="4"><button type="button" class="listen"><span class="sr verb">再生 </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="names"><strong>ストリングス</strong> <span>Dem Ensemble</span></span></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-4" d="M1.5 12.1v7.8M4.5 12.1v7.8M7.5 10.6v10.8M10.5 7.7v16.7M13.5 8.2v15.6M16.5 7.0v18.0M19.5 5.4v21.2M22.5 5.9v20.3M25.5 5.6v20.8M28.5 6.6v18.7M31.5 5.4v21.2M34.5 6.1v19.8M37.5 2.0v28.0M40.5 4.0v23.9M43.5 6.1v19.8M46.5 7.3v17.5M49.5 7.4v17.2M52.5 7.1v17.7M55.5 7.7v16.7M58.5 9.1v13.8M61.5 8.8v14.3M64.5 8.8v14.3M67.5 10.1v11.9M70.5 10.3v11.3M73.5 9.8v12.4M76.5 10.1v11.9M79.5 9.8v12.4M82.5 10.9v10.2M85.5 12.8v6.3M88.5 14.0v4.0M91.5 14.3v3.4M94.5 14.9v2.3M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 12.1v7.8M4.5 12.1v7.8M7.5 10.6v10.8M10.5 7.7v16.7M13.5 8.2v15.6M16.5 7.0v18.0M19.5 5.4v21.2M22.5 5.9v20.3M25.5 5.6v20.8M28.5 6.6v18.7M31.5 5.4v21.2M34.5 6.1v19.8M37.5 2.0v28.0M40.5 4.0v23.9M43.5 6.1v19.8M46.5 7.3v17.5M49.5 7.4v17.2M52.5 7.1v17.7M55.5 7.7v16.7M58.5 9.1v13.8M61.5 8.8v14.3M64.5 8.8v14.3M67.5 10.1v11.9M70.5 10.3v11.3M73.5 9.8v12.4M76.5 10.1v11.9M79.5 9.8v12.4M82.5 10.9v10.2M85.5 12.8v6.3M88.5 14.0v4.0M91.5 14.3v3.4M94.5 14.9v2.3M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="Dem Ensemble の再生位置を移動" type="range" min="0" max="6" step=".01" value="0"></div></div><div class="cut" data-take="5"><button type="button" class="listen"><span class="sr verb">再生 </span><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="names"><strong>ブラス</strong> <span>1984</span></span></button><div class="signal"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path id="signal-5" d="M1.5 5.7v20.5M4.5 3.1v25.9M7.5 4.0v23.9M10.5 7.7v16.7M13.5 9.8v12.4M16.5 10.1v11.9M19.5 9.5v13.0M22.5 7.9v16.2M25.5 7.7v16.7M28.5 7.5v16.9M31.5 8.2v15.6M34.5 8.8v14.3M37.5 8.8v14.3M40.5 8.7v14.6M43.5 7.9v16.2M46.5 7.9v16.2M49.5 7.8v16.4M52.5 8.4v15.1M55.5 14.0v4.0M58.5 15.0v2.0M61.5 15.0v2.0M64.5 15.0v2.0M67.5 15.0v2.0M70.5 15.0v2.0M73.5 15.0v2.0M76.5 15.0v2.0M79.5 15.0v2.0M82.5 15.0v2.0M85.5 15.0v2.0M88.5 15.0v2.0M91.5 15.0v2.0M94.5 15.0v2.0M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg><div class="ink"><svg viewBox="0 0 162 32" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 5.7v20.5M4.5 3.1v25.9M7.5 4.0v23.9M10.5 7.7v16.7M13.5 9.8v12.4M16.5 10.1v11.9M19.5 9.5v13.0M22.5 7.9v16.2M25.5 7.7v16.7M28.5 7.5v16.9M31.5 8.2v15.6M34.5 8.8v14.3M37.5 8.8v14.3M40.5 8.7v14.6M43.5 7.9v16.2M46.5 7.9v16.2M49.5 7.8v16.4M52.5 8.4v15.1M55.5 14.0v4.0M58.5 15.0v2.0M61.5 15.0v2.0M64.5 15.0v2.0M67.5 15.0v2.0M70.5 15.0v2.0M73.5 15.0v2.0M76.5 15.0v2.0M79.5 15.0v2.0M82.5 15.0v2.0M85.5 15.0v2.0M88.5 15.0v2.0M91.5 15.0v2.0M94.5 15.0v2.0M97.5 15.0v2.0M100.5 15.0v2.0M103.5 15.0v2.0M106.5 15.0v2.0M109.5 15.0v2.0M112.5 15.0v2.0M115.5 15.0v2.0M118.5 15.0v2.0M121.5 15.0v2.0M124.5 15.0v2.0M127.5 15.0v2.0M130.5 15.0v2.0M133.5 15.0v2.0M136.5 15.0v2.0M139.5 15.0v2.0M142.5 15.0v2.0M145.5 15.0v2.0M148.5 15.0v2.0M151.5 15.0v2.0M154.5 15.0v2.0M157.5 15.0v2.0M160.5 15.0v2.0" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round"/></svg></div><input aria-label="1984 の再生位置を移動" type="range" min="0" max="5" step=".01" value="0"></div></div></div>
+<p role="status" class="sr" id="status"></p>
+<div id="failed" hidden>この音を読み込めませんでした。 <button type="button" class="plain" data-retry>もう一度試す</button></div>
+</div>
+</section>
+<section class="inside" id="inside">
+<div class="wrap tour">
+<div class="words">
+<h2>DEM-Osc の中身</h2>
+<p class="serif"><a href="https://clayandkelsy.com/ja/osc-collection/">Osc Collection</a> のために、5台のヴィンテージシンセをサンプリングしました。DEM-Osc には、それぞれのオシレーターが1つずつ入っています。</p>
+<div class="lessons"><div class="tools" role="group" aria-label="画面を選ぶ"><button type="button" data-tab="voices" aria-pressed="true">Osc</button><button type="button" data-tab="space" aria-pressed="false">FX</button><button type="button" data-tab="filter" aria-pressed="false">フィルター</button><button type="button" data-tab="steps" aria-pressed="false">ステップ</button><button type="button" data-tab="feel" aria-pressed="false">グライド</button></div><details class="lesson" name="tour" data-mode="voices" data-panel="EnvCut" open><summary>同時に3つのオシレーター</summary><p>3つのオシレーターそれぞれに、ノコギリ波、三角波、矩形波、シンク、チップの波形から選べます。ピッチを少しずらして、ゆらぎを出してみてください。</p></details><details class="lesson" name="tour" data-mode="space" data-panel="RevDel" ><summary>4つのリバーブ空間</summary><p>4つのコンボリューション空間から1つを選んで、音を通せます。かかり具合は Reverb/FX タブで調整します。</p></details><details class="lesson" name="tour" data-mode="filter" data-panel="LfoSeq" ><summary>フィルターとモジュレーション・ホイール</summary><p>フィルター LFO の速さと形を設定できます。複数のコントロールをモジュレーション・ホイールに割り当てれば、まとめて動かせます。</p></details><details class="lesson" name="tour" data-mode="steps" data-panel="Stepped" ><summary>ステップ・シーケンサー</summary><p>音を1つ弾くたびに、シーケンサーが1ステップ進みます。ステップごとに違う波形を選べます。</p></details><details class="lesson" name="tour" data-mode="feel" data-panel="Misc" ><summary>グライドとビブラート</summary><p>グライドで音と音をつなぎ、ビブラートを少し加えて、モジュレーション・ホイールで動きをつけられます。</p></details></div>
+</div>
+<div class="photo">
+<button type="button" class="screen" aria-haspopup="dialog" aria-label="DEM-Osc の画面を拡大">
+<img alt="Mac 版 DEM-Osc の画面、Env/Cut" width="1899" height="1569" src="https://clayburton.github.io/demosc/dem-osc-p06/assets/panel-EnvCut.webp" loading="lazy">
+<span class="magnify"><svg class="ico magnifier" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" stroke="currentColor" fill="none" stroke-width="1.7"/><path d="M16 16l6 6M7 10.5h7m-3.5-3.5v7" fill="none" stroke-width="1.8" stroke="currentColor" stroke-linecap="round"/></svg></span></button>
+<div class="areas" role="group" aria-label="画面のタブ"><button type="button" data-view="voices" aria-pressed="true" aria-label="Env/Cut"></button><button type="button" data-view="space" aria-pressed="false" aria-label="Reverb/FX"></button><button type="button" data-view="filter" aria-pressed="false" aria-label="C-LFO/ModW"></button><button type="button" data-view="steps" aria-pressed="false" aria-label="Stepped Seq"></button><button type="button" data-view="feel" aria-pressed="false" aria-label="Vib/Misc"></button></div>
+</div>
+</div>
+</section>
+<section class="setup wrap" id="versions" aria-labelledby="choose">
+<div class="download"><h2 id="choose">DEM-Osc を無料で入手</h2>
+<p class="serif">音楽制作に使うパソコンを選んでください。</p>
+<div class="chooser" role="group" aria-label="お使いのパソコンを選ぶ"><span>お使いのパソコン</span><div class="options"><button type="button" data-os="mac" aria-pressed="false">Mac</button><button type="button" data-os="win" aria-pressed="false">Windows</button></div></div>
+<div class="cta-line"><a class="action no-prefetch" href="#versions" data-get><span aria-hidden="true">[</span> <b data-label>DEM-Osc を無料で入手</b> <span aria-hidden="true">]</span></a></div>
+<p class="summary" data-summary>注文手続きのあと、メールでお送りします。</p>
+<button type="button" data-versions class="plain">2つのバージョンを比べる</button>
+</div>
+<div class="answers" id="faq"><h2>ダウンロードの前に</h2><details><summary>DEM-Osc は本当に無料ですか？</summary><p>はい。ずっとお使いいただけます。お試し期間も、時間制限もありません。一部のより深いエフェクトは、有料の <a href="https://clayandkelsy.com/ja/osc-collection/">Osc Collection</a> だけに入っています。</p></details><details><summary>どちらのバージョンを選べばいいですか？</summary><p>Mac では、VST3 と AU のプラグインが、追加のソフトなしで DAW の中で動きます。Windows では、Kontakt 版を選んでください。Kontakt 版は Mac でも使えます。必要なのは <a href="https://www.native-instruments.com/products/kontakt-player" target="_blank" rel="noopener">無料の Kontakt Player</a> だけです。<br><button type="button" class="plain" data-versions>バージョンを選ぶ</button></p></details><details><summary>スマートフォンでも入手できますか？</summary><p>スマートフォンで試聴して、そのまま無料で注文できます。音楽制作に使うパソコンを選んでください。Mac 用プラグインのダウンロードリンク、または Kontakt 用のシリアル番号をメールでお送りします。どちらのバージョンも、パソコンで動きます。</p></details><details><summary>インストール方法は？</summary><p>Mac では、インストーラーを開いて手順に従ってください。DAW に DEM-Osc がすぐ出てこないときは、プラグインを再スキャンしてください。Kontakt 版は、メールでお送りするシリアル番号を Native Access に追加してください。<a href="https://clayandkelsy.com/ja/install-guide-faq/">インストールガイド</a></p></details><details><summary>困ったときは？</summary><p>インストールとアップデートについては、<a href="https://clayandkelsy.com/ja/install-guide-faq/">インストールガイド</a>をご覧ください。うまくいかないときは、<a href="https://clayandkelsy.com/ja/contact-us/">ご連絡ください</a>。</p></details></div>
+</section>
+<section class="family" id="bundle"><div class="wrap">
+<div class="home"><h2>Osc Collection</h2><a href="https://clayandkelsy.com/ja/osc-collection/">5つのシンセをすべて聴く</a></div>
+<nav aria-label="5つの音源を見る"><a href="https://clayandkelsy.com/ja/pro-osc/"><img data-art="https://clayburton.github.io/demosc/dem-osc-p06/assets/family-pro.webp" alt="" loading="lazy" width="185" height="143">Pro-Osc</a><a href="https://clayandkelsy.com/ja/chip-osc/"><img data-art="https://clayburton.github.io/demosc/dem-osc-p06/assets/family-chip.webp" alt="" loading="lazy" width="185" height="143">Chip-Osc</a><a href="https://clayandkelsy.com/ja/jx-osc/"><img data-art="https://clayburton.github.io/demosc/dem-osc-p06/assets/family-jx.webp" alt="" loading="lazy" width="185" height="143">JX-Osc</a><a href="https://clayandkelsy.com/ja/digi-osc/"><img data-art="https://clayburton.github.io/demosc/dem-osc-p06/assets/family-digi.webp" alt="" loading="lazy" width="185" height="143">Digi-Osc</a><a href="https://clayandkelsy.com/ja/moo-osc/"><img data-art="https://clayburton.github.io/demosc/dem-osc-p06/assets/family-moo.webp" alt="" loading="lazy" width="185" height="143">Moo-Osc</a></nav>
+</div></section>
+<footer class="wrap authors"><div class="pair"><img loading="lazy" src="https://clayburton.github.io/demosc/dem-osc-p06/assets/clay.webp" width="60" height="60" alt="Clay"><img loading="lazy" src="https://clayburton.github.io/demosc/dem-osc-p06/assets/kelsy.webp" width="60" height="60" alt="Kelsy"></div>
+<p>制作：<a href="https://clayandkelsy.com/ja/aboutus/">Clay & Kelsy</a><br>2021年から音源を作っています。</p>
+<a class="again" href="#top"><svg class="ico previous" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v16L8 12zM7 4H4v16h3z"/></svg> テープに戻る</a></footer>
+</ck-main>
+<aside class="dock" aria-label="DEM-Osc のショートカット" inert>
+<div class="wrap"><button type="button" class="miniplay" aria-label="テープを再生"><span class="round"><svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.9q0-1.6 1.5-.7l13 7.9q1.6.9 0 1.8L8 20.8q-1.5.9-1.5-.7Z"/></svg><svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span class="now">DEM-Osc</span></button>
+<button type="button" class="skip" data-next aria-label="次の音"><svg class="ico next" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16l12-8zM17 4h3v16h-3z"/></svg></button>
+<div class="space"></div>
+<button type="button" class="change plain" data-versions>Mac か Windows</button>
+<a class="action no-prefetch" href="#versions" data-get><span aria-hidden="true">[</span> <b data-label>DEM-Osc を無料で入手</b> <span aria-hidden="true">]</span></a></div>
+</aside>
+
+<dialog class="versions" aria-labelledby="which"><button type="button" class="dismiss" aria-label="閉じる" data-dismiss><svg class="ico close" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19" stroke-width="2.2" stroke="currentColor" stroke-linecap="round"/></svg></button><h2 id="which">2通りの使い方</h2>
+<p class="serif">どちらも無料です。お使いのパソコンに合うほうを選んでください。</p><div class="chooser" role="group" aria-label="お使いのパソコンを選ぶ"><span>お使いのパソコン</span><div class="options"><button type="button" data-os="mac" aria-pressed="false">Mac</button><button type="button" data-os="win" aria-pressed="false">Windows</button></div></div>
+<a class="route no-prefetch" data-route="mac" href="https://clayandkelsy.com/checkout/?add-to-cart=6322&amp;quantity=1"><strong>Mac</strong><b>VST3 と AU</b><span>Mac 用プラグインは DAW の中で動きます。ダウンロードリンクをメールでお送りします。</span><u>Mac 用プラグインを無料で入手</u></a>
+<a class="route no-prefetch" data-route="kontakt" href="https://clayandkelsy.com/checkout/?add-to-cart=2042&amp;quantity=1"><strong>Mac・Windows</strong><b>Kontakt Player</b><span>メールでお送りするシリアル番号を Native Access に追加して、無料の Kontakt Player で DEM-Osc を開きます。</span><u>Kontakt 版を無料で入手</u></a>
+</dialog>
+<dialog class="zoom" aria-label="DEM-Osc の拡大図"><button type="button" class="dismiss" aria-label="閉じる" data-dismiss><svg class="ico close" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19" stroke-width="2.2" stroke="currentColor" stroke-linecap="round"/></svg></button><div tabindex="0" role="region" aria-label="拡大した画面。スクロールして見られます"><img alt="DEM-Osc の画面、原寸"></div><button type="button" class="scale">原寸で見る</button></dialog>
+<audio preload="none"></audio>
+<noscript><p>DEM-Osc を試聴するには、JavaScript を有効にしてください。</p></noscript></ck-body></ck-page>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DEM-Osc","applicationCategory":"MultimediaApplication","operatingSystem":"macOS, Windows","description":"Mac 用の無料シンセ（VST3・AU）。本物のアナログ・デジタル機材からサンプリングした5つのヴィンテージ・オシレーター、4つのコンボリューション空間、手作りのプリセット25種。","url":"https://clayandkelsy.com/ja/dem-osc/","downloadUrl":"https://clayandkelsy.com/ja/dem-osc/","screenshot":"https://clayandkelsy.com/wp-content/uploads/2026/06/dempic.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Clay and Kelsy Instruments","url":"https://clayandkelsy.com/ja/"}}</script>
+<script src="https://clayburton.github.io/demosc/inpage-01/dem-osc-ja.js?v=441cc708" defer></script>
